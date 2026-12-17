@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 162" id="face" fill="none" stroke="#43214f" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <style>.hungry,.content,.sad{display:none}</style><defs>
+   <linearGradient id="fur" x2="0" y2="100%"><stop stop-color="#dda3ff"/><stop offset=".46" stop-color="#b967fd"/><stop offset="1" stop-color="#7438c9"/></linearGradient>
+   <linearGradient id="horn" x2="0" y2="100%"><stop stop-color="#fff3a0"/><stop offset="1" stop-color="#ff9c21"/></linearGradient>
+   <g id="ear">
+    <path d="M56 40Q29 38 25 14Q23 3 17 12Q-2 57 41 66Z" fill="url(#horn)"/>
+    <path d="M16 33L29 26M20 48L37 36" stroke="#e78731"/>
+   </g>
+   <g id="paw">
+    <path d="M32 137Q11 132 18 115Q16 101 39 99Q63 98 54 110Q65 117 54 122Q60 139 32 137" fill="url(#fur)"/>
+    <path d="M54 110H42M54 122H44" stroke="#7b3db3" stroke-width="3"/>
+   </g>
+   <g id="pupil" stroke="none">
+    <ellipse rx="15" ry="19" fill="#341a4d"/>
+    <ellipse cy="10" rx="10" ry="6" fill="#7843b3"/>
+    <circle cx="-5" cy="-7" r="6" fill="white"/><circle cx="6" cy="6" r="3" fill="#e1d7ff"/>
+   </g>
+   <g id="drop" stroke="#305999" stroke-width="2">
+    <path d="M0 -12Q-18 10 0 12Q18 10 0 -12" fill="#66e5ff"/>
+    <ellipse cx="-3" cy="3" rx="2" ry="4" fill="white" stroke="none"/>
+   </g>
+  </defs>
+  <use href="#ear"/><use href="#ear" transform="translate(200 0) scale(-1 1)"/>
+  <path d="M30 133Q10 116 21 80Q10 83 11 76L22 61Q24 29 75 21Q65 10 69 8Q79 5 88 12Q98 -2 111 5L108 14Q137 4 130 21Q175 28 178 64L190 77L179 78Q191 112 170 133Q110 178 30 133Z" fill="url(#fur)"/>
+  <path d="M36 49Q45 33 67 31M81 25L92 24" stroke="#f1bcff" stroke-width="6"/>
+  <g class="cheeks" fill="#ff91c9" stroke="none">
+   <ellipse cx="38" cy="92" rx="14" ry="7"/><ellipse cx="162" cy="92" rx="14" ry="7"/>
+  </g>
+  <g class="eyes">
+   <ellipse cx="66" cy="63" rx="28" ry="30" fill="#fffcf1"/>
+   <ellipse cx="134" cy="63" rx="28" ry="30" fill="#fffcf1"/>
+   <g id="look"><use href="#pupil" x="69" y="65"/><use href="#pupil" x="131" y="65"/></g>
+  </g>
+  <g class="smile">
+   <path d="M58 98Q100 111 142 98Q134 139 100 139Q68 139 58 98Z" fill="#481437"/>
+   <path d="M76 126Q99 113 124 126Q101 146 76 126Z" fill="#ff718b" stroke="none"/>
+   <path d="M63 100L77 103L73 115ZM137 100L123 103L127 115Z" fill="#fffbed" stroke-width="2"/>
+  </g>
+  <g class="hungry">
+   <path d="M39 106Q41 81 100 84T161 106Q157 154 100 154T39 106Z" fill="#371031"/>
+   <path d="M59 137Q79 111 100 123Q120 111 141 137Q103 166 59 137Z" fill="#fa637f" stroke="none"/>
+   <path d="M49 94L72 87L65 109ZM151 94L128 87L135 109Z" fill="#fffce8" stroke-width="2.5"/>
+  </g>
+  <g class="content">
+   <path d="M43 69Q64 43 84 69M116 69Q136 43 157 69M80 106Q100 124 120 106" stroke-width="8"/>
+   <path d="M50 95L45 103M63 94L58 102M150 95L145 103M137 94L132 102" stroke="#ff9dd2" stroke-width="5"/>
+  </g>
+  <g class="sad">
+   <path d="M41 47Q64 48 84 30M116 30Q137 48 159 47" stroke-width="8"/>
+   <path d="M75 125Q100 95 125 125Q100 119 75 125Z" fill="#672050" stroke-width="5"/>
+   <path d="M47 81Q59 88 78 87Q59 99 47 81M153 81Q141 88 122 87Q141 99 153 81" fill="#82e3ff" stroke="none"/>
+   <use href="#drop" x="49" y="92" class="tear"/>
+   <use href="#drop" x="150" y="94" class="tear second"/>
+  </g>
+  <g class="paws"><use href="#paw"/><use href="#paw" transform="translate(200 0) scale(-1 1)"/></g>
+ </svg>

@@ -2,7 +2,7 @@
 const expert=(()=>{
  // A swipe on the board can suppress the following synthetic mouse click in Chromium.
  document.addEventListener('touchend',e=>{
-  if(!document.getElementById('stage').classList.contains('expert')||e.touches.length||!e.cancelable)return;
+  if(e.touches.length||!e.cancelable)return;
   const control=e.target.closest('button');
   if(!control||control.closest('#rink')||control.disabled)return;
   const touch=e.changedTouches[0];
@@ -20,9 +20,9 @@ const expert=(()=>{
   if(n===undefined)n=read('latestChallenge',0);
   if(!challenges[n]||!unlocked(n))n=0;
   index=n;puzzle=challenges[n];limit=puzzle.par+(n<5?2:n<10?1:0);
-  mode='expert';drag=null;started=false;gesture=null;selected=-1;usedHint=false;stack=[];
-  save('mode','expert');save('latestChallenge',index);
-  $('stage').classList.add('polar','expert');
+  mode='expert';gesture=null;selected=-1;usedHint=false;stack=[];
+  save('latestChallenge',index);
+  gloups.reset();$('stage').classList.remove('ended');
   $('title').textContent='Défi '+(n+1);
   $('challenge').hidden=false;$('overlay').hidden=true;
   const rink=$('rink');rink.replaceChildren();
@@ -36,7 +36,10 @@ const expert=(()=>{
    const animal=document.createElement('div');
    const name=['penguin','fox','chick','rabbit','penguin'][(j+n)%5];
    animal.className='animal';
-   animal.style.backgroundImage='url(art/'+name+'.svg)';
+   animal.dataset.cell=i;
+   const sprite=document.createElement('img');
+   sprite.alt='';sprite.src='art/'+name+'.svg';
+   animal.appendChild(sprite);
    place(animal,i);rink.appendChild(animal);
    return animal
   });
@@ -58,7 +61,7 @@ const expert=(()=>{
   $('clue').onclick=rules;
   $('undo').onclick=undo;
   paint();
-  say('Couvre les animaux avec la glace.', 'Elle glisse jusqu’au prochain obstacle.')
+  say('Cache les animaux avant le festin !', 'La glace glisse jusqu’au prochain obstacle.')
  }
  function say(title,detail=''){
   $('mission').replaceChildren(document.createTextNode(title));
@@ -68,6 +71,8 @@ const expert=(()=>{
  }
  function paint(){
   const hidden=blocks.filter(i=>puzzle.goals.includes(i)).length,left=limit-stack.length;
+  gloups.expect(left);
+  $('rink').classList.toggle('danger',left>0&&left<=2);
   $('remaining').textContent=left+' coup'+(left>1?'s':'')+' restant'+(left>1?'s':'');
   $('remaining').classList.toggle('danger',left<=2);
   $('hiddenCount').textContent=hidden+' / '+blocks.length+' cachés';
@@ -88,7 +93,7 @@ const expert=(()=>{
   return slideRules.stop(slideRules.mask(blocks)|slideRules.mask(puzzle.walls),blocks[k],d)
  }
  function select(k,only=-1){
-  clearMarks();selected=k;tiles[k].classList.add('selected');
+  clearMarks();gloups.watch(blocks[k]);selected=k;tiles[k].classList.add('selected');
   let possible=0;
   for(let d=0;d<4;d++){
    if(only>=0&&d!==only)continue;
@@ -127,27 +132,30 @@ const expert=(()=>{
  function move(k,d){
   const dest=endCell(k,d);
   if(dest===blocks[k]){say('Passage bloqué !','Aucun coup perdu.');sound(180);return}
-  clearMarks();stack.push([...blocks]);blocks[k]=dest;
+  clearMarks();stack.push([...blocks]);blocks[k]=dest;gloups.watch(dest);
   const won=paint();
   sound(puzzle.goals.includes(dest)?720:380);
   if(won||stack.length===limit){
    mode='result';
-   say(won?'Tous cachés !':'Plus de coups !');
-   setTimeout(()=>finish(won),280)
+   say(won?'Tous cachés !':'Gloups passe à table !');
+   setTimeout(()=>finish(won),220)
   }else{
    const next=limit-stack.length;
-   say(next===1?'Dernier coup !':'Cache tous les animaux.',usedHint?'Indice utilisé • 1 étoile maximum':'★★★ en '+puzzle.par+' coups sans indice')
+   say(next===1?'Dernier coup avant le festin !':'Cache tous les animaux.',usedHint?'Indice utilisé • 1 étoile maximum':'★★★ en '+puzzle.par+' coups sans indice')
   }
  }
  function undo(){
   if(!stack.length||gesture||mode!=='expert')return;
-  clearMarks();blocks=stack.pop();paint();sound(300);
+  clearMarks();blocks=stack.pop();
+  gloups.reset();$('stage').classList.remove('ended');
+  targets.forEach(el=>el.classList.remove('lifting','eaten'));
+  paint();sound(300);
   say('Coup annulé.','Essaie un autre chemin.')
  }
  function back(){
   $('overlay').hidden=true;mode='expert'
  }
- function finish(won){
+ async function finish(won){
   const stars=usedHint?1:stack.length===puzzle.par?3:2;
   const last=index===challenges.length-1;
   if(won){
@@ -155,12 +163,22 @@ const expert=(()=>{
    save('challenges',records);
    save('latestChallenge',last?index:index+1)
   }
-  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(motion)$('flash').animate([{opacity:.95},{opacity:0}],{duration:380});
+  // Check the final positions first. Winning on the very last move is still a win.
+  const exposed=targets.filter((el,i)=>!blocks.includes(puzzle.goals[i]));
+  try{
+   if(won)await gloups.sad();
+   else await gloups.feast(exposed)
+  }catch{
+   // A cancelled animation must never leave the game locked.
+   gloups.reset();
+   if(!won)exposed.forEach(el=>el.classList.add('eaten'))
+  }
+  $('stage').classList.add('ended');
   sound(...(won?[523,659,784,1047]:[349,247,165]));
-  panel('<h2>'+(won?'Tous cachés !':'À découvert !')+'</h2>'+
+  const report=exposed.length===1?'Gloups a avalé le dernier animal visible.':'Gloups a avalé les '+exposed.length+' animaux restés visibles.';
+  panel('<h2>'+(won?'Tous cachés !':'Gloups a gagné !')+'</h2>'+
    (won?'<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><p>'+stack.length+' coups • minimum '+puzzle.par+'</p>':
-    '<p>Tu as utilisé tes '+limit+' coups.<br>Il reste des animaux visibles.</p>')+
+    '<p>'+report+'</p>')+
    '<button class="main" id="next">'+(won?(last?'Mes défis':'Défi suivant'):'Annuler le coup')+'</button>'+
    '<button class="wide" id="retry">Recommencer</button><button class="wide" id="all">Tous les défis</button>');
   $('next').onclick=()=>{if(!won){back();undo()}else if(last)menu(false);else start(index+1)};
@@ -170,7 +188,7 @@ const expert=(()=>{
   if(mode!=='expert'||gesture)return;
   mode='rules';clearMarks();
   panel('<h2>Sur la glace</h2><p>Glisse chaque bloc en ligne droite. Il traverse les animaux et s’arrête devant un rocher, un bloc ou le bord.</p>'+
-   '<p>Utilise un bloc comme frein pour en placer un autre. Cache tous les animaux en '+limit+' coups maximum.</p>'+
+   '<p>Utilise un bloc comme frein pour en placer un autre. Après '+limit+' coups, Gloups mange les animaux encore visibles.</p>'+
    '<p>★★★ en '+puzzle.par+' coups sans indice.</p>'+
    (usedHint?'<p>Indice déjà utilisé.</p>':'<button id="hint" class="wide">Un indice • score limité à 1 ★</button>')+
    '<button class="main" id="resume">Reprendre</button>');
@@ -184,7 +202,7 @@ const expert=(()=>{
  }
  function menu(resume=true){
   if(gesture)return;
-  mode='challengeMenu';
+  mode='challengeMenu';gloups.reset();$('stage').classList.remove('ended');
   const total=Object.values(records).reduce((a,b)=>a+b,0);
   let rows='';
   for(let i=0;i<15;i++){
@@ -194,10 +212,8 @@ const expert=(()=>{
   }
   panel('<h2>Défis de glace</h2><div class="summary">'+Object.keys(records).length+' / 15 réussis　'+total+' / 45 ★</div>'+
    '<div class="challengeList">'+rows+'</div><p>Commence une série au choix.</p>'+
-   '<button class="main" id="resume">'+(resume?'Reprendre':'Rejouer')+'</button>'+
-   '<button class="wide" id="classic">Mode classique • 20 niveaux</button>');
+   '<button class="main" id="resume">'+(resume?'Reprendre':'Rejouer')+'</button>');
   document.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>start(+b.dataset.index));
-  $('classic').onclick=()=>load(Math.min(scores.length,levels.length-1));
   $('resume').onclick=()=>resume?back():start(index)
  }
  return {start,menu}

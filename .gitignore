@@ -1,8 +1,6 @@
 work/*
 !work/draw.py
-!work/play.py
 !work/icon.py
-!work/inspectgame.py
 dist/
 *.p12
 *.jks
@@ -10,5 +8,5 @@ dist/
 *.pem
 .env
 .env.*
-!work/upgrade.py
 !work/challenges.py
+!work/reactions.py

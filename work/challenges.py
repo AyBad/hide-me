@@ -34,7 +34,8 @@ with sync_playwright() as pw:
     }
   }""")
   page.wait_for_selector('#retry')
-  assert page.inner_text('h2')=='À découvert !'
+  assert page.inner_text('h2')=='Gloups a gagné !'
+  assert page.locator('.eaten').count()==3
   page.tap('#next')
   assert page.inner_text('#remaining').startswith('1 ')
   page.tap('#restart')
@@ -68,6 +69,7 @@ with sync_playwright() as pw:
     assert el.get_attribute('aria-label').endswith('ligne '+str(state[j]//5+1)+', colonne '+str(state[j]%5+1)), (n,move)
    page.wait_for_selector('#next')
    assert page.inner_text('.stars')=='★★★'
+   assert page.locator('#monster.disappointed').count()==1
    print(engine,n+1,'optimal',len(sol),flush=True)
    page.wait_for_timeout(300)
    page.tap('#next')
@@ -79,10 +81,8 @@ with sync_playwright() as pw:
   assert page.inner_text('#title')=='Défi 15'
   page.tap('#levels')
   assert '45 / 45' in page.inner_text('.summary')
-  page.tap('#classic')
-  assert page.inner_text('#title')=='Niveau 1'
-  page.tap('#levels')
-  page.tap('#toExpert')
+  assert page.locator('#classic').count()==0
+  page.tap('#resume')
   assert page.inner_text('#title')=='Défi 15'
   assert not errors,errors
   print(engine,'all OK')

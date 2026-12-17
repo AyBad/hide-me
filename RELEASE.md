@@ -1,23 +1,18 @@
-[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.3.0/downloads/HideMe-0.3.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site)
+[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.4.0/downloads/HideMe-0.4.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site)
 
-## Défis de glace
+## Gloups a faim !
 
-Les 15 nouveaux défis s’ouvrent au premier lancement de cette version. Pour commencer directement en Expert, touche la grille en haut à gauche, puis le défi 11.
+Hide Me se concentre désormais sur les 15 défis de glace. Les 20 niveaux classiques et la mécanique de photo ont été retirés. La progression des défis reste enregistrée sur le même appareil.
 
-Chaque bloc glisse en ligne droite jusqu’au bord, à un rocher ou à un autre bloc. Cache tous les animaux en même temps avant d’épuiser tes coups. La photo se déclenche automatiquement.
+- Gloups suit les blocs du regard. À deux coups de la fin, les animaux visibles commencent à trembler.
+- Si tous les animaux sont cachés, même au dernier coup, Gloups cherche son repas, baisse la tête et verse une larme.
+- Si les coups sont épuisés, Gloups bondit sur la grille et avale uniquement les animaux à découvert. Annuler le dernier coup les fait réapparaître.
+- Les réactions respectent le réglage de réduction des animations de l’appareil.
 
-| Série | Défis | Blocs | Coups supplémentaires autorisés |
-| --- | --- | --- | --- |
-| Rusé | 1 à 5 | 3 | 2 |
-| Difficile | 6 à 10 | 4 | 1 |
-| Expert | 11 à 15 | 5 | 0 |
+[Voir la victoire](https://github.com/AyBad/hide-me/blob/v0.4.0/docs/victoire.png) · [Voir la défaite](https://github.com/AyBad/hide-me/blob/v0.4.0/docs/defaite.png)
 
-Chaque série se débloque indépendamment. Le dernier défi demande 18 coups. Tu peux annuler un déplacement et récupérer son coût. L’ampoule affiche gratuitement les règles. Demander un indice limite le résultat à une étoile pour cet essai.
-
-La grille donne également accès aux 20 niveaux classiques et à leur sauvegarde. Installe l’APK sur la version précédente pour conserver la progression. Sur Safari, utilise le même appareil et le même navigateur.
-
-Les 15 défis ont été résolus avec le minimum de coups dans Chromium et WebKit. Signature Android identique à la version 0.2.0. Tests sur téléphones physiques à effectuer.
+Les 15 défis et les réactions ont été vérifiés dans Chromium et WebKit. Les tests sur appareils physiques restent à faire. Pour garder les étoiles, installe la mise à jour Android par-dessus la version précédente ou utilise le même navigateur Safari.
 
 SHA-256 de l’APK
 
-`b92a5edffd1cca0dd31b48766e7105a513ce43598d7701428b1379ebe923ce5f`
+`2c6eebb39ddd125e9f1fd14dc653f3d719682c5086abba187769e410a4b273db`
