@@ -1,0 +1,12 @@
+work/*
+!work/draw.py
+!work/play.py
+!work/icon.py
+!work/inspectgame.py
+dist/
+*.p12
+*.jks
+*.keystore
+*.pem
+.env
+.env.*

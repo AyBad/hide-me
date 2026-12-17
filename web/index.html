@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#12644a"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Hide Me ! • AyBad</title><link rel="icon" href="art/snap.svg"><link rel="stylesheet" href="game.css"></head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="grid" viewBox="0 0 32 32"><rect x="2" y="2" width="12" height="12" rx="4"/><rect x="18" y="2" width="12" height="12" rx="4"/><rect x="2" y="18" width="12" height="12" rx="4"/><rect x="18" y="18" width="12" height="12" rx="4"/></symbol>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M3 11H8L15 5Q18 3 18 7V25Q18 29 15 27L8 21H3Q1 21 1 19V13Q1 11 3 11"/><path d="M22 11Q26 16 22 21M26 6Q34 16 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="reset" viewBox="0 0 32 32"><path d="M6 13A11 11 0 1 1 7 23" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M1 4L14 14L2 17Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="bulb" viewBox="0 0 32 32"><path d="M12 22C12 18 6 18 6 11A10 10 0 0 1 26 11C26 18 20 18 20 22Z" fill="#ffcd27" stroke="currentColor" stroke-width="2.7"/><path d="M12 25H20M14 29H18" stroke="currentColor" stroke-linecap="round" stroke-width="3.3"/><path d="M11 11Q11 7 15 6" fill="none" stroke="#fff9cd" stroke-linecap="round" stroke-width="3"/></symbol>
+<symbol id="cam" viewBox="0 0 36 32"><path fill-rule="evenodd" d="M4 7H9L12 3H24L27 7H32Q35 7 35 11V25Q35 29 31 29H5Q1 29 1 25V11Q1 7 4 7M10 17A8 8 0 1 0 26 17A8 8 0 1 0 10 17"/><circle cx="18" cy="17" r="5"/></symbol>
+<symbol id="clock" viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="#fffdf3" stroke="#542f2a" stroke-width="3"/><path d="M16 12V18L20 20M13 2H19" fill="none" stroke="#542f2a" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main id="stage">
+<div id="sky"></div>
+<header><button id="levels" aria-label="Niveaux et réglages"><svg><use href="#grid"/></svg></button>
+<h1 id="title"></h1>
+<button id="mute" aria-label="Son"><svg><use href="#sound"/></svg></button></header>
+<div id="timer"><svg><use href="#clock"/></svg><span></span></div>
+<img id="monster" src="art/snap.svg" alt="Le photographe">
+<div id="frame"><i></i><i></i><i></i><i></i></div>
+<canvas id="board" width="840" height="720" aria-label="Déplace les cachettes sur les animaux"></canvas>
+<svg id="guide" viewBox="0 0 420 360"><path id="trail" stroke-dasharray="4 12"/><path id="head"/></svg>
+<div id="tip"></div>
+<footer><button id="again" aria-label="Recommencer"><svg><use href="#reset"/></svg></button>
+<button class="main" id="photo"><svg><use href="#cam"/></svg>Photo !</button>
+<button id="help" aria-label="Indice"><svg><use href="#bulb"/></svg></button></footer>
+<div id="overlay" hidden><section role="dialog" aria-modal="true" id="panel"></section></div>
+<div id="flash"></div>
+</main><script src="game.js"></script></body></html>
