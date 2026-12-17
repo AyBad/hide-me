@@ -1,20 +1,23 @@
-[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.2.0/downloads/HideMe-0.2.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site)
+[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.3.0/downloads/HideMe-0.3.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site)
 
-## La Banquise
+## Défis de glace
 
-Après le niveau 10, retrouve les manchots sous les aurores boréales. Fais glisser les blocs de glace sur leurs rails pour cacher les animaux. Dès le niveau 14, laisse aussi l’étoile dorée entièrement visible sur la photo.
+Les 15 nouveaux défis s’ouvrent au premier lancement de cette version. Pour commencer directement en Expert, touche la grille en haut à gauche, puis le défi 11.
 
-- 20 niveaux répartis sur deux cartes, avec 60 étoiles à gagner.
-- Le compteur affiche les gestes joués, l’objectif et les étoiles encore possibles.
-- Les indices montrent où déplacer une cachette et quelle bûche tourner.
-- Le bouton Photo devient vert quand tout est prêt.
+Chaque bloc glisse en ligne droite jusqu’au bord, à un rocher ou à un autre bloc. Cache tous les animaux en même temps avant d’épuiser tes coups. La photo se déclenche automatiquement.
 
-## Mise à jour et vérifications
+| Série | Défis | Blocs | Coups supplémentaires autorisés |
+| --- | --- | --- | --- |
+| Rusé | 1 à 5 | 3 | 2 |
+| Difficile | 6 à 10 | 4 | 1 |
+| Expert | 11 à 15 | 5 | 0 |
 
-Android 8 ou plus avec WebView à jour. Pour garder la progression, installe la mise à jour par-dessus la version 0.1.0 sans désinstaller le jeu. Les deux APK de test portent la même signature. Sur Safari, utilise le même navigateur et le même appareil. La sauvegarde reste locale.
+Chaque série se débloque indépendamment. Le dernier défi demande 18 coups. Tu peux annuler un déplacement et récupérer son coût. L’ampoule affiche gratuitement les règles. Demander un indice limite le résultat à une étoile pour cet essai.
 
-Les 20 niveaux ont été terminés dans Chromium et WebKit. Reprise d’une sauvegarde simulée de la version 0.1.0 vérifiée dans les deux moteurs. Tests sur téléphone physique à effectuer.
+La grille donne également accès aux 20 niveaux classiques et à leur sauvegarde. Installe l’APK sur la version précédente pour conserver la progression. Sur Safari, utilise le même appareil et le même navigateur.
+
+Les 15 défis ont été résolus avec le minimum de coups dans Chromium et WebKit. Signature Android identique à la version 0.2.0. Tests sur téléphones physiques à effectuer.
 
 SHA-256 de l’APK
 
-`2d398a5b10c13181684d446dcdbc5ea5545a4cde04840d9185a9b2a6bba1e554`
+`b92a5edffd1cca0dd31b48766e7105a513ce43598d7701428b1379ebe923ce5f`

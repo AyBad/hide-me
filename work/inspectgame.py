@@ -7,6 +7,7 @@ with sync_playwright() as pw:
   b=getattr(pw,engine).launch(**({'executable_path':'/usr/bin/chromium','args':['--no-sandbox']} if engine=='chromium' else {}))
   page=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
   page.on('pageerror',lambda e: print(e))
+  page.add_init_script("""if(!localStorage.getItem("aybad.mode"))localStorage.setItem("aybad.mode",'"classic"')""")
   page.goto('http://127.0.0.1:3000/')
   page.wait_for_function("mode==='play'",timeout=5000)
   page.wait_for_timeout(400)

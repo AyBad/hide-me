@@ -26,6 +26,14 @@
 <footer><button id="again" aria-label="Recommencer"><svg><use href="#reset"/></svg></button>
 <button class="main" id="photo"><svg><use href="#cam"/></svg>Photo !</button>
 <button id="help" aria-label="Indice"><svg><use href="#bulb"/></svg></button></footer>
+<section id="challenge" hidden>
+ <div id="counts"><strong id="remaining"></strong><strong id="hiddenCount"></strong></div>
+ <div id="rink" aria-label="Grille des défis"></div>
+ <div id="mission" role="status"></div>
+ <footer><button id="restart" aria-label="Recommencer le défi"><svg><use href="#reset"/></svg></button>
+ <button id="undo" class="main"><svg viewBox="0 0 32 32"><path d="M1 13L13 2V9C26 9 31 16 31 29C26 20 20 17 13 17V24Z"/></svg>Annuler</button>
+ <button id="clue" aria-label="Règles et indice"><svg><use href="#bulb"/></svg></button></footer>
+</section>
 <div id="overlay" hidden><section role="dialog" aria-modal="true" id="panel"></section></div>
 <div id="flash"></div>
-</main><script src="game.js"></script></body></html>
+</main><script src="slide.js"></script><script src="challenge.js"></script><script src="game.js"></script></body></html>

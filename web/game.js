@@ -154,6 +154,7 @@ function tick(now){
 }
 document.addEventListener('visibilitychange',()=>{clock=performance.now()});
 function load(n){
+ $('stage').classList.remove('expert');$('challenge').hidden=true;save('mode','classic');
  current=n;mode='play';drag=null;started=used=false;moves=0;
  animals=levels[n][1].map(piece);pieces=levels[n][2].map(piece);
  star=levels[n][3]?piece(['star',...levels[n][3],44]):null;
@@ -287,11 +288,12 @@ function menu(resume=true,world=Math.floor(current/10)){
  }).join('');
  const tabs=worlds.map((title,i)=>'<button data-world="'+i+'" aria-pressed="'+(i===world)+'">'+title+'</button>').join('');
  const legend=locked?'Termine le niveau 10 pour entrer.':world?'Sur la glace, suis les rails et laisse l’étoile dorée visible.':'Cache les amis avant le flash. Pour 3 étoiles, respecte le nombre de gestes sans indice.';
- panel('<h2>Hide Me !</h2><div class="summary">'+scores.length+' / 20 niveaux réussis　'+total+' / 60 ★</div>'+
+ panel('<button class="toExpert" id="toExpert">Jouer aux défis</button><div class="summary">'+scores.length+' / 20 niveaux réussis　'+total+' / 60 ★</div>'+
   '<div class="tabs">'+tabs+'</div><div class="map '+(world?'winter':'')+'">'+
   '<svg class="route" viewBox="0 0 296 320"><path d="'+path+'" stroke="#72493266" stroke-width="16"/><path d="'+path+'" stroke="#fff3ba" stroke-width="10"/><path d="'+path+'" stroke="#e5a152" stroke-dasharray="3 8" stroke-width="3"/></svg>'+
   '<div class="mascot"></div>'+buttons+'</div><div class="legend">'+legend+'</div>'+
   '<button class="wide" id="zen">Chrono '+(zen?'désactivé':'activé')+'</button><button class="main" id="close">'+(resume?'Reprendre':'Jouer')+'</button>');
+ $('toExpert').onclick=()=>expert.start();
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>load(+b.dataset.n));
  document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>menu(resume,+b.dataset.world));
  $('zen').onclick=()=>{zen=!zen;save('zen',zen);updateClock();menu(resume,world)};
@@ -299,8 +301,8 @@ function menu(resume=true,world=Math.floor(current/10)){
 }
 $('photo').onpointerup=e=>{if(e.pointerType==='touch'&&e.isPrimary&&!drag&&document.elementFromPoint(e.clientX,e.clientY)===$('photo'))shoot()};
 $('photo').onclick=()=>{if(!drag)shoot()};
-$('levels').onclick=()=>{if(mode==='play')menu()};
+$('levels').onclick=()=>{if(mode==='play')menu();else if(mode==='expert')expert.menu()};
 $('again').onclick=()=>{if(mode==='play'&&!drag)load(current)};
 Promise.all(['garden','snow','penguin','ice','star','snap','rabbit','fox','chick','rock','log','bush'].map(name=>new Promise((resolve,reject)=>{
  const img=new Image();art[name]=img;img.onload=resolve;img.onerror=reject;img.src='art/'+name+'.svg'
-}))).then(()=>{load(Math.min(scores.length,levels.length-1));tick(performance.now())}).catch(()=>tip('Chargement impossible. Actualise la page.'));
+}))).then(()=>{if(read('mode','expert')==='classic')load(Math.min(scores.length,levels.length-1));else expert.start();tick(performance.now())}).catch(()=>tip('Chargement impossible. Actualise la page.'));

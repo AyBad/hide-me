@@ -74,3 +74,37 @@ body:has(.polar){background:linear-gradient(#201b54,#5a77be,#2b3175)}
 .locked svg{width:17px;height:17px}
 #panel{position:relative}
 .confetti{position:absolute;pointer-events:none;width:9px;height:15px;left:50%;top:46%;border-radius:3px}
+/* Défis de glace */
+.expert #board,.expert #frame,.expert #stats,.expert #guide,.expert #tip,.expert>footer{display:none!important}
+.expert #monster{top:128px;width:144px;left:138px}
+#counts{position:absolute;top:92px;width:100%;display:flex;justify-content:center;gap:8px}
+#counts strong{border-radius:24px;padding:5px 13px;background:#28285b;color:#f5fbff;font:18px Fred;box-shadow:0 3px #241a4b;border:2px solid #939ce8}
+#counts #remaining{background:#ffdf83;color:#613725;border-color:#fff1b1}
+#counts #remaining.danger{background:#ff8464;color:#541720;border-color:#ffd0a1}
+#rink{position:absolute;left:20px;top:225px;width:380px;height:380px;border-radius:26px;
+ background:linear-gradient(145deg,#46579b,#192d68);border:4px solid #192352;box-shadow:inset 0 3px #90b4ef,0 6px #344990,0 10px #192352,0 16px 3px #33568770;touch-action:none}
+#rink>*{position:absolute;top:8px;left:8px;width:68px;height:68px;border-radius:13px}
+.square{background:linear-gradient(135deg,#aff7ff,#79c6f4 52%,#68b3ee);box-shadow:inset 0 2px #cdfcff,inset 0 -5px #5394dc}
+.square:after{content:'';position:absolute;left:10px;top:7px;background:#ffffff45;width:13px;height:4px;border-radius:100%}
+.square.wall{background:url(art/rock.svg) center 38%/93% auto no-repeat,linear-gradient(#445588,#283a77);box-shadow:inset 0 -3px #6785b8}
+.square.wall:after{display:none}
+.animal{background:no-repeat 50% 45%/82% 82% #ffda7c;box-shadow:inset 0 -5px #ed9250,inset 0 3px #fff3a7;pointer-events:none}
+#rink .cube{border:none;background:url(art/ice.svg) center/100% no-repeat;box-shadow:none;
+ transition:transform .19s cubic-bezier(.12,.76,.17,1);touch-action:none;cursor:grab}
+#rink .cube.selected{outline:4px solid #fff4ad;outline-offset:-2px;filter:brightness(1.13);z-index:1}
+#rink .cube.occupied:after{content:'✓';position:absolute;right:-1px;bottom:1px;background:#239b64;border:2px solid #fffac9;color:#fff;font:bold 17px/21px sans-serif;width:22px;height:22px;border-radius:50%;box-shadow:1px 2px 0 #125046}
+#rink .mark{display:grid;place-items:center;top:20px;left:20px;width:44px;height:44px;background:#3c257ecd;border:2px solid white;color:white;font:900 28px/1 sans-serif;cursor:pointer;border-radius:50%;box-shadow:0 3px 0 #172454aa}
+#rink .mark.aim{background:#df670f}
+#mission{position:absolute;left:15px;right:15px;top:628px;border-radius:22px;background:#24205edb;color:#fff8cc;padding:7px 3px 9px;font:20px/1.12 Fred;text-shadow:0 2px #1a1852}
+#mission small{display:block;color:white;font:16px/1.3 Nun}
+#undo{font-size:27px}
+#undo:disabled{background:linear-gradient(#d7dfef,#96add6);box-shadow:inset 0 4px #fff,inset 0 -5px #6683c3,0 5px #313c6f;color:#3a4675;text-shadow:none;border-color:#253774;cursor:default}
+#undo svg{filter:none}
+#panel .toExpert{width:242px;font:24px Fred;margin:0 auto 15px;height:48px;color:white;background:linear-gradient(#9b78fb,#6345d5);box-shadow:inset 0 3px #d4c3ff,0 4px #45296b;border:3px solid #42245b}
+.tier{font:19px Fred;margin:9px auto 2px}
+#panel .levelKey{display:inline-flex;flex-direction:column;width:53px;height:55px;margin:6px 4px;border-radius:17px}
+.levelKey:disabled{background:#d7b585;box-shadow:0 4px #845234;color:#855939}
+.levelKey.current{background:#92ec8b;box-shadow:0 4px #28683a}
+.levelKey small{font-size:12px;line-height:1;color:#854c11}
+.levelKey small:empty{display:none}
+@media(prefers-reduced-motion:reduce){#rink .cube{transition:none}}

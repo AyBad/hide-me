@@ -9,6 +9,7 @@ with sync_playwright() as pw:
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.set_default_timeout(15000)
+  page.add_init_script("""if(!localStorage.getItem("aybad.mode"))localStorage.setItem("aybad.mode",'"classic"')""")
   page.goto('http://127.0.0.1:3000/')
   page.wait_for_function("mode==='play'")
   page.tap('#levels')
