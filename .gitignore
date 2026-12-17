@@ -10,3 +10,4 @@ dist/
 *.pem
 .env
 .env.*
+!work/upgrade.py

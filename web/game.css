@@ -10,7 +10,9 @@ button:active{transform:translateY(3px) scale(.96)}
 svg{width:29px;height:29px;fill:currentColor;pointer-events:none}
 #mute.off:after{content:'';position:absolute;transform:rotate(-46deg);width:35px;height:4px;background:#d04c31;border:1.5px solid #fff1c7;border-radius:5px}
 h1,h2{font:40px/1 Fred,sans-serif;margin:0;color:#fffcdf;paint-order:stroke fill;-webkit-text-stroke:7px #543124;filter:drop-shadow(0 3px #543124)}
-#timer{position:absolute;top:94px;left:50%;transform:translateX(-50%);background:#fff6ce;border:3px solid #673821;box-shadow:0 3px #8f512a;display:flex;align-items:center;gap:6px;border-radius:23px;padding:2px 13px 3px 8px;font:21px Fred,sans-serif}
+#stats{position:absolute;top:94px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+#budget b{color:#ffb612;font-size:19px;-webkit-text-stroke:.9px #8e431a}
+#timer,#budget{background:#fff6ce;border:3px solid #673821;box-shadow:0 3px #8f512a;display:flex;align-items:center;gap:6px;border-radius:23px;padding:2px 13px 3px 8px;font:21px Fred,sans-serif}
 #timer svg{width:23px;height:23px}
 #timer.low{background:#ff8265;color:#611f13}
 #monster{position:absolute;width:162px;top:140px;left:129px;animation:bob 3s ease-in-out infinite;transform-origin:50% 90%;filter:drop-shadow(0 5px 0 #154e4a36);pointer-events:none}
@@ -40,10 +42,35 @@ footer svg{width:33px;height:33px}
 #panel button{margin:6px}
 #panel .main{width:215px;font-size:25px;height:58px}
 #panel .wide{width:265px;height:49px;font-size:19px}
-#panel .tile{width:50px;height:57px;margin:7px 5px;flex-direction:column;border-radius:16px;gap:0}
+#panel .tile{position:absolute;width:55px;height:54px;margin:-27px 0 0 -27px;flex-direction:column;border-radius:50%;gap:0;line-height:24px}
+#panel .tile:disabled{background:linear-gradient(#eee5da,#bea58e);box-shadow:0 4px #815640;color:#866553}
+#panel .tile small:empty{display:none}
 .tile small{font-size:11px;color:#ed8419;line-height:11px}
-.tile:disabled{background:#d7b585;box-shadow:0 4px #845234;color:#855939}
+
 .tile.current{background:#8ff582;box-shadow:inset 0 -4px #48b159,0 4px #663524}
 #panel img{width:263px;display:block;margin:12px auto 20px;transform:rotate(-3deg);border:8px solid white;box-shadow:0 3px 6px #63352170}
 .stars{font:42px Fred;color:#ffbf10;-webkit-text-stroke:2px #a4541b;text-shadow:0 3px #a4541b}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#budget{font-size:18px}
+.polar #sky{background-image:url(art/snow.svg)}
+body:has(.polar){background:linear-gradient(#201b54,#5a77be,#2b3175)}
+.polar #tip{background:#201c60d6;text-shadow:0 2px #312462}
+.polar #guide{filter:drop-shadow(0 3px 2px #2456aa)}
+#photo.ready{background:linear-gradient(#b3f05c,#69cc3b,#37a943);box-shadow:inset 0 4px #e6ffa0,inset 0 -5px #298840,0 5px #60341a,0 0 24px #fff689;text-shadow:0 3px #278134}
+#photo.ready svg{filter:drop-shadow(0 3px #278134)}
+.summary{font:18px Fred;margin:0 auto 10px}
+#panel .tabs button{width:142px;font-size:18px;height:44px;margin:0 4px 14px}
+#panel .tabs [aria-pressed=true]{background:linear-gradient(#a0ef6e,#71c138);box-shadow:inset 0 3px #dcff8b,0 4px #764726}
+#panel .tabs [data-world="1"][aria-pressed=true]{background:linear-gradient(#bcfaff,#61c5ff);box-shadow:inset 0 3px #e3feff,0 4px #764726}
+.map{position:relative;width:302px;height:326px;margin:auto;border:3px solid #874626;border-radius:24px;background:url(art/garden.svg) center 61% / 580px auto;overflow:hidden}
+.map.winter{background-image:url(art/snow.svg)}
+.route{position:absolute;inset:0;width:296px;height:320px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mascot{position:absolute;top:2px;left:86px;width:54px;height:69px;background:url(art/rabbit.svg) center/contain no-repeat;transform:rotate(-12deg)}
+.winter .mascot{background-image:url(art/penguin.svg)}
+.legend{display:flex;align-items:center;justify-content:center;margin:8px auto 0;font:16px/1.2 Nun;min-height:56px}
+#panel .wide{height:42px}
+#tip{max-width:395px;font-size:19px}
+.locked{display:flex;align-items:center;font-size:17px;color:#60483a}
+.locked svg{width:17px;height:17px}
+#panel{position:relative}
+.confetti{position:absolute;pointer-events:none;width:9px;height:15px;left:50%;top:46%;border-radius:3px}

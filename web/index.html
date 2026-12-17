@@ -17,12 +17,12 @@
 <header><button id="levels" aria-label="Niveaux et réglages"><svg><use href="#grid"/></svg></button>
 <h1 id="title"></h1>
 <button id="mute" aria-label="Son"><svg><use href="#sound"/></svg></button></header>
-<div id="timer"><svg><use href="#clock"/></svg><span></span></div>
+<div id="stats"><div id="timer"><svg><use href="#clock"/></svg><span></span></div><div id="budget"></div></div>
 <img id="monster" src="art/snap.svg" alt="Le photographe">
 <div id="frame"><i></i><i></i><i></i><i></i></div>
 <canvas id="board" width="840" height="720" aria-label="Déplace les cachettes sur les animaux"></canvas>
 <svg id="guide" viewBox="0 0 420 360"><path id="trail" stroke-dasharray="4 12"/><path id="head"/></svg>
-<div id="tip"></div>
+<div id="tip" role="status"></div>
 <footer><button id="again" aria-label="Recommencer"><svg><use href="#reset"/></svg></button>
 <button class="main" id="photo"><svg><use href="#cam"/></svg>Photo !</button>
 <button id="help" aria-label="Indice"><svg><use href="#bulb"/></svg></button></footer>
