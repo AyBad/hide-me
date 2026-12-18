@@ -17,12 +17,12 @@ with sync_playwright() as pw:
    page.locator('.cube').first.press('Arrow'+key)
   if engine=='chromium':
    session=page.context.new_cdp_session(page)
-   old=check("$('journey').scrollTop")
+
    for event,y in [('Start',180),('Move',250),('Move',340),('Move',450),('End',0)]:
     session.send('Input.dispatchTouchEvent',{'type':'touch'+event,'touchPoints':[] if event=='End' else [{'x':175,'y':y}]})
    page.wait_for_timeout(500)
-   assert check("$('journey').scrollTop")<old-100
-   tap('#center')
+   assert page.locator('.mystery').count()==1
+   tap('#return')
   tap('#play')
   go('Right')
   page.wait_for_selector('#retry')

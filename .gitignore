@@ -12,3 +12,5 @@ dist/
 !work/reactions.py
 !work/map.py
 !work/progress.py
+!work/campaign.cjs
+!work/full_run.py

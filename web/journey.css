@@ -4,15 +4,14 @@
 .palace{--view:url(art/palace.webp);--sky:#afabff;--ocean:#8258e9;--deep:#462e95;--track:#9276d5;--glint:#c2b9ff;--frost:#e0e9ff;--tile:#a89cff;--edge:#6961bf}
 .mapping header,.mapping #monster,.mapping #sky{display:none}
 #world{position:absolute;top:50%;transform:translateY(-50%);width:420px;height:var(--mapH);background:#c1efff}
-#journey{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;scroll-snap-type:y mandatory}
+#journey{position:absolute;inset:0;overflow:hidden;overscroll-behavior:contain;touch-action:none}
 #journey::-webkit-scrollbar{display:none}
-#road{height:300%}
-.scene{height:33.333333%;position:relative;background:var(--view) center/100% 100% no-repeat;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+#road{height:100%}
+.scene{overflow:hidden}
 .scene:not(.visible) *,.scene:not(.visible) *:before{animation-play-state:paused!important}
-.scene button{touch-action:pan-y}
+
 .trailMap,.weather{position:absolute;left:0;top:0;width:100%;height:100%;fill:none;overflow:hidden;pointer-events:none}
 .flow{animation:moveAlong 3s linear infinite}
-@keyframes moveAlong{to{stroke-dashoffset:-36}}
 .weather i,.weather b{position:absolute;top:0;width:6px;height:6px;background:white;box-shadow:0 0 6px 1px #fff9;border-radius:100%;animation:drift linear infinite;opacity:.72}
 .weather i:nth-child(3n){width:3px;height:3px}
 .springs .weather i{border-radius:8px 0 8px 0;width:10px;height:7px;background:linear-gradient(25deg,#fd4c90,#fff2f8);opacity:.83;box-shadow:none}
@@ -40,21 +39,11 @@
 .node.current{--light:#fff580;--base:#ff9416;--dark:#c34d11;border-color:#fffde0;z-index:1}
 .node.current:before{content:'';position:absolute;inset:-9px -10px -15px;border:4px solid #fffec3;border-radius:50%;animation:pulse 1.4s infinite;box-shadow:0 0 10px 4px #ffc928}
 .node small{font-size:21px;position:absolute;top:38px;letter-spacing:-2px;color:#ffde28;-webkit-text-stroke:3px #ac5824;white-space:nowrap;paint-order:stroke fill}
-.guard,.traveler{position:absolute;height:68px;width:76px;margin:-34px -38px}
-.guard{border:none;background:none;box-shadow:none}
-.guard img,.traveler img{height:100%;width:100%;animation:bob 2.3s ease-in-out infinite;filter:drop-shadow(0 4px 1px #362b6666)}
-.guard img{animation:watchMap 3s infinite;transform-origin:center bottom}
-.guard:before{content:'';position:absolute;bottom:1px;left:7px;right:7px;background:#51418244;filter:blur(2px);height:12px;border-radius:50%}
-@keyframes watchMap{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-4px)}54%{transform:translateY(-1px) rotate(4deg)}}
-.traveler{pointer-events:none;z-index:2;width:61px;height:61px;margin:-30px}
-.bubble{position:absolute;width:112px;font:20px Fred;color:#64356f;background:#fffbe9;border:3px solid #824d94;border-radius:24px;padding:4px 0;z-index:2;pointer-events:none;animation:open .24s}
 .burst{position:absolute;pointer-events:none;color:#ffd321;font:22px Fred;-webkit-text-stroke:1px #fb6700;z-index:3;opacity:0}
 .lock{position:absolute;bottom:-12px;width:16px;height:13px;border:2px solid #734129;border-radius:4px;background:#ffe886;box-shadow:0 2px #c46b32}
 .lock:before{content:'';position:absolute;top:-9px;left:0;width:8px;height:6px;border:2px solid #734129;border-bottom:none;border-radius:7px 7px 0 0;background:#fffcdd}
 .lock:after{content:'';position:absolute;width:3px;height:5px;left:4px;top:2px;border-radius:3px;background:#734129}
-.parcel{position:absolute;right:-11px;top:-6px;width:24px;height:22px;border-radius:5px;border:2px solid #99254d;background:linear-gradient(90deg,transparent 35%,#fff064 35% 65%,transparent 65%),linear-gradient(#ff89ad 24%,#af184a 24% 36%,#fa4268 36%);transform:rotate(15deg);box-shadow:0 2px #902748}
-.parcel:before,.parcel:after{content:'';width:7px;height:6px;border-radius:50%;border:2px solid #ae5425;background:#ffde41;position:absolute;top:-10px;left:0}
-.parcel:after{left:10px}
+.parcel{position:absolute;transform:rotate(15deg)}
 #hud,#dock{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-evenly;pointer-events:none}
 #hud{top:0;padding:24px 6px 54px;padding-top:max(24px,env(safe-area-inset-top));background:linear-gradient(#55387378,transparent)}
 #hud button,#dock button{pointer-events:auto}
@@ -85,7 +74,6 @@
 #bonus.sealed:after{content:'Niv. 5';position:absolute;bottom:-10px;padding:1px 5px;background:#302859;color:white;border-radius:8px;font-size:14px;white-space:nowrap}
 #rink .cube{filter:hue-rotate(var(--ice))}
 #rink .cube.selected{filter:hue-rotate(var(--ice)) brightness(1.13)}
-.royal #monster:before{content:'♛';position:absolute;left:42px;top:-26px;font:47px/1 Georgia;color:#ffdf4d;-webkit-text-stroke:2px #a84c21;z-index:1}
 #rink .trail{height:0;border-top:6px dotted #ffec3e;filter:drop-shadow(0 2px 1px #813f19);transform-origin:0 0;pointer-events:none;z-index:2}
 #rink .guided{background:#fd5c29;border:3px solid #fff799;z-index:3;animation:glow 1s infinite}
 .ad{margin:12px auto;width:284px;height:267px;border-radius:26px;background:radial-gradient(#925ec0,#212960);padding:17px 0;color:#ffebb4;font:19px Fred}
@@ -117,14 +105,8 @@ header h1{color:#fffff6;-webkit-text-stroke:7px var(--deep);filter:drop-shadow(0
 #hud #lives i{font-size:35px;color:#ff3860;text-shadow:0 2px #b33449}
 #dock{padding-bottom:max(28px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#101e6188)}
 #play,#clue{border:3px solid #fffcdf;box-shadow:inset 0 4px #fff4a8,inset 0 -6px #f66a0f,0 5px #ab491b,0 9px 5px #34204680}
-#play.notOpen{font-size:22px;background:linear-gradient(#a0badd,#5878b1);box-shadow:0 5px #363979,inset 0 -6px #3e559c;text-shadow:0 2px #33387b}
-#panel .destination{width:285px;height:91px;flex-direction:column;background:linear-gradient(#191f5022,#10266795),var(--view) center 12%/cover;color:white;border:3px solid white;text-shadow:0 2px 3px #251458;box-shadow:0 4px var(--deep);font-size:25px}
-.destination small{color:#fff489;font-size:19px}
-#treasure svg{animation:shimmy 5s ease-in-out infinite}
 @keyframes shimmy{0%,78%,100%{transform:rotate(0)}82%,90%{transform:rotate(9deg)}86%,94%{transform:rotate(-9deg)}}
-.traveler.small{width:49px;height:49px;margin:-24px}
-#journey{touch-action:pan-x}
-#journey.panning{scroll-snap-type:none}
+
 @media (min-aspect-ratio: 42/79){body:before{content:'';position:absolute;inset:-28px;background:var(--view) center/cover;filter:blur(20px) brightness(.7)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.weather i{display:none}.light{opacity:.22}}
 .banner.perfect small{color:#623112;background:linear-gradient(#fff9ae,#ffbb28);box-shadow:0 2px #c1651d;text-shadow:0 1px #fff3a4}

@@ -11,49 +11,88 @@ with sync_playwright() as pw:
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.goto('http://127.0.0.1:3000/')
-  page.wait_for_selector('.bay.visible')
   tap=page.tap
   check=page.evaluate
-  def view(z):
-   page.wait_for_function('z=>seenZone===z&&Math.abs(document.getElementById("journey").scrollTop-(2-z)*document.getElementById("journey").clientHeight)<3',arg=z)
-   page.wait_for_timeout(300)
-  view(0)
-  tap('.visible .guard')
-  assert page.inner_text('.bubble')=='J’ai faim !'
-  tap('.visible .banner')
-  page.screenshot(path='work/worlds-'+engine+'.png')
-  tap('[data-zone="2"]')
-  view(2)
-  tap('#play')
-  assert page.inner_text('h2')=='Niveau 21'
-  tap('#ok');tap('#center');view(0)
-  tap('#play')
-  page.locator('.cube').first.press('ArrowRight')
-  page.wait_for_selector('#all')
-  tap('#all');view(0)
-  assert check("document.querySelector('.current').dataset.index")=='1'
-  assert check("document.querySelector('.traveler img').src.endsWith('penguin.svg')")
-  check("for(let i=0;i<30;i++)profile.records[i]=3;profile.records[0]=1;showMap()")
-  view(2)
-  tap('.visible .guard')
-  assert page.inner_text('.bubble')=='Merci !'
-  tap('.visible .banner');tap('[data-zone="0"]');view(0)
-  tap('[data-index="0"]')
-  page.locator('.cube').first.press('ArrowRight')
-  page.wait_for_selector('#all')
-  assert page.inner_text('h2')=='Monde parfait !'
-  tap('#all')
-  assert page.locator('.banner.perfect').count()==3
-  for z,id in enumerate(['bay','springs','palace']):
-   check("z=>goZone(z)",z)
-   view(z)
-   tap('[data-index="'+str(10*z)+'"]')
-   assert check('id=>document.getElementById("stage").classList.contains(id)&&getComputedStyle(document.getElementById("sky")).backgroundImage.includes(id+".webp")',id)
-   page.wait_for_timeout(350)
-   page.screenshot(path='work/game-'+id+'-'+engine+'.png')
-   tap('#levels')
-  page.wait_for_timeout(1100);page.emulate_media(reduced_motion='reduce')
-  assert check("!document.getAnimations().length")
+  def shot(name):
+   page.wait_for_timeout(470)
+   page.screenshot(path='work/'+name+'-'+engine+'.png')
+  def unlock(n):
+   check("""n=>{profile.records={};for(let k=0;k<n;k++)profile.records[k]=3;persist();showMap()}""",n)
+  def solve(n):
+   check("""n=>{
+    const puzzle=challenges[n],state=puzzle.start.slice();
+    for(const {from,to,dir} of slideRules.route(puzzle,state,puzzle.par)){
+     const j=state.indexOf(from);
+     document.querySelector('[data-cube="'+j+'"]').dispatchEvent(new KeyboardEvent('keydown',{key:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][dir]}));state[j]=to
+    }
+   }""",n)
+   page.wait_for_selector('#next')
+   assert page.inner_text('.stars')=='★★★'
+  assert check("challenges.length===1000&&zones.length===100")
+  assert page.locator('.scene').count()==1
+  assert not page.locator('#road img,.guard,.traveler').count()
+  shot('first')
+  tap('#center')
+  assert page.locator('.chapter').count()==1 and page.locator('.pick').count()==1
+  assert 'Sources' not in page.inner_text('#panel') and page.locator('.mystery').count()==1
+  shot('secret')
+  tap('#return');tap('#treasure')
+  shot('treasury')
+  tap('#daily')
+  assert page.is_disabled('#daily') and check('profile.bonuses===1')
+  tap('#return');page.reload();tap('#treasure')
+  assert page.is_disabled('#daily') and check('profile.bonuses===1')
+  tap('#return');tap('#play');tap('#bonus')
+  assert check('profile.bonuses===0')
+  page.reload()
+  assert page.is_disabled('#bonus') and check('profile.bonuses===0')
+  tap('#levels')
+  unlock(9);tap('#play');solve(9)
+  assert page.inner_text('#next')=='Nouveau monde'
+  tap('#next')
+  page.wait_for_selector('.welcome')
+  page.wait_for_timeout(1200)
+  assert check('seenZone===1&&profile.bonuses===1')
+  tap('#center')
+  assert page.locator('.chapter').count()==2
+  tap('[data-zone="0"]')
+  page.wait_for_timeout(1200)
+  assert check("seenZone===0")
+  tap('.visible .pass');page.wait_for_timeout(1200)
+  assert check("seenZone===1")
+  for n in [30,40,50,60]:
+   unlock(n)
+   assert check('seenZone')==n//10
+   tap('#play')
+   shot('level'+str(n+1))
+   tap('#clue');tap('.guided')
+   assert check('profile.run.moves===1&&profile.run.guide.length===1')
+   if n==30:
+    assert page.locator('.crate:visible').count()==0
+    page.reload()
+    assert page.locator('.crate:visible').count()==0
+   if n==50:assert page.locator('.gate:visible').count()==0
+   tap('.guided');page.wait_for_selector('#all')
+   assert page.inner_text('.stars')=='★☆☆'
+   tap('#all')
+  unlock(66)
+  tap('#treasure');tap('[data-gift="60"]');tap('#return')
+  assert check('profile.hat===60')
+  tap('#center');shot('atlas')
+  assert check("$('atlas').scrollTop>0&&$('atlas').scrollHeight>$('atlas').clientHeight")
+  assert page.locator('.chapter').count()==7 and page.locator('.pick').count()==67
+  tap('[data-level="66"]')
+  assert check("document.getElementById('stage').dataset.hat==='wizard'")
+  solve(66);tap('#all')
+  unlock(999);shot('last')
+  tap('#center')
+  assert page.locator('.pick').count()==1000 and not page.locator('.mystery').count()
+  tap('[data-level="999"]')
+  shot('final')
+  solve(999)
+  assert page.inner_text('#next')=='Carte'
+  tap('#next')
+  assert check('worldStars(99)===30')
   assert not errors,errors
-  print(engine,'three worlds OK',flush=True)
+  print(engine,'unlocks, map, daily gift, costumes, props, guide and final level OK',flush=True)
   b.close()

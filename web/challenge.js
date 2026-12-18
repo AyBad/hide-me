@@ -4,7 +4,7 @@ const expert=(()=>{
  document.addEventListener('touchend',e=>{
   if(e.touches.length||!e.cancelable)return;
   const control=e.target.closest('button');
-  if(!control||control.closest('#rink,#road')||control.disabled)return;
+  if(!control||control.closest('#rink,#road,.shelf')||control.disabled)return;
   const touch=e.changedTouches[0];
   if(!control.contains(document.elementFromPoint(touch.clientX,touch.clientY)))return;
   e.preventDefault();
@@ -13,13 +13,16 @@ const expert=(()=>{
  const step=72, arrows=['↑','→','↓','←'], keyDir=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'];
 
  const place=(node,i)=>{node.style.transform='translate('+(i%5*step)+'px,'+Math.floor(i/5)*step+'px)'};
+ let terrain,flags,features;
  let puzzle,index,blocks,moves,limit,selected,gesture,usedHint,tiles,targets,bonus,guide;
  function start(n,run=null){
   if(!unlocked(n))return;
   refresh();
   if(!profile.lives){showMap();livesPanel();return}
   index=n;puzzle=challenges[n];bonus=run?.bonus||false;
-  limit=puzzle.par+(n<10?2:n<20?1:0)+Number(bonus);
+  terrain=slideRules.terrain(puzzle);flags=run?.flags||0;
+  const margin=n<10?2:n<20?1:n<30?0:n%10<3?2:n%10<7?1:0;
+  limit=puzzle.par+margin+Number(bonus);
   mode='expert';gesture=null;selected=-1;usedHint=run?.usedHint||false;
   moves=run?.moves||0;guide=run?.guide||[];
   gloups.reset();closePanel();$('stage').classList.remove('ended','mapping');
@@ -32,6 +35,18 @@ const expert=(()=>{
    box.className='square'+(puzzle.walls.includes(i)?' wall':'');
    place(box,i);rink.appendChild(box)
   }
+  features=[];
+  function item(i,type,bit=0){
+   if(i==null)return;
+   const el=document.createElement('div');el.className='feature '+type;
+   el.setAttribute('aria-label',({crate:'Caisse',gum:'Miel',key:'Clé',gate:'Porte',port:'Portail'})[type]);
+   el.dataset.cell=i;place(el,i);rink.append(el);
+   features.push({el,bit})
+  }
+  puzzle.crates?.forEach((i,j)=>item(i,'crate',1<<j));
+  puzzle.gum?.forEach(i=>item(i,'gum'));
+  puzzle.port?.forEach(i=>item(i,'port'));
+  item(puzzle.key,'key',8);item(puzzle.gate,'gate',8);
   targets=puzzle.goals.map((i,j)=>{
    const animal=document.createElement('div');
    const name=['penguin','fox','chick','rabbit','penguin'][(j+n)%5];
@@ -62,20 +77,29 @@ const expert=(()=>{
   $('help').onclick=rules;
   $('bonus').onclick=()=>{
    if(!playing())return;
-   if(!earned(5)){info('Coup bonus','Termine le niveau 5 pour gagner un coup supplémentaire par partie.');return}
+   if(!profile.bonuses){info('Coup bonus','Récupère un coup bonus dans le coffre chaque jour ou réussis un nouveau niveau qui se termine par 0 ou 5.');return}
    if(bonus)return;
-   bonus=true;limit++;paint();checkpoint();sound(630,780);say('Un coup en plus !','Deux étoiles maximum avec le bonus.')
+   profile.bonuses--;bonus=true;limit++;paint();checkpoint();sound(630,780);say('Un coup en plus !','Deux étoiles maximum avec le bonus.')
   };
   paint();
   if(guide.length)showStep();
   else if(run)say('Partie reprise.',moves+' coups déjà joués.');
+  else if(features.length)say(...lesson());
   else if(!n)say('Cache le manchot !','Glisse le glaçon vers la droite sur le manchot.');
   else if(n===1)say('Rejoins le renard !','La glace s’arrête au bord de la grille.');
   else say('Cache les animaux avant le festin !', 'Les rochers et les autres blocs freinent la glace.')
  }
+ function lesson(){
+  const notes=[];
+  if(puzzle.crates)notes.push('Percute les caisses pour les casser.');
+  if(puzzle.gum)notes.push('Le miel arrête les glaçons.');
+  if(puzzle.key!=null)notes.push('Attrape la clé pour ouvrir la porte.');
+  if(puzzle.port)notes.push('Le vortex mène à l’autre portail.');
+  return [notes[0],notes[1]||'Puis cache tous les animaux.']
+ }
  function playing(){return mode==='expert'&&!gesture&&$('overlay').hidden}
  function checkpoint(){
-  profile.run={index,blocks,moves,bonus,usedHint,guide};
+  profile.run={index,blocks,moves,bonus,usedHint,guide,flags};
   persist()
  }
  function say(title,detail=''){
@@ -91,9 +115,12 @@ const expert=(()=>{
   $('remaining').textContent=left+' coup'+(left>1?'s':'')+' restant'+(left>1?'s':'');
   $('remaining').classList.toggle('danger',left<=2);
   $('hiddenCount').textContent=hidden+' / '+blocks.length+(blocks.length===1?' caché':' cachés');
-  $('bonus').classList.toggle('sealed',!earned(5));
+  for(const {el,bit} of features)el.hidden=!!(flags&bit);
+  $('bonus').classList.toggle('sealed',!profile.bonuses);
   $('bonus').disabled=bonus;
   $('bonus').textContent=bonus?'✓':'+1';
+  $('bonus').dataset.qty='×'+profile.bonuses;
+  $('bonus').setAttribute('aria-label','Coup bonus, stock '+profile.bonuses);
   targets.forEach((el,k)=>el.classList.toggle('covered',blocks.includes(puzzle.goals[k])));
   tiles.forEach((el,k)=>{
    const i=blocks[k];
@@ -104,17 +131,18 @@ const expert=(()=>{
  }
  function clearMarks(){
   $('rink').querySelectorAll('.mark,.trail').forEach(el=>el.remove());
+  $('rink').querySelector('.landing')?.classList.remove('landing');
   tiles.forEach(t=>t.classList.remove('selected'));selected=-1
  }
- function endCell(k,d){
-  return slideRules.stop(slideRules.mask(blocks)|slideRules.mask(puzzle.walls),blocks[k],d)
+ function slide(k,d){
+  return slideRules.step(terrain,slideRules.mask(blocks),flags,blocks[k],d)
  }
  function select(k,only=-1){
   clearMarks();gloups.watch(blocks[k]);selected=k;tiles[k].classList.add('selected');
   let possible=0;
   for(let d=0;d<4;d++){
    if(only>=0&&d!==only)continue;
-   const dest=endCell(k,d);if(dest===blocks[k])continue;
+   const result=slide(k,d),dest=result.entry;if(result.to===blocks[k])continue;
    const mark=document.createElement('div');mark.className='mark';mark.dataset.dir=d;
    mark.textContent=arrows[d];place(mark,dest);$('rink').appendChild(mark);possible++
   }
@@ -147,11 +175,20 @@ const expert=(()=>{
   if(d!==-1)move(k,d)
  }
  function move(k,d){
-  const dest=endCell(k,d);
+  const result=slide(k,d),dest=result.to;
   if(dest===blocks[k]){say('Passage bloqué !','Aucun coup perdu.');sound(180);return}
   if(guide.length&&guide[0].from===blocks[k]&&guide[0].dir===d)guide.shift();
   else guide=[];
-  clearMarks();moves++;blocks[k]=dest;gloups.watch(dest);
+  clearMarks();moves++;flags=result.flags;
+  if(result.event==='port'&&!lessMotion.matches){
+   const xy=i=>'translate('+(i%5*step)+'px,'+Math.floor(i/5)*step+'px)';
+   tiles[k].animate([{transform:xy(blocks[k])},{transform:xy(result.entry)+' scale(.28)',opacity:.5,offset:.46},{transform:xy(dest)+' scale(.15)',opacity:.1,offset:.55},{transform:xy(dest),opacity:1}],{duration:285})
+  }
+  if(result.event==='crate'||result.event==='key'){
+   burst($('rink'),42+dest%5*step,42+Math.floor(dest/5)*step);
+   sound(...(result.event==='key'?[659,831,987]:[195,120]))
+  }
+  blocks[k]=dest;gloups.watch(dest);
   const won=paint();
   sound(puzzle.goals.includes(dest)?720:380);
   if(won||moves===limit){
@@ -171,13 +208,14 @@ const expert=(()=>{
   }
  }
  function showStep(){
-  const {from,to,dir}=guide[0];
+  const {from,entry,to:exit,dir}=guide[0],to=entry??exit;
   select(blocks.indexOf(from),dir);
   const mark=$('rink').querySelector('.mark');mark.classList.add('guided');
   const trail=document.createElement('div');trail.className='trail';
   trail.style.left=42+from%5*step+'px';trail.style.top=42+Math.floor(from/5)*step+'px';
   trail.style.width=step*Math.abs(to-from)/(dir%2?1:5)+'px';
   trail.style.transform='rotate('+(dir-1)*90+'deg)';$('rink').append(trail);
+  if(exit!==to)$('rink').querySelector('.port[data-cell="'+exit+'"]').classList.add('landing');
   say('Glisse '+['vers le haut','à droite','vers le bas','à gauche'][dir]+' '+arrows[dir],
    guide.length>1?'Touche la flèche pour voir le coup suivant.':'Touche la flèche ou glisse le bloc éclairé.')
  }
@@ -185,7 +223,7 @@ const expert=(()=>{
   if(!playing())return;
   if(guide.length){showStep();return}
   if(!profile.hints){info('Plus d’indices','Réussis un nouveau niveau pour gagner un indice. Tu peux en garder trois.');return}
-  const path=slideRules.route(puzzle,blocks,limit-moves);
+  const path=slideRules.route(puzzle,blocks,limit-moves,flags);
   if(!path?.length){say('Plus assez de coups pour gagner.','Ton indice est conservé.');return}
   guide=path.slice(0,2);profile.hints--;usedHint=true;
   checkpoint();refresh();showStep();sound(550,830)
@@ -204,7 +242,13 @@ const expert=(()=>{
  async function finish(won,stars,note,perfect){
   const exposed=targets.filter((el,i)=>!blocks.includes(puzzle.goals[i]));
   try{
-   if(won)await gloups.sad();
+   if(won){
+    if(!lessMotion.matches)targets.forEach((el,k)=>{
+     el.classList.add('dance');
+     el.firstChild.animate([{transform:'scale(.25)',opacity:0},{transform:'translateY(-13px) rotate(-13deg)',opacity:1,offset:.25},{transform:'translateY(-4px) rotate(12deg)',opacity:1,offset:.51},{transform:'translateY(-16px) rotate(-6deg)',opacity:1,offset:.78},{transform:'scale(.25)',opacity:0}],{duration:680,delay:k*65,fill:'both'}).onfinish=()=>el.classList.remove('dance')
+    });
+    await gloups.sad()
+   }
    else await gloups.feast(exposed)
   }catch{
    // A cancelled animation must never leave the game locked.
@@ -215,23 +259,24 @@ const expert=(()=>{
   sound(...(won?[523,659,784,1047]:[349,247,165]));
   const report=exposed.length===1?'Gloups a avalé le dernier animal visible.':'Gloups a avalé les '+exposed.length+' animaux restés visibles.';
   const next=won&&index<challenges.length-1&&unlocked(index+1);
+  const travel=next&&(index+1)%10===0&&lastStop===index;
   panel('<h2>'+(perfect?'Monde parfait !':won?'Tous cachés !':'Gloups a gagné !')+'</h2>'+
    (won?'<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><p>'+moves+' coup'+(moves>1?'s':'')+' · minimum '+puzzle.par+'</p>'+ (note?'<p class="prize">'+note+'</p>':''):
     '<p>'+report+'</p><p class="prize">−1 vie · '+profile.lives+(profile.lives>1?' restantes':' restante')+'</p>')+
-   '<button class="main" id="next">'+(won?(next?'Niveau suivant':'Carte'):profile.lives?'Réessayer':'Vies')+'</button>'+
+   '<button class="main" id="next">'+(won?(next?(travel?'Nouveau monde':'Niveau suivant'):'Carte'):profile.lives?'Réessayer':'Vies')+'</button>'+
    (won?'<button class="wide" id="retry">Rejouer</button>':'')+
    (!won||next?'<button class="wide" id="all">Carte</button>':''));
   if(won)burst($('panel'),172,78);
   if(perfect){
    burst($('panel'),27,125);burst($('panel'),318,125)
   }
-  $('next').onclick=()=>{if(!won)start(index);else if(next)start(index+1);else showMap()};
+  $('next').onclick=()=>{if(!won)start(index);else if(travel)showMap(true);else if(next)start(index+1);else showMap()};
   if($('retry'))$('retry').onclick=()=>start(index);
   if($('all'))$('all').onclick=showMap
  }
  function rules(){
   if(!playing())return;
-  info('Sur la glace','Glisse les glaçons pour couvrir tous les animaux. Un bloc s’arrête au bord, devant un rocher ou un autre bloc.<br><br>Une défaite ou un abandon après un coup coûte une vie.<br><br>★★★ en '+puzzle.par+' coup'+(puzzle.par>1?'s':'')+' sans aide. Un bonus limite le score à deux étoiles. Un indice montre jusqu’à deux coups et limite le score à une étoile.')
+  info('Sur la glace',(features.length?lesson().join(' ')+'<br><br>':'')+'Glisse les glaçons pour couvrir tous les animaux. Un bloc s’arrête au bord, devant un rocher ou un autre bloc.<br><br>Une défaite ou un abandon après un coup coûte une vie.<br><br>★★★ en '+puzzle.par+' coup'+(puzzle.par>1?'s':'')+' sans aide. Un bonus limite le score à deux étoiles. Un indice montre jusqu’à deux coups et limite le score à une étoile.')
  }
  return {start,leave}
 })();

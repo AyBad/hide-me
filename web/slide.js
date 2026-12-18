@@ -11,45 +11,60 @@ const slideRules=(()=>{
   return line
  }));
  function mask(items){return items.reduce((bits,i)=>bits|(1<<i),0)}
- function stop(bits,start,dir){
-  let to=start;
-  for(const p of lines[start][dir]){
-   if((bits>>>p)&1)break;
-   to=p
-  }
-  return to
+ // Low 25 bits are occupied squares. High bits record broken crates and the key.
+ const boardMask=(1<<25)-1;
+ function terrain(p){
+  const crates=Array(25).fill(0);
+  (p.crates||[]).forEach((i,j)=>crates[i]=1<<j);
+  return {crates,walls:mask(p.walls),gum:mask(p.gum||[]),port:p.port||[],key:p.key,gate:p.gate}
  }
- // Breadth-first search finds an optimal route, including from off-route positions.
- function route(puzzle,blocks,limit){
-  const first=mask(blocks),walls=mask(puzzle.walls),target=mask(puzzle.goals);
-  if(first===target)return [];
-  const queue=[first],seen=new Map([[first,0]]),parents=[null];
+ function step(t,bits,flags,from,dir){
+  let to=from,entry=from,event='';
+  for(const q of lines[from][dir]){
+   if(((bits|t.walls)>>>q)&1||q===t.gate&&!(flags&8))break;
+   to=entry=q;
+   if(t.crates[q]&&!(flags&t.crates[q])){flags|=t.crates[q];event='crate';break}
+   if(q===t.key&&!(flags&8)){flags|=8;event='key';break}
+   if((t.gum>>>q)&1){event='gum';break}
+   if(q===t.port[0]||q===t.port[1]){
+    const exit=t.port[q===t.port[0]?1:0];
+    if(!((bits>>>exit)&1)){to=exit;event='port'}
+    break
+   }
+  }
+  return {from,to,entry,dir,flags,event}
+ }
+ function route(p,blocks,limit,initial=0){
+  const t=terrain(p),target=mask(p.goals),bits=mask(blocks);
+  if(bits===target)return [];
+  const first=bits|(initial<<25);
+  const queue=[first],seen=new Set(queue),parents=[null];
   let head=0;
   for(let depth=0;depth<limit&&head<queue.length;depth++){
    const end=queue.length;
    for(;head<end;head++){
-    const s=queue[head];
-    for(let rest=s;rest;rest&=rest-1){
+    const s=queue[head],board=s&boardMask;
+    for(let rest=board;rest;rest&=rest-1){
      const from=31-Math.clz32(rest&-rest);
      for(let dir=0;dir<4;dir++){
-      const to=stop(s|walls,from,dir);
-      if(to===from)continue;
-      const next=s^(1<<from)^(1<<to);
+      const move=step(t,board,s>>>25,from,dir);
+      if(move.to===from)continue;
+      const after=board^(1<<from)^(1<<move.to),next=after|(move.flags<<25);
       if(seen.has(next))continue;
-      const move={parent:head,from,to,dir};
-      if(next===target){
+      move.parent=head;
+      if(after===target){
        const result=[];
-       for(let step=move;step;step=parents[step.parent])result.push(step);
+       for(let m=move;m;m=parents[m.parent])result.push(m);
        return result.reverse()
       }
-      seen.set(next,queue.length);queue.push(next);parents.push(move)
+      seen.add(next);queue.push(next);parents.push(move)
      }
     }
    }
   }
   return null
  }
- return {mask,stop,route}
+ return {mask,terrain,step,route}
 })();
 const legacyOrder=[10,12,14,16,17,19,21,22,23,24,25,26,27,28,29];
 const challenges=[

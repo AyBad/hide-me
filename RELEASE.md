@@ -1,19 +1,16 @@
-[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.6.0/downloads/HideMe-0.6.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site)
+[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.7.0/downloads/HideMe-0.7.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site) · [Vidéo du jeu](https://raw.githubusercontent.com/AyBad/hide-me/v0.7.0/docs/voyage.mp4)
 
-## Trois mondes animés
+## La route des 1 000 niveaux
 
-Du phare de la Baie des flocons aux cerisiers des Sources fleuries, puis au Palais des aurores, chaque carte a son propre chemin, son ambiance et son compagnon. Le plateau reprend le paysage et les couleurs du monde où tu joues.
+Les 30 niveaux d’origine sont suivis de 970 nouveaux défis répartis sur la suite du voyage. Les 100 mondes déclinent six paysages illustrés. Un chemin lumineux, des portails et des transitions dans les nuages remplacent les personnages de la carte.
 
-- Balaie la carte vers le bas pour voir le monde suivant ou touche son nom pour changer de destination.
-- Touche Gloups et regarde sa réaction. Quand tu termines un monde, l’animal sauvé prend sa place.
-- Gagne les 30 étoiles d’un monde pour déclencher une pluie d’étoiles et recevoir un insigne doré.
+- Touche **Mondes** pour faire défiler les niveaux déjà ouverts et retrouver ton niveau actuel. Les mondes verrouillés restent secrets.
+- Ouvre le coffre chaque jour pour gagner un coup bonus. Gagne aussi un coup à la première victoire de chaque niveau finissant par 0 ou 5. Chaque utilisation retire une unité. Les costumes sont permanents.
+- Casse les caisses au niveau 31, utilise le miel au 41, trouve une clé au 51 et emprunte les portails au 61.
+- Découvre les guirlandes saisonnières et la danse des animaux sauvés.
 
-Les 30 défis, les vies et la réserve de 3 indices restent inchangés. Pour conserver ta progression, installe la mise à jour par-dessus la version précédente ou utilise le même navigateur Safari.
-
-[Voir les trois cartes et leurs plateaux](https://github.com/AyBad/hide-me/tree/v0.6.0#trois-mondes-animés)
-
-Tests effectués dans Chromium et WebKit. Les essais sur téléphones physiques restent à faire.
+Installe l’APK par-dessus la version précédente ou utilise le même navigateur pour conserver ta progression. Les 1 000 niveaux ont été joués automatiquement dans Chromium et WebKit. Les essais sur téléphones physiques restent à faire.
 
 SHA-256 de l’APK
 
-`c362c0e411c784d06ff961799980153d32e8e093149030cdf7559d719157ced4`
+`bb8cc9ad1175ea55b0871945aa934f3cf466a72dec2747b5604df216c192b266`

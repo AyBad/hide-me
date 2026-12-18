@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#201b54"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Hide Me ! • AyBad</title><link rel="icon" href="art/gloups.svg"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="journey.css"></head>
+<title>Hide Me ! • AyBad</title><link rel="icon" href="art/gloups.svg"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="atlas.css"></head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="grid" viewBox="0 0 32 32"><rect x="2" y="2" width="12" height="12" rx="4"/><rect x="18" y="2" width="12" height="12" rx="4"/><rect x="2" y="18" width="12" height="12" rx="4"/><rect x="18" y="18" width="12" height="12" rx="4"/></symbol>
@@ -10,7 +10,7 @@
 <symbol id="reset" viewBox="0 0 32 32"><path d="M6 13A11 11 0 1 1 7 23" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M1 4L14 14L2 17Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></symbol>
 <symbol id="bulb" viewBox="0 0 32 32"><path d="M12 22C12 18 6 18 6 11A10 10 0 0 1 26 11C26 18 20 18 20 22Z" fill="#ffcd27" stroke="currentColor" stroke-width="2.7"/><path d="M12 25H20M14 29H18" stroke="currentColor" stroke-linecap="round" stroke-width="3.3"/><path d="M11 11Q11 7 15 6" fill="none" stroke="#fff9cd" stroke-linecap="round" stroke-width="3"/></symbol>
 </defs></svg>
-<main id="stage">
+<main id="stage" class="mapping">
 <div id="sky"></div>
 <header><button id="levels" aria-label="Choisir un défi"><svg><use href="#grid"/></svg></button>
 <h1 id="title"></h1>
@@ -91,11 +91,17 @@
   <button id="volume" aria-label="Son"><svg><use href="#sound"/></svg></button>
  </div>
  <div id="dock">
-  <button id="treasure" aria-label="Coffre des récompenses"><svg viewBox="0 0 64 58" stroke="#733924" stroke-width="3" stroke-linejoin="round"><path fill="#fc9840" d="M5 24V15Q5 4 17 4H47Q59 4 59 15V49Q59 54 54 54H10Q5 54 5 49Z"/><path fill="#c05928" d="M6 27H58V44H6Z"/><path fill="#ffe143" d="M13 5H20V53H13ZM44 5H51V53H44ZM3 21H61V29H3Z"/><rect x="23" y="21" width="18" height="19" rx="6" fill="#ffef82"/><path d="M32 28V33" stroke-width="5" stroke-linecap="round"/></svg>Coffre</button>
+  <button id="treasure" aria-label="Coffre des récompenses"><img src="art/chest.webp" alt=""><b>Coffre</b></button>
   <button id="play" class="main"></button>
-  <button id="center" aria-label="Revenir à mon niveau"><svg viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16 31Q3 18 3 13A13 13 0 0 1 29 13Q29 19 16 31M16 7A6 6 0 1 0 16 19A6 6 0 1 0 16 7"/></svg></button>
+  <button id="center" aria-label="Mondes"><svg viewBox="0 0 80 75">
+  <defs><radialGradient id="ball" cx=".35" cy=".2" r=".75"><stop stop-color="#bffbff"/><stop offset=".55" stop-color="#36c8ff"/><stop offset="1" stop-color="#2561d6"/></radialGradient></defs>
+  <circle cx="40" cy="37" r="31" fill="url(#ball)" stroke="#ffed96" stroke-width="4"/>
+  <path d="M17 25L29 13L38 16L36 24L28 25L28 34L22 37L15 33ZM27 40L38 38L46 44L38 51L34 60L30 55L31 49L24 45ZM48 15L56 15L64 25L56 29L60 37L51 44L44 36L40 29L48 25Z" fill="#acfa49" stroke="#55c448" stroke-width="1.6"/>
+  <path d="M12 38Q-9 68 45 45Q87 26 70 21" stroke="#ffcb36" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M10 41Q-5 63 45 43Q84 25 70 20" stroke="#ffeda4" stroke-width="2" fill="none"/><path d="M22 18Q30 11 39 12" stroke="white" opacity=".8" stroke-linecap="round" fill="none" stroke-width="5"/>
+  </svg><b>Mondes</b></button>
  </div>
 </section>
 <div id="overlay" hidden><section role="dialog" aria-modal="true" id="panel"></section></div>
 
-</main><script src="slide.js"></script><script src="route.js"></script><script src="progress.js"></script><script src="monster.js"></script><script src="challenge.js"></script><script src="game.js"></script></body></html>
+</main><script src="slide.js"></script><script src="campaign.js"></script><script src="route.js"></script><script src="progress.js"></script><script src="monster.js"></script><script src="challenge.js"></script><script src="game.js"></script></body></html>

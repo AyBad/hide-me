@@ -11,7 +11,7 @@ with sync_playwright() as pw:
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.goto('http://127.0.0.1:3000/')
-  assert page.locator('.locked').count()==29
+  assert page.locator('.locked').count()==9
   assert page.inner_text('#available')=='3/3'
   assert not page.locator('#undo').count()
   page.tap('[data-index="1"]')
@@ -53,17 +53,18 @@ with sync_playwright() as pw:
    assert 'Réserve pleine' in page.inner_text('.prize')
    assert page.evaluate('profile.hints')==3
    page.tap('#next')
-  assert page.locator('.locked').count()==0
+   if n in [9,19]:page.tap('#play')
+  assert page.locator('.locked').count()==9
   page.reload()
   assert page.inner_text('#stock')=='6/6'
   assert '90' in page.inner_text('#score')
   page.tap('#treasure')
   page.tap('[data-gift="3"]');page.tap('[data-gift="20"]');page.tap('[data-gift="30"]')
   page.tap('#return');page.tap('#play')
-  assert page.inner_text('#title')=='Niveau 30'
-  assert page.evaluate('profile.ice===3&&profile.fur===20&&profile.crown===30')
+  assert page.inner_text('#title')=='Niveau 31'
+  assert page.evaluate('profile.ice===3&&profile.fur===20&&profile.hat===30')
   page.tap('#bonus')
-  assert page.inner_text('#remaining').startswith('19 ')
+  assert page.inner_text('#remaining').startswith('5 ')
   assert page.is_disabled('#bonus')
   assert not errors,errors
   print(engine,'all OK')

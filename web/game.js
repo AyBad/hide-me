@@ -27,7 +27,7 @@ function volume(){ for(const id of ['mute','volume']){ $(id).classList.toggle('o
 $('volume').onclick=$('mute').onclick=()=>{quiet=!quiet;save('quiet',quiet);volume();sound(600)};volume();
 
 function panel(html){
- $('panel').innerHTML=html;
+ $('panel').className='';$('panel').innerHTML=html;
  $('world').inert=$('challenge').inert=true;
  $('overlay').hidden=false
 }

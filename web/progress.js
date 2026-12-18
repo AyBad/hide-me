@@ -3,17 +3,19 @@ const maxHints=3, rechargeTime=20*60*1000;
 const rewards={
  3:['Glace émeraude','ice',-46],5:['Coup bonus'],8:['Gloups corail','fur',['#ffceb1','#ff8165','#c33559']],
  10:['Sixième vie'],15:['Glace fraise','ice',130],20:['Gloups menthe','fur',['#bfffea','#54dbba','#219685']],
- 25:['Glace dorée','ice',215],30:['Couronne de Gloups','crown',true]
+ 25:['Glace dorée','ice',215],30:['Couronne','hat','crown'],40:['Pirate','hat','pirate'],60:['Magicien','hat','wizard'],100:['Bonnet','hat','winter']
 };
 function loadProfile(){
  const data=read('journeyV1',null);
  if(data){
   data.hints=Math.max(0,Math.min(maxHints,Math.floor(data.hints)||0));
+  data.bonuses??=data.records[4]?1:0;
+  data.hat??=data.crown?30:0;
   return data
  }
  const old=read('challenges',{}),records={};
  legacyOrder.forEach((n,i)=>{if(old[i]>0)records[n]=old[i]});
- return {records,lives:5,nextAt:0,hints:maxHints,run:null,ice:0,fur:0,crown:0}
+ return {records,lives:5,nextAt:0,hints:maxHints,run:null,ice:0,fur:0,hat:0,bonuses:0}
 }
 function persist(){save('journeyV1',profile)}
 function currentLevel(){
@@ -41,6 +43,8 @@ function loseLife(){
  if(!profile.nextAt)profile.nextAt=Date.now()+rechargeTime;
  persist();refresh()
 }
+function hasPrize(level){return !!rewards[level]||level%5===0}
+function today(){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
 function award(index,stars){
  const first=!profile.records[index],level=index+1;
  let note='';
@@ -50,7 +54,8 @@ function award(index,stars){
   else note='Réserve pleine';
   note+=' · '+profile.hints+'/'+maxHints;
   if(level===10)profile.lives++;
-  if(rewards[level])note+='<br>Débloqué · '+rewards[level][0]
+  if(level%5===0){profile.bonuses++;note+=' · +1 coup bonus'}
+  if(rewards[level]&&level!==5)note+='<br>Débloqué · '+rewards[level][0]
  }
  profile.records[index]=Math.max(stars,profile.records[index]||0);
  profile.run=null;persist();refresh();
@@ -60,6 +65,7 @@ function refresh(){
  replenish();
  const seconds=Math.max(0,Math.ceil((profile.nextAt-Date.now())/1000));
  const time=Math.floor(seconds/60)+'∶'+String(seconds%60).padStart(2,'0');
+ $('treasure').classList.toggle('ready',profile.daily!==today());
  $('stock').textContent=profile.lives+'/'+capacity();
  $('hearts').textContent='♥ '+profile.lives;
  $('clock').textContent=profile.nextAt?time:'Plein';
@@ -78,17 +84,27 @@ function applyStyle(){
  $('stage').style.setProperty('--ice',(rewards[profile.ice]?.[2]||0)+'deg');
  const fur=rewards[profile.fur]?.[2]||['#dda3ff','#b967fd','#7438c9'];
  document.querySelectorAll('#fur stop').forEach((el,i)=>el.setAttribute('stop-color',fur[i]));
- $('stage').classList.toggle('royal',!!profile.crown)
+ $('stage').dataset.hat=rewards[profile.hat]?.[2]||''
 }
 function chest(){
- panel('<h2>Mon coffre</h2><p>Choisis tes couleurs en touchant une récompense débloquée.</p>'+
-  Object.entries(rewards).map(([level,[name,key]])=>{
-   const active=earned(level),on=active&&(!key||profile[key]==level);
-   return '<button class="gift '+(on?'on':'')+'" data-gift="'+level+'" '+(!key||!active?'disabled':'')+'><span>'+name+'</span><small>'+(on?'✓':active?'Porter':'Niv. '+level)+'</small></button>'
-  }).join('')+'<button class="main" id="return">Retour</button>');
+ const available=profile.daily!==today();
+ panel('<h2>Mon coffre</h2><div class="supplies"><span>♥ '+profile.lives+'/'+capacity()+'</span><span>Indices '+profile.hints+'/3</span><span>Coups ×'+profile.bonuses+'</span></div>'+
+ '<button id="daily" '+(available?'':'disabled')+'><img src="art/chest.webp" alt=""><span>'+(available?'Cadeau du jour<small>Recevoir +1 coup bonus</small>':'Cadeau reçu<small>À demain !</small>')+'</span></button>'+
+ '<p>Gagne un coup bonus tous les 5 niveaux. Chaque utilisation en retire un du coffre.</p><div id="looks" class="shelf">'+
+ Object.entries(rewards).filter(([,r])=>r[1]).map(([level,[name,key,val]])=>{
+  const active=earned(level),on=active&&profile[key]==level;
+  const icon=key==='ice'?'<img style="filter:hue-rotate('+val+'deg)" src="art/ice.svg" alt="">':key==='fur'?'<i style="background:'+val[1]+'"></i>':'<i class="hat '+val+'"></i>';
+  return '<button class="gift '+(on?'on':'')+'" data-gift="'+level+'" '+(!active?'disabled':'')+'>'+icon+'<span>'+name+'</span><small>'+(on?'Porté ✓':active?'Porter':'Niv. '+level)+'</small></button>'
+ }).join('')+'</div><button class="main" id="return">Retour</button>');
+ $('panel').classList.add('collection');
+ $('daily').onclick=()=>{
+  if(profile.daily===today())return;
+  profile.daily=today();profile.bonuses++;persist();refresh();chest();
+  sound(523,659,784,1047);burst($('panel'),102,164)
+ };
  document.querySelectorAll('.gift:enabled').forEach(el=>el.onclick=()=>{
-  const level=+el.dataset.gift,key=rewards[level][1];
-  profile[key]=profile[key]===level?0:level;applyStyle();persist();sound(659,784);chest()
+  const level=+el.dataset.gift,key=rewards[level][1],scroll=$('looks').scrollTop;
+  profile[key]=profile[key]===level?0:level;applyStyle();persist();sound(659,784);chest();$('looks').scrollTop=scroll
  });
  $('return').onclick=closePanel
 }
@@ -129,12 +145,7 @@ function advert(){
 }
 function setupMap(){
  mapGestures();
- $('center').onclick=centerLevel;
- $('journey').onscroll=()=>{
-  if(mode!=='map')return;
-  const z=Math.min(2,Math.max(0,2-Math.round($('journey').scrollTop/$('journey').clientHeight)));
-  if(z!==seenZone)showZone(z)
- };
+ $('center').onclick=zonePanel;
  $('treasure').onclick=chest;
  $('lives').onclick=livesPanel;
  $('hints').onclick=()=>info('Tes indices','Un indice montre jusqu’à deux mouvements, l’un après l’autre. Touche les flèches pour les jouer.<br><br>La première victoire de chaque niveau rapporte un indice. Tu peux en garder 3 au maximum.');
