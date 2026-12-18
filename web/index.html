@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#201b54"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Hide Me ! • AyBad</title><link rel="icon" href="art/gloups.svg"><link rel="stylesheet" href="game.css"></head>
+<title>Hide Me ! • AyBad</title><link rel="icon" href="art/gloups.svg"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="journey.css"></head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="grid" viewBox="0 0 32 32"><rect x="2" y="2" width="12" height="12" rx="4"/><rect x="18" y="2" width="12" height="12" rx="4"/><rect x="2" y="18" width="12" height="12" rx="4"/><rect x="18" y="18" width="12" height="12" rx="4"/></symbol>
@@ -78,9 +78,24 @@
  <div id="rink" aria-label="Grille des défis"></div>
  <div id="mission" role="status"></div>
  <footer><button id="restart" aria-label="Recommencer le défi"><svg><use href="#reset"/></svg></button>
- <button id="undo" class="main"><svg viewBox="0 0 32 32"><path d="M1 13L13 2V9C26 9 31 16 31 29C26 20 20 17 13 17V24Z"/></svg>Annuler</button>
- <button id="clue" aria-label="Règles et indice"><svg><use href="#bulb"/></svg></button></footer>
+ <button id="clue" class="main"><svg><use href="#bulb"/></svg>Indice <b id="balance"></b></button>
+ <button id="bonus" aria-label="Coup bonus">+1</button></footer>
+ <span id="hearts"></span><button id="help" aria-label="Règles">?</button>
+</section>
+<section id="world" hidden>
+ <div id="journey"><div id="road"></div></div>
+ <div id="hud">
+  <button id="lives" aria-label="Vies et recharge"><i>♥</i><span id="stock"></span><small id="clock"></small></button>
+  <span id="score"></span>
+  <button id="hints" aria-label="Comment gagner des indices"><svg><use href="#bulb"/></svg><span id="available"></span></button>
+  <button id="volume" aria-label="Son"><svg><use href="#sound"/></svg></button>
+ </div>
+ <div id="dock">
+  <button id="treasure" aria-label="Coffre des récompenses"><svg viewBox="0 0 64 58" stroke="#733924" stroke-width="3" stroke-linejoin="round"><path fill="#fc9840" d="M5 24V15Q5 4 17 4H47Q59 4 59 15V49Q59 54 54 54H10Q5 54 5 49Z"/><path fill="#c05928" d="M6 27H58V44H6Z"/><path fill="#ffe143" d="M13 5H20V53H13ZM44 5H51V53H44ZM3 21H61V29H3Z"/><rect x="23" y="21" width="18" height="19" rx="6" fill="#ffef82"/><path d="M32 28V33" stroke-width="5" stroke-linecap="round"/></svg>Coffre</button>
+  <button id="play" class="main"></button>
+  <button id="center" aria-label="Revenir à mon niveau"><svg viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16 31Q3 18 3 13A13 13 0 0 1 29 13Q29 19 16 31M16 7A6 6 0 1 0 16 19A6 6 0 1 0 16 7"/></svg></button>
+ </div>
 </section>
 <div id="overlay" hidden><section role="dialog" aria-modal="true" id="panel"></section></div>
 
-</main><script src="slide.js"></script><script src="monster.js"></script><script src="challenge.js"></script><script src="game.js"></script></body></html>
+</main><script src="slide.js"></script><script src="route.js"></script><script src="progress.js"></script><script src="monster.js"></script><script src="challenge.js"></script><script src="game.js"></script></body></html>

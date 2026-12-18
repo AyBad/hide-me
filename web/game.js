@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 let mode='loading';
 function resize(){
  const w=innerWidth,h=innerHeight, scale=Math.min(w/410,h/790);
+ $('stage').style.setProperty('--mapH',h/scale+'px');
  $('stage').style.transform='translate('+((w-420*scale)/2)+'px,'+((h-800*scale)/2)+'px) scale('+scale+')';
 }
 window.addEventListener('resize',resize);resize();
@@ -22,12 +23,20 @@ function sound(...notes){
  });
  }catch{}
 }
-function volume(){ $('mute').classList.toggle('off',quiet);$('mute').setAttribute('aria-pressed',String(!quiet)) }
-$('mute').onclick=()=>{quiet=!quiet;save('quiet',quiet);volume();sound(600)};volume();
+function volume(){ for(const id of ['mute','volume']){ $(id).classList.toggle('off',quiet);$(id).setAttribute('aria-pressed',String(!quiet)) } }
+$('volume').onclick=$('mute').onclick=()=>{quiet=!quiet;save('quiet',quiet);volume();sound(600)};volume();
 
 function panel(html){
  $('panel').innerHTML=html;
+ $('world').inert=$('challenge').inert=true;
  $('overlay').hidden=false
 }
-$('levels').onclick=()=>{if(mode==='expert')expert.menu()};
-expert.start();
+function closePanel(){
+ $('overlay').hidden=true;
+ $('world').inert=$('challenge').inert=false
+}
+const profile=loadProfile();
+setupMap();
+$('levels').onclick=()=>expert.leave(false);
+if(profile.run)expert.start(profile.run.index,profile.run);
+else showMap();

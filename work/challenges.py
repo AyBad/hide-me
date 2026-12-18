@@ -11,40 +11,19 @@ with sync_playwright() as pw:
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.goto('http://127.0.0.1:3000/')
-  page.wait_for_function("mode==='expert'")
-  page.tap('#levels')
-  assert page.locator('.levelKey:disabled').count()==12
-  page.tap('[data-index="10"]')
-  assert page.inner_text('#title')=='Défi 11'
-  page.tap('#levels')
+  assert page.locator('.locked').count()==29
+  assert page.inner_text('#available')=='3/3'
+  assert not page.locator('#undo').count()
+  page.tap('[data-index="1"]')
+  assert page.inner_text('h2')=='Niveau 2'
+  page.tap('#ok')
   page.tap('[data-index="0"]')
-  page.tap('#clue')
-  page.tap('#hint')
-  assert page.locator('.mark').count()==1
-  page.tap('.mark')
-  assert page.inner_text('#remaining').startswith('6 ')
-  page.tap('#undo')
-  assert page.inner_text('#remaining').startswith('7 ')
-  page.tap('#restart')
-  # A non-winning cycle must exhaust the move budget.
-  page.evaluate("""()=>{
-    for(let i=0;i<7;i++){
-      const c=document.querySelector('[data-cube="2"]');
-      c.dispatchEvent(new KeyboardEvent('keydown',{key:i%2?'ArrowLeft':'ArrowRight'}))
-    }
-  }""")
-  page.wait_for_selector('#retry')
-  assert page.inner_text('h2')=='Gloups a gagné !'
-  assert page.locator('.eaten').count()==3
-  page.tap('#next')
-  assert page.inner_text('#remaining').startswith('1 ')
-  page.tap('#restart')
   if engine=='chromium':
    session=page.context.new_cdp_session(page)
    def touch(t,x,y):
     session.send('Input.dispatchTouchEvent',{'type':'touch'+t,'touchPoints':[] if t=='End' else [{'x':x,'y':y}]})
-  for n in range(15):
-   assert page.inner_text('#title')=='Défi '+str(n+1)
+  for n in range(30):
+   assert page.inner_text('#title')=='Niveau '+str(n+1)
    level=page.evaluate('challenges['+str(n)+']')
    sol=page.evaluate('''n=>{const c=challenges[n];return slideRules.route(c,c.start,c.par+2)}''',n)
    assert len(sol)==level['par']
@@ -53,7 +32,7 @@ with sync_playwright() as pw:
     j=state.index(move['from'])
     el=page.locator('[data-cube="'+str(j)+'"]')
     d=move['dir']
-    if n in [0,10,14]:
+    if n in [0,10,29]:
      rect=el.bounding_box()
      x,y=rect['x']+rect['width']/2,rect['y']+rect['height']/2
      dx,dy=[(0,-29),(29,0),(0,29),(-29,0)][d]
@@ -71,19 +50,21 @@ with sync_playwright() as pw:
    assert page.inner_text('.stars')=='★★★'
    assert page.locator('#monster.disappointed').count()==1
    print(engine,n+1,'optimal',len(sol),flush=True)
-   page.wait_for_timeout(300)
+   assert 'Réserve pleine' in page.inner_text('.prize')
+   assert page.evaluate('profile.hints')==3
    page.tap('#next')
-   page.wait_for_timeout(80)
-   print('after',page.evaluate('mode'),page.inner_text('#title'),flush=True)
-  assert page.locator('.levelKey:disabled').count()==0
+  assert page.locator('.locked').count()==0
   page.reload()
-  page.wait_for_function("mode==='expert'")
-  assert page.inner_text('#title')=='Défi 15'
-  page.tap('#levels')
-  assert '45 / 45' in page.inner_text('.summary')
-  assert page.locator('#classic').count()==0
-  page.tap('#resume')
-  assert page.inner_text('#title')=='Défi 15'
+  assert page.inner_text('#stock')=='6/6'
+  assert '90' in page.inner_text('#score')
+  page.tap('#treasure')
+  page.tap('[data-gift="3"]');page.tap('[data-gift="20"]');page.tap('[data-gift="30"]')
+  page.tap('#return');page.tap('#play')
+  assert page.inner_text('#title')=='Niveau 30'
+  assert page.evaluate('profile.ice===3&&profile.fur===20&&profile.crown===30')
+  page.tap('#bonus')
+  assert page.inner_text('#remaining').startswith('19 ')
+  assert page.is_disabled('#bonus')
   assert not errors,errors
   print(engine,'all OK')
   b.close()

@@ -12,8 +12,9 @@ with sync_playwright() as pw:
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.add_init_script("""localStorage.setItem('aybad.mode','"classic"');localStorage.setItem('aybad.challenges','{"0":2,"1":1}')""")
   page.goto('http://127.0.0.1:3000/')
-  page.wait_for_function("mode==='expert'")
-  assert page.inner_text('#title')=='Défi 1'
+  assert page.evaluate("profile.records[10]===2&&profile.records[12]===1")
+  page.evaluate("profile.records[4]=3;expert.start(10);document.getElementById('bonus').click()")
+  assert page.inner_text('#title')=='Niveau 11'
   page.evaluate("""()=>{
     window.go=(k,key)=>document.querySelector('[data-cube="'+k+'"]').dispatchEvent(new KeyboardEvent('keydown',{key:'Arrow'+key}));
     for(let i=0;i<6;i++)go(2,i%2?'Left':'Right')
@@ -34,10 +35,12 @@ with sync_playwright() as pw:
   page.tap('#next')
   assert page.locator('.eaten').count()==0
   assert page.locator('#monster.full').count()==0
-  page.tap('#restart')
+  assert page.evaluate('profile.lives')==4
+  page.tap('#bonus')
+  page.evaluate("go(2,'Right');go(2,'Left')")
   page.evaluate("""()=>{
-    go(2,'Right');go(2,'Left');
-    const c=challenges[0],state=[...c.start];
+
+    const c=challenges[10],state=[...c.start];
     for(const {from,to,dir} of slideRules.route(c,c.start,c.par)){
      const j=state.indexOf(from);go(j,['Up','Right','Down','Left'][dir]);state[j]=to
     }
@@ -50,7 +53,7 @@ with sync_playwright() as pw:
   assert page.locator('.eaten').count()==0 and page.locator('.covered').count()==3
   assert page.locator('#monster.disappointed .tear').first.is_visible()
   assert page.inner_text('.stars')=='★★☆'
-  assert page.evaluate("read('challenges',{})[1]") == 1
+  assert page.evaluate("read('journeyV1',{}).records[12]") == 1
   page.tap('#next')
   assert page.locator('#monster.disappointed').count()==0
   assert not errors,errors

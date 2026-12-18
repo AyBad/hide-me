@@ -10,3 +10,5 @@ dist/
 .env.*
 !work/challenges.py
 !work/reactions.py
+!work/map.py
+!work/progress.py

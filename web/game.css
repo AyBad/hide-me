@@ -1,7 +1,7 @@
 @font-face{font-family:Fred;src:url(fredoka.woff2)}@font-face{font-family:Nun;src:url(nunito.woff2)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 [hidden]{display:none!important}
-body{margin:0;position:fixed;inset:0;overflow:hidden;background:linear-gradient(#201b54,#5a77be,#2b3175);font:20px Nun, sans-serif;color:#543125;touch-action:none}
+body{margin:0;position:fixed;inset:0;overflow:hidden;background:linear-gradient(#201b54,#5a77be,#2b3175);font:20px Nun, sans-serif;color:#543125;touch-action:auto}
 #stage{width:420px;height:800px;position:absolute;transform-origin:0 0;text-align:center;isolation:isolate}
 #sky{position:absolute;inset:-200px -220px;background:url(art/snow.svg) center/100% 100%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent)}
 header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:25px;right:25px;top:31px}
@@ -50,15 +50,6 @@ footer svg{width:33px;height:33px}
 #rink .mark.aim{background:#df670f}
 #mission{position:absolute;left:15px;right:15px;top:628px;border-radius:22px;background:#24205edb;color:#fff8cc;padding:7px 3px 9px;font:20px/1.12 Fred;text-shadow:0 2px #1a1852}
 #mission small{display:block;color:white;font:16px/1.3 Nun}
-#undo{font-size:27px}
-#undo:disabled{background:linear-gradient(#d7dfef,#96add6);box-shadow:inset 0 4px #fff,inset 0 -5px #6683c3,0 5px #313c6f;color:#3a4675;text-shadow:none;border-color:#253774;cursor:default}
-#undo svg{filter:none}
-.tier{font:19px Fred;margin:9px auto 2px}
-#panel .levelKey{display:inline-flex;flex-direction:column;width:53px;height:55px;margin:6px 4px;border-radius:17px}
-.levelKey:disabled{background:#d7b585;box-shadow:0 4px #845234;color:#855939}
-.levelKey.current{background:#92ec8b;box-shadow:0 4px #28683a}
-.levelKey small{font-size:12px;line-height:1;color:#854c11}
-.levelKey small:empty{display:none}
 @media(prefers-reduced-motion:reduce){#rink .cube{transition:none}}
 /* Gloups */
 #monster{position:absolute;top:129px;left:147px;width:126px;height:102px;pointer-events:none;transform-origin:50% 70%}
