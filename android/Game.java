@@ -26,6 +26,7 @@ public final class Game extends Activity {
                 if (url.startsWith(ORIGIN)) {
                     String file = url.substring(ORIGIN.length());
                     String type = file.endsWith(".js") ? "application/javascript" :
+                        file.endsWith(".webp") ? "image/webp" :
                         file.endsWith(".css") ? "text/css" :
                         file.endsWith(".svg") ? "image/svg+xml" :
                         file.endsWith(".woff2") ? "font/woff2" : "text/html";

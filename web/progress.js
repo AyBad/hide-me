@@ -45,6 +45,7 @@ function award(index,stars){
  const first=!profile.records[index],level=index+1;
  let note='';
  if(first){
+  lastStop=index;
   if(profile.hints<maxHints){profile.hints++;note='+1 indice'}
   else note='Réserve pleine';
   note+=' · '+profile.hints+'/'+maxHints;
@@ -68,43 +69,6 @@ function refresh(){
   $('watch').hidden=!profile.nextAt;
   $('lifeCount').textContent='♥ '+$('stock').textContent
  }
-}
-function showMap(){
- gloups.reset();closePanel();mode='map';
- $('stage').classList.remove('ended');$('stage').classList.add('mapping');
- $('challenge').hidden=true;$('world').hidden=false;
- const n=currentLevel();
- $('play').textContent='Jouer · '+(n+1);
- $('score').innerHTML='<i>★</i>'+Object.values(profile.records).reduce((a,b)=>a+b,0);
- $('road').replaceChildren();
- const titles=['Prairie sucrée','Vallée framboise','Sommets givrés'];
- titles.forEach((t,i)=>{
-  const label=document.createElement('div');label.className='ribbon';
-  label.textContent=t;label.style.top=(1550-i*673)+'px';$('road').append(label);
-  const friend=document.createElement('img');friend.className='mascot';friend.alt='';
-  friend.src='art/'+['fox','chick','rabbit'][i]+'.svg';friend.style.top=(1610-i*673)+'px';
-  friend.style.left=(i===1?73:263)+'px';$('road').append(friend)
- });
- routePoints.forEach(([x,y],i)=>{
-  const btn=document.createElement('button'),locked=!unlocked(i),stars=profile.records[i]||0;
-  btn.className='node '+(locked?'locked':i===n?'current':'done');
-  btn.style.left=x+'px';btn.style.top=y+'px';btn.dataset.index=i;
-  btn.setAttribute('aria-label','Niveau '+(i+1)+(locked?', verrouillé':stars?', '+stars+' étoiles':''));
-  btn.innerHTML=(i+1)+(locked?'<span class="lock"></span>':'')+
-   (i===n?'<img src="art/penguin.svg" alt="">':'')+
-   (stars?'<small>'+'★'.repeat(stars)+'</small>':'')+
-   (rewards[i+1]&&!stars?'<b class="parcel"></b>':'');
-  btn.onclick=()=>{
-   if(!locked){expert.start(i);return}
-   info('Niveau '+(i+1),'Termine le niveau '+i+' pour ouvrir ce passage.'+
-    (rewards[i+1]?'<br>Récompense · '+rewards[i+1][0]:''))
-  };
-  $('road').append(btn)
- });
- refresh();centerLevel()
-}
-function centerLevel(){
- $('journey').scrollTop=routePoints[currentLevel()][1]-$('journey').clientHeight*.66
 }
 function info(title,body){
  panel('<h2>'+title+'</h2><p>'+body+'</p><button class="main" id="ok">Compris</button>');
@@ -164,8 +128,13 @@ function advert(){
  frame=requestAnimationFrame(tick)
 }
 function setupMap(){
+ mapGestures();
  $('center').onclick=centerLevel;
- $('play').onclick=()=>expert.start(currentLevel());
+ $('journey').onscroll=()=>{
+  if(mode!=='map')return;
+  const z=Math.min(2,Math.max(0,2-Math.round($('journey').scrollTop/$('journey').clientHeight)));
+  if(z!==seenZone)showZone(z)
+ };
  $('treasure').onclick=chest;
  $('lives').onclick=livesPanel;
  $('hints').onclick=()=>info('Tes indices','Un indice montre jusqu’à deux mouvements, l’un après l’autre. Touche les flèches pour les jouer.<br><br>La première victoire de chaque niveau rapporte un indice. Tu peux en garder 3 au maximum.');

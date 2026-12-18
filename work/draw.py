@@ -70,60 +70,6 @@ p('M20 39L35 25L97 9L111 21L57 38L39 66L25 76','eff4ff')
 p('M40 23Q32 5 63 10Q75 -1 94 6Q118 -1 127 21Q132 38 116 34Q107 55 95 35Q82 22 63 31Q43 45 40 23','95da45',outline,3)
 flower(83,18,.84)
 end('rock')
-# La Banquise
-r=Random(72)
-start(860,1200,'-220 -200 860 1200')
-grad('midnight','1c1753','33297c','4264c3','91e8ff')
-grad('frost','e7fcff','bcf2ff','92d7ff','8db6ff')
-grad('pine','2b8aaf','285594','27356c')
-grad('cap','ffffff','e1fbff','9dd9ff')
-grad('bank','d2f6ff','699eea','3955a3','202459')
-rect(-220,-200,860,550,0,'url(#midnight)')
-for i in range(3):
- add(f'<linearGradient id="aurora{i}" x2="0" y2="100%"><stop stop-color="#84ffba" stop-opacity="0"/><stop offset="1" stop-color="#68fff1" stop-opacity=".38"/></linearGradient>')
- group(i*47,-i*18)
- p('M-300 -125H700V10C300 30 130 260 -220 80L-300 30Z',f'url(#aurora{i})')
- close()
-for _ in range(180):
- x,y=r.randrange(-200,636),r.randrange(-88,223)
- e(x,y,1,1,'daffff')
- if _%9==0:
-  group(x,y,r.uniform(.5,1.3));p('M0 -7L2 -1L6 0L2 1L0 7L-2 1L-6 0L-2 -1Z','fffde1');close()
-for rad in [45,37,32]:e(318,122,rad,rad,'fff7bd30')
-e(318,122,26,26,'fff8be')
-for x,y,k in [(305,125,5),(315,138,3),(329,109,4)]:e(x,y,k,k,'f7dc9b')
-for x,y,z in [(-110,110,1.3),(110,161,1),(336,168,1),(406,141,1.1),(8,138,1.3),(558,131,1.4)]:
- group(x,y,z)
- p('M-118 150L-5 5Q0 -3 5 5L122 150Z','6488d1')
- p('M0 5L119 150H30Z','415eaf')
- p('M-53 67L-5 4Q0 -4 5 4L54 68L29 55L18 60L0 36L-22 60L-30 52Z','f2faff')
- close()
-def fir(x,y,z):
- group(x,y,z)
- rect(-6,-43,12,48,3,'35417a')
- for a,top in [(44,-85),(36,-116),(25,-144)]:
-  group(0,top,a/44)
-  p('M-45 66L-7 6Q0 -6 7 6L45 66Q52 78 0 81Q-50 79 -45 66','url(#pine)')
-  p('M-44 56L-7 5Q0 -7 7 5L43 56Q50 71 24 61Q17 74 5 59Q-4 74 -14 58Q-25 64 -26 58Q-53 73 -44 56','url(#cap)')
-  close()
- close()
-for x in range(-200,650,23):fir(x,267,r.uniform(.25,.55))
-p('M-220 249Q-55 208 90 253T336 249T640 222V1000H-220Z','url(#frost)')
-for x,z in [(-63,2.4),(483,2.4),(-1,1.5),(417,1.3),(51,.72),(362,.66),(-160,2),(532,1.8)]:fir(x,277,z)
-for i in range(80):
- x,y=r.randrange(-120,558),r.randrange(285,683)
- e(x,y,r.randrange(4,24),r.uniform(1,3),'ffffff56' if i%2 else '2c83f71c',t=-9)
-for i in range(36):
- group(r.randrange(20,399),r.randrange(300,660),r.uniform(.35,.8))
- p('M0 -9L2 -2L7 0L2 2L0 9L-2 2L-7 0L-2 -2Z','ffffffbf');close()
-p('M-220 451Q-58 418 72 646Q204 717 354 642Q484 429 640 451V1000H-220Z','url(#bank)')
-for side in range(2):
- if side:add('<g transform="translate(420 0) scale(-1 1)">')
- for x,y,z in [(-20,646,1.35),(26,680,.7),(-75,590,1.3),(-140,571,1.6),(58,698,.44)]:fir(x,y,z)
- for x,y in [(8,722),(59,792),(132,808),(200,850),(-90,652)]:
-  e(x,y+15,74,57,'375baa');e(x,y,70,43,'url(#cap)')
- if side:close()
-end('snow')
 start(120,126)
 edge='252345'
 grad('down','5166b2','273267')

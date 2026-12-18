@@ -1,6 +1,6 @@
-# Hide Me ! · AyBad · 0.5.0
+# Hide Me ! · AyBad · 0.6.0
 
-[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.5.0/downloads/HideMe-0.5.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site) · [Version 0.5.0](https://github.com/AyBad/hide-me/releases/tag/v0.5.0)
+[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.6.0/downloads/HideMe-0.6.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site) · [Version 0.6.0](https://github.com/AyBad/hide-me/releases/tag/v0.6.0)
 
 ## Cache les animaux avant le festin de Gloups
 
@@ -8,11 +8,22 @@ Sur une grille de glace, glisse les blocs jusqu’à ce qu’ils recouvrent tous
 
 Gloups suit tes mouvements. Lorsque tous les animaux sont cachés, même au dernier coup, il verse une larme. À court de coups, il avale les animaux à découvert.
 
-<img src="docs/carte.png" width="240" alt="Carte de la Prairie sucrée"> <img src="docs/indice.png" width="240" alt="Un indice pour guider le premier mouvement">
+## Trois mondes animés
+
+Fais glisser la carte de haut en bas pour découvrir le monde suivant. Touche le nom d’un monde pour afficher les trois destinations et leurs étoiles. Le bouton de localisation te ramène à ton niveau.
+
+Dans chaque monde, la carte et la grille partagent le même décor. Les flocons de la baie laissent place aux pétales des cerisiers, puis aux étincelles du palais. Les animations respectent le réglage de réduction des mouvements.
+
+| Baie des flocons · 1 à 10 | Sources fleuries · 11 à 20 | Palais des aurores · 21 à 30 |
+|---|---|---|
+| ![Carte de la baie](docs/carte.png) | ![Carte des sources](docs/sources.png) | ![Carte du palais](docs/palais.png) |
+| ![Plateau de la baie](docs/indice.png) | ![Plateau des sources](docs/plateau-sources.png) | ![Plateau du palais](docs/plateau-palais.png) |
+
+Touche Gloups pour le faire réagir. Termine le dernier niveau du monde pour laisser sa place au compagnon sauvé. Collecte les 30 étoiles d’un monde pour obtenir son insigne doré.
 
 ## Le voyage
 
-La Prairie sucrée, la Vallée framboise et les Sommets givrés comptent dix niveaux chacun. Termine les niveaux dans l’ordre pour progresser. Il faut entre 1 et 18 déplacements pour réussir chaque défi de façon optimale. La première zone accorde deux coups de marge, la deuxième un seul et la troisième exige un trajet optimal.
+Chaque monde compte dix niveaux. Termine les niveaux dans l’ordre pour progresser. Il faut entre 1 et 18 déplacements pour réussir chaque défi de façon optimale. La première zone accorde deux coups de marge, la deuxième un seul et la troisième exige un trajet optimal.
 
 - **Indices** — Tu démarres avec 3 indices et tu ne peux jamais en garder plus de 3. Chaque première victoire en rapporte un si la réserve a de la place. Un indice indique le bloc, la direction et la destination pour deux mouvements au maximum. Suis la première flèche pour voir la suite. Si tu joues un autre coup, le guidage s’arrête. Si tu ne peux plus gagner, le jeu conserve ton indice.
 - **Étoiles** — Une solution optimale sans aide vaut trois étoiles. Une solution plus longue ou un coup bonus en vaut deux. Utiliser un indice limite le résultat à une étoile. Tu peux rejouer pour améliorer ton record sur les 90 étoiles de la carte.
@@ -40,4 +51,5 @@ Avec Python, Playwright, Chromium dans /usr/bin/chromium et les bibliothèques W
 - `python work/challenges.py` vérifie les 30 solutions optimales, les gestes, les récompenses et la sauvegarde. Le solveur utilise une recherche en largeur dans web/slide.js.
 - `python work/reactions.py` vérifie le transfert des scores, les réactions animées, la protection des animaux cachés et la victoire au dernier coup.
 - `python work/progress.py` vérifie le plafond des indices, le guidage sur deux coups, la reprise, les vies et la publicité.
-- `python work/map.py` génère le paysage et les coordonnées des niveaux. `python work/draw.py` génère les décors de jeu et les pièces. `python work/icon.py` génère les icônes à partir du personnage vectoriel de web/index.html.
+- `python work/map.py` vérifie la navigation entre les mondes, les réactions de la carte, les thèmes du plateau et le monde parfait.
+- `web/route.js` définit le tracé et les positions des niveaux. Les trois paysages originaux générés pour cette version se trouvent dans `web/art/` au format WebP. `python work/draw.py` génère les pièces de jeu. `python work/icon.py` génère les icônes à partir du personnage vectoriel de web/index.html.

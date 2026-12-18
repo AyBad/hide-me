@@ -24,7 +24,7 @@ const expert=(()=>{
   moves=run?.moves||0;guide=run?.guide||[];
   gloups.reset();closePanel();$('stage').classList.remove('ended','mapping');
   $('title').textContent='Niveau '+(n+1);
-  $('world').hidden=true;$('challenge').hidden=false;
+  $('world').hidden=true;$('challenge').hidden=false;enterZone(n);
   const rink=$('rink');rink.replaceChildren();
   blocks=[...(run?.blocks||puzzle.start)];
   for(let i=0;i<25;i++){
@@ -157,11 +157,12 @@ const expert=(()=>{
   if(won||moves===limit){
    mode='result';
    const stars=usedHint?1:moves===puzzle.par&&!bonus?3:2;
+   const perfect=won&&stars===3&&worldStars(Math.floor(index/10))-(profile.records[index]||0)===27&&profile.records[index]!==3;
    let note='';
    if(won)note=award(index,stars);
    else loseLife();
    say(won?'Tous cachés !':'Gloups passe à table !');
-   setTimeout(()=>finish(won,stars,note),220)
+   setTimeout(()=>finish(won,stars,note,perfect),220)
   }else{
    checkpoint();
    if(guide.length){showStep();return}
@@ -200,7 +201,7 @@ const expert=(()=>{
   panel('<h2>'+(restart?'Recommencer ?':'Retour à la carte ?')+'</h2><p>Tu perdras une vie en quittant ce niveau.</p><button class="main" id="resume">Continuer</button><button class="wide" id="leave">'+(restart?'Recommencer':'Quitter')+' · −1 vie</button>');
   $('resume').onclick=closePanel;$('leave').onclick=exit
  }
- async function finish(won,stars,note){
+ async function finish(won,stars,note,perfect){
   const exposed=targets.filter((el,i)=>!blocks.includes(puzzle.goals[i]));
   try{
    if(won)await gloups.sad();
@@ -214,12 +215,16 @@ const expert=(()=>{
   sound(...(won?[523,659,784,1047]:[349,247,165]));
   const report=exposed.length===1?'Gloups a avalé le dernier animal visible.':'Gloups a avalé les '+exposed.length+' animaux restés visibles.';
   const next=won&&index<challenges.length-1&&unlocked(index+1);
-  panel('<h2>'+(won?'Tous cachés !':'Gloups a gagné !')+'</h2>'+
+  panel('<h2>'+(perfect?'Monde parfait !':won?'Tous cachés !':'Gloups a gagné !')+'</h2>'+
    (won?'<div class="stars">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div><p>'+moves+' coup'+(moves>1?'s':'')+' · minimum '+puzzle.par+'</p>'+ (note?'<p class="prize">'+note+'</p>':''):
     '<p>'+report+'</p><p class="prize">−1 vie · '+profile.lives+(profile.lives>1?' restantes':' restante')+'</p>')+
    '<button class="main" id="next">'+(won?(next?'Niveau suivant':'Carte'):profile.lives?'Réessayer':'Vies')+'</button>'+
    (won?'<button class="wide" id="retry">Rejouer</button>':'')+
    (!won||next?'<button class="wide" id="all">Carte</button>':''));
+  if(won)burst($('panel'),172,78);
+  if(perfect){
+   burst($('panel'),27,125);burst($('panel'),318,125)
+  }
   $('next').onclick=()=>{if(!won)start(index);else if(next)start(index+1);else showMap()};
   if($('retry'))$('retry').onclick=()=>start(index);
   if($('all'))$('all').onclick=showMap

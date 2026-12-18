@@ -3,7 +3,7 @@
 [hidden]{display:none!important}
 body{margin:0;position:fixed;inset:0;overflow:hidden;background:linear-gradient(#201b54,#5a77be,#2b3175);font:20px Nun, sans-serif;color:#543125;touch-action:auto}
 #stage{width:420px;height:800px;position:absolute;transform-origin:0 0;text-align:center;isolation:isolate}
-#sky{position:absolute;inset:-200px -220px;background:url(art/snow.svg) center/100% 100%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 22% 78%,transparent)}
+#sky{position:absolute;z-index:-1}
 header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:25px;right:25px;top:31px}
 button{color:#653722;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:3px solid #6b3b22;background:linear-gradient(#fffdee,#ffe4a0);box-shadow:inset 0 3px #fff,inset 0 -4px #f7bc64,0 4px #703a24,0 7px 1px #34301d42;width:55px;height:55px;border-radius:21px;font:22px Fred,sans-serif;position:relative;padding:0;touch-action:manipulation}
 button:active{transform:translateY(3px) scale(.96)}

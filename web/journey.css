@@ -1,27 +1,60 @@
-.mapping header,.mapping #monster{display:none}
-#world{position:absolute;top:50%;transform:translateY(-50%);width:420px;height:var(--mapH);background:#abdf76}
-#journey{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+/* Each chapter is a full-screen stop on the vertical map. */
+.bay{--view:url(art/bay.webp);--sky:#57d7ff;--ocean:#078fd6;--deep:#124784;--track:#61a8cd;--glint:#93def9;--frost:#d9ffff;--tile:#82d8fa;--edge:#439bdf}
+.springs{--view:url(art/springs.webp);--sky:#ffadb9;--ocean:#eb547d;--deep:#95295b;--track:#dc87ae;--glint:#ffb5ce;--frost:#fff2e7;--tile:#ffb6ca;--edge:#da71a4}
+.palace{--view:url(art/palace.webp);--sky:#afabff;--ocean:#8258e9;--deep:#462e95;--track:#9276d5;--glint:#c2b9ff;--frost:#e0e9ff;--tile:#a89cff;--edge:#6961bf}
+.mapping header,.mapping #monster,.mapping #sky{display:none}
+#world{position:absolute;top:50%;transform:translateY(-50%);width:420px;height:var(--mapH);background:#c1efff}
+#journey{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;scroll-snap-type:y mandatory}
 #journey::-webkit-scrollbar{display:none}
-#road{height:2290px;position:relative;background:url(art/journey.svg) center/100% 100%}
-.node{position:absolute;touch-action:pan-y;width:66px;height:56px;border-radius:50%;margin:-29px 0 0 -33px;
- --light:#94deff;--base:#3595eb;--dark:#2148a1;
- background:radial-gradient(ellipse at 30% 10%,#ffffffa8,transparent 33%),linear-gradient(var(--light),var(--base) 64%);
- box-shadow:inset 0 4px #ffffff94,inset 0 -4px #ffffff36,0 6px var(--dark),0 9px #fffde0,0 13px 3px #64352e50;
+#road{height:300%}
+.scene{height:33.333333%;position:relative;background:var(--view) center/100% 100% no-repeat;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.scene:not(.visible) *,.scene:not(.visible) *:before{animation-play-state:paused!important}
+.scene button{touch-action:pan-y}
+.trailMap,.weather{position:absolute;left:0;top:0;width:100%;height:100%;fill:none;overflow:hidden;pointer-events:none}
+.flow{animation:moveAlong 3s linear infinite}
+@keyframes moveAlong{to{stroke-dashoffset:-36}}
+.weather i,.weather b{position:absolute;top:0;width:6px;height:6px;background:white;box-shadow:0 0 6px 1px #fff9;border-radius:100%;animation:drift linear infinite;opacity:.72}
+.weather i:nth-child(3n){width:3px;height:3px}
+.springs .weather i{border-radius:8px 0 8px 0;width:10px;height:7px;background:linear-gradient(25deg,#fd4c90,#fff2f8);opacity:.83;box-shadow:none}
+.palace .weather i{background:#fffeda;box-shadow:0 0 8px 2px #f4fc86;animation-direction:reverse}
+.weather b{width:15px;height:15px;border-radius:0;clip-path:polygon(47% 0,61% 36%,100% 50%,63% 59%,49% 100%,39% 61%,0 50%,37% 39%);animation:sparkle 3s infinite;opacity:0}
+@keyframes drift{from{transform:translate3d(0,-25px,0)}to{transform:translate3d(var(--drift),calc(var(--mapH) + 32px),0) rotate(540deg)}}
+@keyframes sparkle{0%,62%,100%{transform:scale(.3);opacity:0}80%{opacity:1;transform:scale(1.1) rotate(40deg)}}
+.light{position:absolute;pointer-events:none}
+.bay .light{width:320px;height:110px;top:calc(6.6% - 55px);right:39.7%;background:linear-gradient(90deg,transparent,#ffffdecc);clip-path:polygon(0 0,100% 44%,100% 56%,0 100%);transform-origin:100% 50%;animation:beacon 6s ease-in-out infinite}
+@keyframes beacon{0%,100%{transform:rotate(12deg);opacity:.12}48%{transform:rotate(-19deg);opacity:1}}
+.springs .light,.palace .light{background:radial-gradient(ellipse,#fff9bdab,transparent 67%);width:140px;height:108px;top:calc(17% - 54px);left:179px;animation:light 3.5s ease-in-out infinite}
+.palace .light{background:radial-gradient(ellipse,#a2ffffc9,transparent 68%);top:-31px;left:165px}
+@keyframes light{50%{opacity:.12}}
+.banner{position:absolute;left:85px;top:calc(28.7% - 21px);width:250px;height:46px;color:white;font:25px Fred;letter-spacing:.1px;background:none;border:none;box-shadow:none;isolation:isolate;text-shadow:0 2px 0 var(--deep)}
+.banner:after,.banner:before{content:'';position:absolute;z-index:-1}
+.banner:before{inset:8px -26px -8px;background:var(--deep);clip-path:polygon(0 5%,20% 0,80% 0,100% 5%,96% 50%,100% 100%,0 100%,4% 50%)}
+.banner:after{inset:0;border-radius:15px;border:3px solid #fffbd9;background:linear-gradient(var(--sky),var(--ocean) 50%,var(--ocean));box-shadow:0 4px var(--deep),inset 0 3px #ffffff61,inset 0 -3px #102e6640,0 6px 4px #25185b61}
+.banner small{position:absolute;left:78px;top:-16px;width:94px;border-radius:15px;font:13px Fred;color:#fff4af;padding:2px 0;background:var(--deep);letter-spacing:1px}
+.node{position:absolute;width:68px;height:58px;border-radius:50%;margin:-30px 0 0 -34px;--light:#a4f5ff;--base:#3595eb;--dark:#2148a1;
+ background:radial-gradient(ellipse at 30% 10%,#ffffffac,transparent 33%),linear-gradient(var(--light),var(--base) 64%);
+ box-shadow:inset 0 4px #ffffff94,inset 0 -4px #ffffff36,0 6px var(--dark),0 9px #fffde0,0 13px 4px #24386e55;
  border:3px solid #fffde6;color:white;font:29px Fred;text-shadow:0 3px var(--dark);-webkit-text-stroke:3px var(--dark);paint-order:stroke fill}
-.node:nth-of-type(3n){--light:#6afed1;--base:#11bc94;--dark:#126983}
-.node:nth-of-type(3n+1){--light:#d5a1ff;--base:#a064e5;--dark:#713190}
-.node.done{--light:#a0fc85;--base:#4cc543;--dark:#19724f}
-.node.current{--light:#ffed65;--base:#ff921b;--dark:#bf4b11;border-color:#ffffea;z-index:1}
-.node.current:before{content:'';position:absolute;inset:-9px -10px -15px;border:4px solid #fffec3;border-radius:50%;animation:pulse 1.4s infinite;box-shadow:0 0 10px #ffc928}
-.node img{position:absolute;width:60px;height:60px;bottom:43px;animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(0 3px 1px #3a245452)}
+.node.locked{--light:var(--sky);--base:var(--ocean);--dark:var(--deep)}
+.node.done{--light:#9cffa8;--base:#15c786;--dark:#116d6b}
+.node.current{--light:#fff580;--base:#ff9416;--dark:#c34d11;border-color:#fffde0;z-index:1}
+.node.current:before{content:'';position:absolute;inset:-9px -10px -15px;border:4px solid #fffec3;border-radius:50%;animation:pulse 1.4s infinite;box-shadow:0 0 10px 4px #ffc928}
 .node small{font-size:21px;position:absolute;top:38px;letter-spacing:-2px;color:#ffde28;-webkit-text-stroke:3px #ac5824;white-space:nowrap;paint-order:stroke fill}
+.guard,.traveler{position:absolute;height:68px;width:76px;margin:-34px -38px}
+.guard{border:none;background:none;box-shadow:none}
+.guard img,.traveler img{height:100%;width:100%;animation:bob 2.3s ease-in-out infinite;filter:drop-shadow(0 4px 1px #362b6666)}
+.guard img{animation:watchMap 3s infinite;transform-origin:center bottom}
+.guard:before{content:'';position:absolute;bottom:1px;left:7px;right:7px;background:#51418244;filter:blur(2px);height:12px;border-radius:50%}
+@keyframes watchMap{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-4px)}54%{transform:translateY(-1px) rotate(4deg)}}
+.traveler{pointer-events:none;z-index:2;width:61px;height:61px;margin:-30px}
+.bubble{position:absolute;width:112px;font:20px Fred;color:#64356f;background:#fffbe9;border:3px solid #824d94;border-radius:24px;padding:4px 0;z-index:2;pointer-events:none;animation:open .24s}
+.burst{position:absolute;pointer-events:none;color:#ffd321;font:22px Fred;-webkit-text-stroke:1px #fb6700;z-index:3;opacity:0}
 .lock{position:absolute;bottom:-12px;width:16px;height:13px;border:2px solid #734129;border-radius:4px;background:#ffe886;box-shadow:0 2px #c46b32}
 .lock:before{content:'';position:absolute;top:-9px;left:0;width:8px;height:6px;border:2px solid #734129;border-bottom:none;border-radius:7px 7px 0 0;background:#fffcdd}
 .lock:after{content:'';position:absolute;width:3px;height:5px;left:4px;top:2px;border-radius:3px;background:#734129}
 .parcel{position:absolute;right:-11px;top:-6px;width:24px;height:22px;border-radius:5px;border:2px solid #99254d;background:linear-gradient(90deg,transparent 35%,#fff064 35% 65%,transparent 65%),linear-gradient(#ff89ad 24%,#af184a 24% 36%,#fa4268 36%);transform:rotate(15deg);box-shadow:0 2px #902748}
 .parcel:before,.parcel:after{content:'';width:7px;height:6px;border-radius:50%;border:2px solid #ae5425;background:#ffde41;position:absolute;top:-10px;left:0}
 .parcel:after{left:10px}
-.ribbon{position:absolute;left:94px;width:232px;padding:8px 0 11px;background:linear-gradient(#ff7a91,#ed426b);box-shadow:inset 0 3px #ffb1ad,inset 0 -4px #ba365c,0 3px #97355640;border:3px solid #fff5c3;color:#fffddd;font:24px Fred;text-shadow:0 2px #ae2653;border-radius:22px;transform:rotate(-3deg)}
 #hud,#dock{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-evenly;pointer-events:none}
 #hud{top:0;padding:24px 6px 54px;padding-top:max(24px,env(safe-area-inset-top));background:linear-gradient(#55387378,transparent)}
 #hud button,#dock button{pointer-events:auto}
@@ -62,7 +95,42 @@ progress{width:80%;accent-color:#1fa378;display:block;margin:10px auto}
 @keyframes pulse{50%{transform:scale(1.14);box-shadow:0 0 14px #ffe014}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(4deg)}}
 @keyframes glow{50%{box-shadow:0 0 0 6px #ffffa0,0 0 18px 8px #fe9933}}
-.mascot{position:absolute;width:74px;filter:drop-shadow(0 6px 1px #71374c45);animation:bob 3s ease-in-out infinite;pointer-events:none}
-.node img{pointer-events:none}
-.node[data-index="6"] img,.node[data-index="26"] img{right:47px;bottom:25px}
-.node[data-index="16"] img{left:47px;bottom:25px}
+/* Carry the landmark, palette and weather from the map into the puzzle. */
+#sky{inset:auto;left:0;width:420px;height:var(--mapH);top:50%;transform:translateY(-50%);background:var(--view) center/100% 100%;mask:none;-webkit-mask:none}
+#sky:before{content:'';position:absolute;inset:0;background:linear-gradient(#142e6955,transparent 33%,transparent 65%,#0d19484a)}
+header h1{color:#fffff6;-webkit-text-stroke:7px var(--deep);filter:drop-shadow(0 3px var(--deep));font-size:37px}
+#rink{background:linear-gradient(145deg,var(--ocean),var(--deep));border:4px solid var(--deep);box-shadow:inset 0 3px var(--sky),0 6px var(--edge),0 10px var(--deep),0 14px 0 #ffffffc9,0 18px 9px #26386978}
+.square{background:linear-gradient(145deg,var(--frost),var(--tile) 80%);box-shadow:inset 0 3px #ffffffa9,inset 0 -5px var(--edge)}
+#counts strong,#mission{background:var(--deep);border:2px solid #ffffffcf;box-shadow:0 3px #16255370}
+#mission{top:627px}
+#counts #remaining{background:#fff6c1}
+#counts #remaining.danger{background:#ff9970}
+#help,header button,#restart,#center,#treasure,#bonus:not(.sealed):not(:disabled){background:linear-gradient(#faffff,#bceaff);box-shadow:inset 0 4px white,inset 0 -5px #71bced,0 4px #204a87,0 7px 5px #0e2e5761;border:3px solid white;color:#224780}
+#hearts{background:#ac275d;border-color:#fff2f4}
+#hud{padding:21px 5px 35px;padding-top:max(21px,env(safe-area-inset-top));background:linear-gradient(#1123596b,transparent)}
+#hud button,#score{background:linear-gradient(#23376dcc,#1c376d);box-shadow:0 4px #11204d88,inset 0 2px #ffffff35;border:2.5px solid white;color:white;text-shadow:0 2px #182268}
+#hud #volume{padding:0 9px}
+#hud #lives{padding-left:36px}
+#hud #clock{color:#ffeb86}
+#hud #hints svg{color:#fe9d16;filter:drop-shadow(0 1px white)}
+#hud i{font-size:32px;-webkit-text-stroke:1px #fff7bc}
+#hud #lives i{font-size:35px;color:#ff3860;text-shadow:0 2px #b33449}
+#dock{padding-bottom:max(28px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#101e6188)}
+#play,#clue{border:3px solid #fffcdf;box-shadow:inset 0 4px #fff4a8,inset 0 -6px #f66a0f,0 5px #ab491b,0 9px 5px #34204680}
+#play.notOpen{font-size:22px;background:linear-gradient(#a0badd,#5878b1);box-shadow:0 5px #363979,inset 0 -6px #3e559c;text-shadow:0 2px #33387b}
+#panel .destination{width:285px;height:91px;flex-direction:column;background:linear-gradient(#191f5022,#10266795),var(--view) center 12%/cover;color:white;border:3px solid white;text-shadow:0 2px 3px #251458;box-shadow:0 4px var(--deep);font-size:25px}
+.destination small{color:#fff489;font-size:19px}
+#treasure svg{animation:shimmy 5s ease-in-out infinite}
+@keyframes shimmy{0%,78%,100%{transform:rotate(0)}82%,90%{transform:rotate(9deg)}86%,94%{transform:rotate(-9deg)}}
+.traveler.small{width:49px;height:49px;margin:-24px}
+#journey{touch-action:pan-x}
+#journey.panning{scroll-snap-type:none}
+@media (min-aspect-ratio: 42/79){body:before{content:'';position:absolute;inset:-28px;background:var(--view) center/cover;filter:blur(20px) brightness(.7)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.weather i{display:none}.light{opacity:.22}}
+.banner.perfect small{color:#623112;background:linear-gradient(#fff9ae,#ffbb28);box-shadow:0 2px #c1651d;text-shadow:0 1px #fff3a4}
+/* Leave the light at the top of the landmark unobstructed. */
+#hud{justify-content:flex-start;padding-left:16px;padding-right:16px;gap:8px}
+#hud #hints{margin-left:auto;font-size:19px;gap:2px;padding:0 6px}
+#hints svg{width:24px}
+#hud #volume{padding:0 7px;min-width:45px}
+#score{padding:0 7px}
