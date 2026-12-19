@@ -1,6 +1,6 @@
-# Hide Me ! · AyBad · 0.8.0
+# Hide Me ! · AyBad · 0.9.0
 
-[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.8.0/downloads/HideMe-0.8.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site) · [Version 0.8.0](https://github.com/AyBad/hide-me/releases/tag/v0.8.0)
+[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.9.0/downloads/HideMe-0.9.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site) · [Version 0.9.0](https://github.com/AyBad/hide-me/releases/tag/v0.9.0)
 
 ## Cache les animaux avant le festin de Gloups
 
@@ -10,7 +10,7 @@ Gloups suit tes mouvements. Lorsque tous les animaux sont cachés, même au dern
 
 ## 1 000 niveaux, 100 mondes
 
-[Voir et écouter le voyage, le coffre et le refuge](https://raw.githubusercontent.com/AyBad/hide-me/v0.8.0/docs/voyage.mp4)
+[Voir et écouter le voyage, le coffre et le refuge](https://raw.githubusercontent.com/AyBad/hide-me/v0.9.0/docs/voyage.mp4)
 
 Touche **Mondes** pour parcourir les étapes accessibles. Choisis un numéro pour jouer directement ou touche le paysage pour visiter la carte. Le bouton « Mon niveau » recentre la liste. Une porte mystérieuse annonce la suite. Les futurs mondes restent cachés jusqu’à leur ouverture.
 
@@ -36,7 +36,7 @@ Le chemin s’illumine quand tu progresses. Termine les dix niveaux d’un monde
 | 96 | Animal gelé | Recouvre-le, déplace le bloc puis recouvre-le de nouveau. |
 | 101 | Brume | Les animaux restent flous jusqu’au premier mouvement. |
 
-Chaque découverte commence par un défi de deux ou trois coups. La marge de coups diminue au fil des dix niveaux de chaque nouveau monde. Les sept dernières mécaniques sont réparties sur 186 niveaux. Si la grille en cours a changé depuis la 0.7.0, tu termines ta partie sur l’ancienne grille.
+Chaque découverte commence par un défi de deux ou trois coups. La marge de coups diminue au fil des dix niveaux de chaque nouveau monde. Les sept dernières mécaniques sont réparties sur 231 niveaux, dont 71 avec un animal mobile. Les anciennes parties en cours conservent leur grille.
 
 Les passages entre les mondes se font en montgolfière. Si la réduction des animations est activée sur ton appareil, le jeu passe par un fondu court. Le haut-parleur coupe ou réactive le son. Les notes pincées, les glissades et les impacts sont synthétisés hors ligne.
 
@@ -52,17 +52,44 @@ Les passages entre les mondes se font en montgolfière. Si la réduction des ani
 - **Étoiles** — Une solution optimale sans aide vaut trois étoiles. Une solution plus longue ou un coup bonus en vaut deux. Utiliser un indice limite le résultat à une étoile. Tu peux rejouer pour améliorer ton record sur les 3 000 étoiles de la carte.
 - **Vies** — Tu commences avec 5 vies. Une défaite ou un abandon après le premier mouvement en coûte une. Chaque déplacement est définitif. Une vie revient toutes les 20 minutes, même quand le jeu est fermé. Touche le cœur sur la carte pour voir la publicité maison de Lost & Rich. Regarde les 10 secondes jusqu’au bout pour regagner une vie. Cette promotion locale fonctionne hors connexion, sans régie publicitaire ni revenu.
 - **Cadeaux** — Touche le coffre pour réclamer un coup bonus par jour, selon la date de l’appareil. La première victoire de chaque niveau finissant par 0 ou 5 en rapporte aussi un. Utiliser +1 retire un coup du stock. Tu peux le faire une fois par partie. Les anciens joueurs qui avaient déjà débloqué ce bouton commencent avec un coup en réserve.
-- **Costumes** — Les couleurs restent disponibles dans le coffre. Gloups peut porter une couronne au niveau 30, un chapeau de pirate au 40, un chapeau de magicien au 60 et un bonnet au 100. Touche un objet pour le mettre ou l’enlever. La sixième vie reste débloquée après le niveau 10.
+- **Costumes** — Ouvre Paramètres puis Styles pour les couleurs et les costumes. Gloups peut porter une couronne au niveau 30, un chapeau de pirate au 40, un chapeau de magicien au 60 et un bonnet au 100. Touche un objet pour le mettre ou l’enlever. La sixième vie reste débloquée après le niveau 10.
 
 ## Refuge et récompenses
 
-- **Refuge** — Fais éclore un œuf tous les 15 niveaux différents réussis. Les anciennes victoires comptent aussi. Choisis l’un des trois décors et parcours tes animaux par groupes de six.
+- **Refuge** — Fais éclore un œuf tous les 15 niveaux différents réussis. Les anciennes victoires comptent aussi. Choisis l’un des trois décors, parcours tes animaux par groupes de six et touche un animal pour le voir réagir. Le décor évolue aux niveaux 30, 50, 100, 200, 300, 500 et 1 000.
 - **Défi quotidien** — Touche Défi et gagne trois étoiles sur le niveau proposé pour obtenir une fleur du refuge. La partie se joue avec les règles habituelles des vies.
 - **Série** — Enchaîne trois premières victoires pour recevoir un bouclier. À cinq, tu gagnes un coffre rare de 15 minutes de vies infinies, à activer quand tu veux. La série recommence à zéro après cinq victoires, un échec ou un abandon après un coup.
-- **Roue gratuite** — Le coffre propose un tour par jour pour gagner un objet, un coup bonus ou 15 minutes de vies infinies.
-- **Objets** — Un exemplaire de chaque objet est offert au départ. Le marteau brise un rocher, l’éclair ajoute deux coups et le gel immobilise un animal mobile. Le jeu refuse de consommer le marteau ou le gel si ce choix rend la solution impossible dans les coups restants. Ces aides limitent le score à deux étoiles. Le bouclier protège la vie de cet essai sans pénalité d’étoiles.
+- **Roue** — Un tour par jour après une publicité de démonstration de dix secondes. Quitter avant la fin laisse la tentative disponible. Le Premium permet de tourner directement. Les probabilités sont indiquées sous la roue. Les lots indisponibles deviennent des coups bonus.
+- **Calendrier** — Touche Boutique pour récupérer un coup supplémentaire par jour. Le septième retrait donne aussi un coffre rare. Les jours manqués ne remettent pas le calendrier à zéro.
+- **Objets** — Un exemplaire de chaque objet est fourni au déblocage. Éclair au niveau 3, marteau au 4, bouclier au 6 et gel au 91. Seuls les objets adaptés à la grille sont proposés. Le marteau brise un rocher, l’éclair ajoute deux coups et le gel immobilise un animal mobile. Le jeu refuse de consommer le marteau ou le gel si ce choix rend la solution impossible dans les coups restants. Ces aides limitent le score à deux étoiles. Le bouclier protège la vie de cet essai sans pénalité d’étoiles.
 
-La progression et la partie en cours sont enregistrées localement. Les étoiles des anciens défis sont transférées vers les niveaux correspondants. Les données restent propres à chaque appareil et navigateur. Le jeu fonctionne hors connexion sur Android, sans permission réseau ni caméra. Les polices Fredoka et Nunito sont accompagnées de leurs licences OFL.
+## Boutique et paramètres
+
+Les lots de 10, 30 et 70 aides ainsi que le Premium sont des simulations gratuites. Les prix sont indicatifs. Le Premium de test donne des vies illimitées, supprime la publicité et remplace les gains de vies par des aides. Le bouton de restauration est local. Il n’y a ni paiement, ni AdMob, ni revenu. Le Premium de test se désactive dans la boutique.
+
+La roue dentée regroupe les effets sonores, la musique, les vibrations sur les appareils compatibles, le choix du français, de l’anglais, de l’espagnol ou de l’arabe, les styles et le guide de jeu. Depuis la carte, elle permet aussi d’accéder au compte.
+
+| Accueil | Paramètres | Boutique |
+|---|---|---|
+| ![Accueil](docs/accueil.png) | ![Paramètres](docs/parametres.png) | ![Lots](docs/lots.png) |
+
+## Mon compte et le classement
+
+Le mode invité conserve la partie sur cet appareil. Sur Android il fonctionne hors ligne. Une mise à jour par-dessus la version précédente conserve la sauvegarde. Sur Safari, utiliser le même navigateur et conserver les données du site. L’APK demande Internet pour les comptes et les classements, et la vibration pour le retour tactile.
+
+Avec un compte, Supabase Auth gère l’e-mail et le mot de passe. Le service de test permet l’envoi des confirmations et des réinitialisations aux adresses de l’équipe Supabase uniquement. Copier le lien contenu dans le message et le coller dans le champ de confirmation du jeu. Le pseudo est réservé à la première connexion confirmée et doit contenir 3 à 18 lettres latines, chiffres ou traits de soulignement. Les majuscules ne créent pas de pseudo distinct.
+
+Sur un autre téléphone, choisir Se connecter puis Réunir les scores. La synchronisation garde les meilleures étoiles de chaque niveau et reprend les stocks, le refuge, le calendrier et les styles du compte. Les mouvements de la tentative en cours, les préférences audio et le Premium simulé restent locaux. En cas de conflit, ouvrir Mon compte puis Synchroniser.
+
+Touche le trophée de la carte. Le top 100 mondial classe les comptes par nombre de niveaux consécutifs terminés puis par étoiles. Les ex æquo partagent leur rang. Le classement hebdomadaire totalise les nouvelles étoiles depuis lundi à 00 h UTC, hors première importation. La ligne personnelle reste visible sous les deux listes. Les joueurs connectés voient les pseudos et les résultats, jamais les adresses e-mail.
+
+## Service de test
+
+La migration dans `backend/001_hide_me.sql` définit le schéma privé et les trois fonctions accessibles aux joueurs connectés. La configuration client contient uniquement l’URL et une clé publiable. Utiliser un projet distinct pour toute autre installation. Aucun mot de passe, jeton de session ou secret administrateur ne doit être ajouté au dépôt. Pour reproduire la vérification PostgreSQL locale, lancer `npm ci --prefix backend --ignore-scripts` puis `node backend/test.mjs`. Le SDK fourni dans `web/supabase.js` correspond au fichier UMD de la version verrouillée dans `backend/package-lock.json`.
+
+Avant une diffusion commerciale, configurer un envoi SMTP pour les inscriptions publiques, brancher les achats et la publicité réels, valider les reçus et les parties côté serveur. Les scores et objets de cette version restent déclaratifs. Les contrôles de cohérence et de version ne constituent pas une protection complète contre la triche. Aucun test sur un téléphone physique n’a été réalisé.
+
+Les polices Fredoka et Nunito sont accompagnées de leurs licences OFL. Le client Supabase est distribué sous licence MIT.
 
 <img src="docs/victoire.png" width="240" alt="Victoire, Gloups triste"> <img src="docs/defaite.png" width="240" alt="Défaite, Gloups rassasié">
 
@@ -82,6 +109,8 @@ Avec Python, Playwright, Chromium dans /usr/bin/chromium et les bibliothèques W
 
 - `node work/campaign.cjs --check` vérifie les grilles de base de la version 0.7.0. Sans l’option, le script régénère les 970 défis de `web/campaign.js` à partir d’une graine fixe.
 - `node work/variants.cjs --check` vérifie les 1 000 grilles livrées en 0.8.0 et rejoue 10 528 déplacements. Sans l’option, le script régénère les 186 variantes.
+- `node work/runners.cjs --check` vérifie les 1 000 grilles de la version 0.9.0, les 10 524 déplacements et les 45 nouveaux niveaux où le gel réduit le nombre de coups.
+- `python work/club.py` vérifie l’accueil, les paramètres, la boutique, le refuge et les quatre langues.
 - `python work/fest.py` vérifie les objets, les nouvelles mécaniques, les cadeaux, la reprise des anciennes parties, le son et les voyages depuis la liste des niveaux.
 - `python work/full_run.py chromium webkit` joue les 1 000 niveaux par sélection du bloc et activation de la flèche. Il vérifie que les commandes sont accessibles au toucher et que la sauvegarde persiste. Ce test accélère les délais des animations.
 - `python work/challenges.py` vérifie les 30 premiers niveaux, les gestes et les récompenses.

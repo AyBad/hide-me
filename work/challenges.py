@@ -10,6 +10,7 @@ with sync_playwright() as pw:
   page.set_default_timeout(12000)
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
+  page.add_init_script("localStorage.setItem('aybad.welcome','true')")
   page.goto('http://127.0.0.1:3000/')
   assert page.locator('.locked').count()==9
   assert page.inner_text('#available')=='3/3'
@@ -58,9 +59,9 @@ with sync_playwright() as pw:
   page.reload()
   assert page.inner_text('#stock')=='6/6'
   assert '90' in page.inner_text('#score')
-  page.tap('#treasure');page.tap('#costumes')
+  page.tap('#volume');page.tap('#costumes')
   page.tap('[data-gift="3"]');page.tap('[data-gift="20"]');page.tap('[data-gift="30"]')
-  page.tap('#return');page.tap('#play')
+  page.tap('#return');page.tap('#return');page.tap('#play')
   assert page.inner_text('#title')=='Niveau 31'
   assert page.evaluate('profile.ice===3&&profile.fur===20&&profile.hat===30')
   page.tap('#bonus')

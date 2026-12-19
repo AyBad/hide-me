@@ -11,11 +11,11 @@ function read(k,d){try{return JSON.parse(localStorage.getItem('aybad.'+k))??d}ca
 function save(k,v){try{localStorage.setItem('aybad.'+k,JSON.stringify(v))}catch{}}
 let quiet=read('quiet',false),audio,mixer,noise;
 function unlockSound(){
- if(quiet||document.hidden)return false;
+ if((quiet&&!musicOn)||document.hidden)return false;
  try{
   if(!audio){
    audio=new (window.AudioContext||window.webkitAudioContext)();
-   mixer=audio.createGain();mixer.gain.value=.72;mixer.connect(audio.destination);
+   mixer=audio.createGain();mixer.gain.value=quiet?0:.72;mixer.connect(audio.destination);
    noise=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate);
    const data=noise.getChannelData(0);
    for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
@@ -45,6 +45,7 @@ function brush(t,len,level,from,to){
  src.connect(filter);filter.connect(amp);amp.connect(mixer);src.start(t);src.stop(t+len)
 }
 function sound(...notes){
+ if(quiet)return;
  if(!unlockSound())return;
  const t=audio.currentTime+.006,f=notes[0];
  if(notes.length===1){
@@ -67,14 +68,14 @@ function sound(...notes){
 }
 for(const type of ['pointerdown','touchend','keydown'])document.addEventListener(type,unlockSound,{capture:true,passive:true});
 document.addEventListener('click',e=>{
- if(e.target.closest('button:not(#daily,#mute,#volume,#spin,#hatch)')&&unlockSound())pluck(392,audio.currentTime,.11,.056)
+ if(e.target.closest('button:not(#daily,#mute,#volume,#spin,#hatch)')&&unlockSound()&&!quiet)pluck(392,audio.currentTime,.11,.056)
 },true);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&audio)audio.suspend().catch(()=>{});
  else if(audio)unlockSound()
 });
-function volume(){ if(mixer)mixer.gain.setTargetAtTime(quiet?0:.72,audio.currentTime,.012);for(const id of ['mute','volume']){ $(id).classList.toggle('off',quiet);$(id).setAttribute('aria-pressed',String(!quiet)) } }
-$('volume').onclick=$('mute').onclick=()=>{quiet=!quiet;save('quiet',quiet);volume();sound(600)};volume();
+function volume(){if(mixer)mixer.gain.setTargetAtTime(quiet?0:.72,audio.currentTime,.012)}
+$('volume').onclick=$('mute').onclick=preferences;
 
 function panel(html){
  $('panel').className='';$('panel').innerHTML=html;
@@ -85,8 +86,10 @@ function closePanel(){
  $('overlay').hidden=true;
  $('world').inert=$('challenge').inert=false
 }
+const returning=!!read('journeyV1',null);
 const profile=loadProfile();
 setupMap();
 $('levels').onclick=()=>expert.leave(false);
 if(profile.run)expert.start(profile.run.index,profile.run);
 else showMap();
+initClub(returning);

@@ -9,7 +9,9 @@ with sync_playwright() as pw:
   page=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
+  page.add_init_script("localStorage.setItem('aybad.welcome','true')")
   page.goto('http://127.0.0.1:3000/')
+  assert not errors,errors
   page.evaluate("""() => {
     quiet=true;window.setTimeout=fn=>queueMicrotask(fn);
     $('play').click()

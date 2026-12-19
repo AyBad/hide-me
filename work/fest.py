@@ -10,11 +10,14 @@ with sync_playwright() as pw:
   p.set_default_timeout(12000)
   errors=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
+  p.add_init_script("localStorage.setItem('aybad.welcome','true')")
   p.goto('http://127.0.0.1:3000/')
   t,e=p.tap,p.evaluate
   t('#events');t('#try');t('.cube');t('.mark[data-dir="1"]');t('#all')
   assert e('profile.flowers===1&&profile.quest.done')
   t('#treasure');t('#wheel');t('#spin')
+  t('#skip');assert e('!profile.spin')
+  t('#spin');p.wait_for_selector('#spin',timeout=30000)
   assert p.is_disabled('#spin')
   p.reload();t('#treasure');t('#wheel')
   assert p.is_disabled('#spin')
@@ -56,7 +59,7 @@ with sync_playwright() as pw:
   p.wait_for_selector('#flight',state='detached')
   assert p.inner_text('#title')=='Niveau 1'
   assert e("audio.state==='running'&&!quiet")
-  t('#mute');assert e('quiet')
+  t('#mute');t('#soundFX');assert e('quiet')
   assert not errors,errors
   print(engine,'new lessons, rewards, objects, legacy save, direct travel and audio OK',flush=True)
   b.close()

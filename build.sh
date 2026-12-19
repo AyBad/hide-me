@@ -20,4 +20,4 @@ fi
 "$tools/apksigner" verify --verbose work/HideMe.apk
 "$tools/zipalign" -c 4 work/HideMe.apk
 "$tools/aapt" dump badging work/HideMe.apk | head -15
-cp work/HideMe.apk dist/HideMe-0.8.0.apk
+cp work/HideMe.apk dist/HideMe-0.9.0.apk

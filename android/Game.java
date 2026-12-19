@@ -23,6 +23,7 @@ public final class Game extends Activity {
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest request) {
                 String url = request.getUrl().toString();
+                if (url.startsWith("https://eghvpbtgdzexsgdzdqyd.supabase.co/auth/v1/") || url.startsWith("https://eghvpbtgdzexsgdzdqyd.supabase.co/rest/v1/rpc/hm_")) return null;
                 if (url.startsWith(ORIGIN)) {
                     String file = url.substring(ORIGIN.length());
                     String type = file.endsWith(".js") ? "application/javascript" :

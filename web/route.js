@@ -230,7 +230,7 @@ function showMap(discovery=false,arrived=false){
  gloups.reset();closePanel();mode='map';
  $('stage').classList.remove('ended');$('stage').classList.add('mapping');
  $('challenge').hidden=true;$('world').hidden=false;
- $('score').innerHTML='<i>★</i>'+Object.values(profile.records).reduce((a,b)=>a+b,0);
+ $('score').innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffcf34" fill-rule="evenodd" d="M6 3H26V5H31Q31 16 23 16Q21 20 18 20V24L24 26V29H8V26L14 24V20Q11 20 9 16Q1 16 1 5H6ZM5 8Q5 12 8 13L7 8ZM27 8H25L24 13Q27 12 27 8Z"/><path fill="white" d="M16 5L18 9L22 9L19 12L20 16L16 14L12 16L13 12L10 9L14 9Z"/></svg>'+Object.values(profile.records).reduce((a,b)=>a+b,0);
  refresh();goZone(currentWorld())
 }
 function enterZone(n){

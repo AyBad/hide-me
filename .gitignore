@@ -16,3 +16,6 @@ dist/
 !work/full_run.py
 !work/fest.py
 !work/variants.cjs
+!work/runners.cjs
+!work/club.py
+backend/node_modules/

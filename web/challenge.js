@@ -13,7 +13,7 @@ const expert=(()=>{
  const step=72, arrows=['↑','→','↓','←'], keyDir=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'];
 
  const place=(node,i)=>{node.style.transform='translate('+(i%5*step)+'px,'+Math.floor(i/5)*step+'px)'};
- let terrain,flags,features,used,classic,aimHammer,safe;
+ let terrain,flags,features,used,classic,prior,aimHammer,safe;
  let puzzle,index,blocks,moves,limit,selected,gesture,usedHint,tiles,targets,bonus,guide;
  function start(n,run=null){
   if(!unlocked(n))return;
@@ -21,12 +21,12 @@ const expert=(()=>{
   if(!profile.lives&&!freeLife()&&!run){showMap(false,true);livesPanel();return}
   index=n;used=run?.used||{};aimHammer=false;safe=run?.safe??freeLife();
   classic=!!(run&&!run.modern&&originals.has(n));
-  const base=classic?originals.get(n):challenges[n];
+  prior=!!(run&&!run.v9&&priorBoards.has(n));
+  const base=prior?priorBoards.get(n):classic?originals.get(n):challenges[n];
   puzzle={...base,walls:base.walls.filter(i=>i!==used.hammer),fixed:used.freeze};
   bonus=run?.bonus||false;
   terrain=slideRules.terrain(puzzle);flags=run?.flags||0;
-  const margin=n<10?2:n<20?1:n<30?0:n%10<3?2:n%10<7?1:0;
-  limit=puzzle.par+margin+Number(bonus)+(used.bolt?2:0);
+  limit=moveLimit(n,puzzle)+Number(bonus)+(used.bolt?2:0);
   mode='expert';gesture=null;selected=-1;usedHint=run?.usedHint||false;
   moves=run?.moves||0;guide=run?.guide||[];
   gloups.reset();closePanel();$('stage').classList.remove('ended','mapping');
@@ -120,7 +120,7 @@ const expert=(()=>{
  }
  function playing(){return mode==='expert'&&!gesture&&$('overlay').hidden}
  function checkpoint(){
-  profile.run={modern:!classic,used,safe,index,blocks,moves,bonus,usedHint,guide,flags};
+  profile.run={v9:!prior,modern:!classic,used,safe,index,blocks,moves,bonus,usedHint,guide,flags};
   persist()
  }
  function say(title,detail=''){
@@ -147,6 +147,7 @@ const expert=(()=>{
    features[0].el.hidden=true;
    for(const i of puzzle.walls)if(terrain.near[i])$('rink').children[i].classList.remove('wall')
   }
+  $('bag').hidden=!Object.values(availableTools()).some(Boolean);
   $('bag').classList.toggle('guarded',!!used.shield||safe);
   gloups.expect(left);
   $('rink').classList.toggle('danger',left>0&&left<=2);
@@ -228,7 +229,7 @@ const expert=(()=>{
   if(dest===blocks[k]){say('Passage bloqué !','Aucun coup perdu.');sound(180);return}
   if(guide.length&&guide[0].from===blocks[k]&&guide[0].dir===d)guide.shift();
   else guide=[];
-  clearMarks();moves++;flags=result.flags;
+  clearMarks();moves++;flags=result.flags;vibrate(14);
   if(['arrow','magnet'].includes(result.event)&&!lessMotion.matches){
    const xy=i=>'translate('+(i%5*step)+'px,'+Math.floor(i/5)*step+'px)';
    tiles[k].animate([blocks[k],result.entry,dest].map(i=>({transform:xy(i)})),{duration:285})
@@ -278,11 +279,18 @@ const expert=(()=>{
   profile.items[key]--;guide=[];clearMarks();paint();checkpoint();closePanel();
   sound(440,660);say(toolsList[key][0]+' utilisé',key==='shield'?'Ta vie est protégée.':'Deux étoiles maximum avec cette aide.')
  }
+ function availableTools(){
+  const allowed=eligible(index);
+  return {hammer:allowed.hammer&&!!$('rink').querySelector('.wall'),bolt:allowed.bolt,
+   shield:allowed.shield&&!safe&&!freeLife(),freeze:allowed.freeze&&puzzle.kind==='runner'}
+ }
  function inventory(){
   if(!playing())return;
   cancelHammer();clearMarks();
-  const valid={hammer:!!$('rink').querySelector('.wall'),bolt:true,shield:!safe&&!freeLife(),
-   freeze:puzzle.kind==='runner'&&!!slideRules.route({...puzzle,fixed:true},blocks,limit-moves,flags)};
+  const valid=availableTools();
+  if(valid.freeze)valid.freeze=!!slideRules.route({...puzzle,fixed:true},blocks,limit-moves,flags);
+  if(valid.hammer)valid.hammer=puzzle.walls.some(i=>$('rink').children[i].classList.contains('wall')&&
+   slideRules.route({...puzzle,walls:puzzle.walls.filter(q=>q!==i)},blocks,limit-moves,flags));
   stockPanel(valid,used,key=>{
    if(key==='hammer'){
     closePanel();aimHammer=true;$('rink').classList.add('breaking');
@@ -355,5 +363,5 @@ const expert=(()=>{
   if(!playing())return;
   info('Sur la glace',(features.length||puzzle.kind?lesson().join(' ')+'<br><br>':'')+'Glisse les glaçons pour couvrir tous les animaux. Un bloc s’arrête au bord, devant un rocher ou un autre bloc.<br><br>Une défaite ou un abandon après un coup coûte une vie.<br><br>★★★ en '+puzzle.par+' coup'+(puzzle.par>1?'s':'')+' sans aide. Un bonus limite le score à deux étoiles. Un indice montre jusqu’à deux coups et limite le score à une étoile.')
  }
- return {start,leave}
+ return {start,leave,checkpoint}
 })();

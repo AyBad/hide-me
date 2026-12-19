@@ -10,6 +10,7 @@ with sync_playwright() as pw:
   page.set_default_timeout(12000)
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
+  page.add_init_script("localStorage.setItem('aybad.welcome','true')")
   page.goto('http://127.0.0.1:3000/')
   tap=page.tap
   check=page.evaluate
@@ -76,7 +77,7 @@ with sync_playwright() as pw:
    assert page.inner_text('.stars')=='★☆☆'
    tap('#all')
   unlock(66)
-  tap('#treasure');tap('#costumes');tap('[data-gift="60"]');tap('#return')
+  tap('#volume');tap('#costumes');tap('[data-gift="60"]');tap('#return');tap('#return')
   assert check('profile.hat===60')
   tap('#center');shot('atlas')
   assert check("$('atlas').scrollTop>0&&$('atlas').scrollHeight>$('atlas').clientHeight")

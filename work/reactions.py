@@ -11,6 +11,7 @@ with sync_playwright() as pw:
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.add_init_script("""localStorage.setItem('aybad.mode','"classic"');localStorage.setItem('aybad.challenges','{"0":2,"1":1}')""")
+  page.add_init_script("localStorage.setItem('aybad.welcome','true')")
   page.goto('http://127.0.0.1:3000/')
   assert page.evaluate("profile.records[10]===2&&profile.records[12]===1")
   page.evaluate("profile.records[4]=3;profile.bonuses=2;expert.start(10);document.getElementById('bonus').click()")

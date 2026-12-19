@@ -17,7 +17,7 @@ function loadProfile(){
  legacyOrder.forEach((n,i)=>{if(old[i]>0)records[n]=old[i]});
  return {records,lives:5,nextAt:0,hints:maxHints,run:null,ice:0,fur:0,hat:0,bonuses:0}
 }
-function persist(){save('journeyV1',profile)}
+function persist(){save('journeyV1',profile);scheduleSync()}
 function currentLevel(){
  const i=challenges.findIndex((_,n)=>!profile.records[n]);
  return i===-1?challenges.length-1:i
@@ -36,7 +36,7 @@ function replenish(){
   persist()
  }
 }
-function freeLife(){return profile.until>Date.now()}
+function freeLife(){return premium()||profile.until>Date.now()}
 function loseLife(protectedRun=false){
  profile.streak=0;
  if(protectedRun||freeLife()){
@@ -65,7 +65,7 @@ function award(index,stars){
  }
  if(first){
   profile.streak=(profile.streak+1)%5;
-  if(profile.streak===3){profile.items.shield++;note+='<br>Série de 3 · +1 bouclier'}
+  if(profile.streak===3){if(premium()){profile.items.bolt++;note+='<br>+1 éclair'}else{profile.items.shield++;note+='<br>Série de 3 · +1 bouclier'}}
   if(!profile.streak){profile.rare++;note+='<br>Série de 5 · coffre rare !'}
   if((rescued()+1)%15===0)note+='<br>Un œuf t’attend au refuge !'
  }
@@ -85,9 +85,10 @@ function refresh(){
  $('hearts').textContent='♥ '+profile.lives;
  $('clock').textContent=profile.nextAt?time:'Plein';
  if(freeLife()){
-  $('hearts').textContent='♥ ∞';$('stock').textContent='∞';$('clock').textContent=timer(profile.until)
+  $('hearts').textContent='♥ ∞';$('stock').textContent='∞';$('clock').textContent=premium()?'Premium':timer(profile.until)
  }
  if($('tomorrow'))$('tomorrow').textContent='Dans '+timer(midnight());
+ if($('wheelClock'))$('wheelClock').textContent=timer(midnight());
  $('home').classList.toggle('ready',eggs()>0);
  $('balance').textContent=$('available').textContent=profile.hints+'/'+maxHints;
  if($('lifeStatus')){
@@ -118,17 +119,19 @@ function looks(){
   const level=+el.dataset.gift,key=rewards[level][1],scroll=$('looks').scrollTop;
   profile[key]=profile[key]===level?0:level;applyStyle();persist();sound(659,784);looks();$('looks').scrollTop=scroll
  });
- $('return').onclick=closePanel
+ $('return').onclick=preferences
 }
 function livesPanel(){
+ if(premium()){info('Premium','Vies illimitées · Sans pub');return}
  panel('<h2>Tes vies</h2><div id="lifeCount"></div><p id="lifeStatus"></p><p>Une vie revient toutes les 20 minutes. Tu en perds une en cas de défaite ou si tu quittes après un coup.</p>'+
  '<button id="watch" class="wide">▶ Pub maison · +1 vie</button><button class="main" id="return">Retour</button>');
- refresh();$('watch').onclick=advert;$('return').onclick=closePanel
+ refresh();$('watch').onclick=()=>advert();$('return').onclick=closePanel
 }
-function advert(){
- refresh();if(!profile.nextAt)return;
+function advert(spinning=false){
+ refresh();if(premium()||(!spinning&&!profile.nextAt))return;
+ const label=spinning?'Tour de roue':' +1 vie';
  panel('<small>PUBLICITÉ · AYBAD</small><div class="ad"><h2>Lost &amp; Rich</h2><div class="case">?</div><strong id="pitch">Une valise mystérieuse…</strong></div>'+
- '<p id="adTime">+1 vie dans 10 s</p><progress id="timebar" value="0" max="10000"></progress><button id="skip" class="wide">Quitter sans récompense</button>');
+ '<p id="adTime">'+label+' dans 10 s</p><progress id="timebar" value="0" max="10000"></progress><button id="skip" class="wide">Quitter sans récompense</button>');
  let watched=0,previous=performance.now(),frame;
  function pause(){previous=null}
  function stop(){
@@ -139,20 +142,20 @@ function advert(){
   if(!document.hidden&&previous!==null)watched+=Math.max(0,Math.min(now-previous,250));
   previous=now;
   if(watched>=10000){
-   stop();replenish();
+   stop();if(spinning){wheel(true);return}replenish();
    const added=profile.lives<capacity();
    if(added)profile.lives++;
    refresh();persist();sound(523,659,784);
    info(added?'+1 vie !':'Vies pleines','Tu as '+$('stock').textContent+' vies.');return
   }
   $('timebar').value=watched;
-  $('adTime').textContent='+1 vie dans '+Math.ceil((10000-watched)/1000)+' s';
+  $('adTime').textContent=label+' dans '+Math.ceil((10000-watched)/1000)+' s';
   if(watched>=3300)$('pitch').textContent=watched<6600?'Fais monter les enchères !':'Découvre ton trésor !';
   if(watched>=6600)document.querySelector('.case').textContent='★';
   frame=requestAnimationFrame(tick)
  }
  document.addEventListener('visibilitychange',pause);
- $('skip').onclick=()=>{stop();livesPanel()};
+ $('skip').onclick=()=>{stop();spinning?wheel():livesPanel()};
  frame=requestAnimationFrame(tick)
 }
 function setupMap(){

@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#201b54"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Hide Me ! • AyBad</title><link rel="icon" href="art/gloups.svg"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="fest.css"></head>
+<title>Hide Me ! • AyBad</title><link rel="icon" href="art/gloups.svg"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="fest.css"><link rel="stylesheet" href="club.css"></head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="grid" viewBox="0 0 32 32"><rect x="2" y="2" width="12" height="12" rx="4"/><rect x="18" y="2" width="12" height="12" rx="4"/><rect x="2" y="18" width="12" height="12" rx="4"/><rect x="18" y="18" width="12" height="12" rx="4"/></symbol>
@@ -14,7 +14,7 @@
 <div id="sky"></div>
 <header><button id="levels" aria-label="Choisir un défi"><svg><use href="#grid"/></svg></button>
 <h1 id="title"></h1>
-<button id="mute" aria-label="Son"><svg><use href="#sound"/></svg></button></header>
+<button id="mute" aria-label="Paramètres"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(0 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(45 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(90 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(135 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(180 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(225 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(270 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(315 16 16)"/></g><circle cx="16" cy="16" r="8.5" stroke="currentColor" stroke-width="6.5" fill="none"/></svg></button></header>
 <div id="monster" aria-label="Gloups, le monstre" role="img">
  <svg viewBox="0 0 200 162" id="face" fill="none" stroke="#43214f" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
   <defs>
@@ -86,13 +86,13 @@
  <div id="journey"><div id="road"></div></div>
  <div id="hud">
   <button id="lives" aria-label="Vies et recharge"><i>♥</i><span id="stock"></span><small id="clock"></small></button>
-  <span id="score"></span>
+  <button id="score" aria-label="Classement"></button>
   <button id="hints" aria-label="Comment gagner des indices"><svg><use href="#bulb"/></svg><span id="available"></span></button>
-  <button id="volume" aria-label="Son"><svg><use href="#sound"/></svg></button>
+  <button id="volume" aria-label="Paramètres"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(0 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(45 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(90 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(135 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(180 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(225 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(270 16 16)"/><rect x="13" y="1" width="6" height="9" rx="1.7" transform="rotate(315 16 16)"/></g><circle cx="16" cy="16" r="8.5" stroke="currentColor" stroke-width="6.5" fill="none"/></svg></button>
  </div>
  <button id="home"><i></i>Refuge</button><button id="events"><i>★</i>Défi</button>
  <div id="dock">
-  <button id="treasure" aria-label="Coffre des récompenses"><img src="art/chest.webp" alt=""><b>Coffre</b></button>
+  <button id="treasure" aria-label="Boutique et cadeaux"><img src="art/chest.webp" alt=""><b>Boutique</b></button>
   <button id="play" class="main"></button>
   <button id="center" aria-label="Mondes"><svg viewBox="0 0 80 75">
   <defs><radialGradient id="ball" cx=".35" cy=".2" r=".75"><stop stop-color="#bffbff"/><stop offset=".55" stop-color="#36c8ff"/><stop offset="1" stop-color="#2561d6"/></radialGradient></defs>
@@ -105,4 +105,4 @@
 </section>
 <div id="overlay" hidden><section role="dialog" aria-modal="true" id="panel"></section></div>
 
-</main><script src="slide.js"></script><script src="campaign.js"></script><script src="variants.js"></script><script src="fest.js"></script><script src="route.js"></script><script src="progress.js"></script><script src="monster.js"></script><script src="challenge.js"></script><script src="game.js"></script></body></html>
+</main><script src="slide.js"></script><script src="campaign.js"></script><script src="variants.js"></script><script src="runners.js"></script><script src="fest.js"></script><script src="route.js"></script><script src="progress.js"></script><script src="monster.js"></script><script src="challenge.js"></script><script src="supabase.js"></script><script src="config.js"></script><script src="online.js"></script><script src="club.js"></script><script src="locale.js"></script><script src="game.js"></script></body></html>
