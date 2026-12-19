@@ -78,6 +78,7 @@ function volume(){if(mixer)mixer.gain.setTargetAtTime(quiet?0:.72,audio.currentT
 $('volume').onclick=$('mute').onclick=preferences;
 
 function panel(html){
+ $('reminder')?.remove();
  $('panel').className='';$('panel').innerHTML=html;
  $('world').inert=$('challenge').inert=true;
  $('overlay').hidden=false

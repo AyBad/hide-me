@@ -1,16 +1,16 @@
-[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.9.0/downloads/HideMe-0.9.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site) · [Vidéo](https://raw.githubusercontent.com/AyBad/hide-me/v0.9.0/docs/voyage.mp4)
+[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.10.0/downloads/HideMe-0.10.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site)
 
-## Hide Me ! · Mon refuge et mes étoiles
+## Hide Me ! · 0.10.0
 
-- Compte facultatif, pseudo unique, synchronisation des étoiles et top 100 mondial et hebdomadaire. En mode invité, la progression reste locale.
-- Touche la roue dentée pour les styles, la langue, le guide, la musique, les effets sonores et les vibrations.
-- Ouvre la boutique pour le calendrier et la roue quotidienne. Une publicité maison complète donne droit à un tour par jour. Chaque tour rapporte un gain utilisable.
-- Essaie gratuitement le Premium et les lots de 10, 30 ou 70 aides. Les achats sont simulés. Aucun paiement.
-- Découvre le refuge animé et ses nouveaux habitants. Les objets apparaissent progressivement. Le gel est désormais utile dans 45 défis supplémentaires.
-- Les 1 000 niveaux ont été terminés automatiquement dans Chromium et WebKit avec 3 000 étoiles en 10 524 mouvements. Les essais sur téléphones physiques restent à faire.
+- Le guide illustré apparaît au premier choix du mode invité ou à la première activation du compte. Retrouve ses six étapes dans les paramètres.
+- Le serveur réserve un pseudo unique à chaque invité. Hors ligne, le numéro est provisoire. Un rappel facultatif propose de créer un compte après cinq victoires.
+- Les lots affichent leur contenu avant validation et un reçu après. Consulte **Paramètres → Ma réserve**. Au début, le Méga ajoute 70 coups au bouton **+1**. Les achats restent simulés et gratuits.
+- La roue propose sept cases distinctes. Découvre les œufs et les fleurs du refuge ainsi que les coffres rares.
+- Le français, l’anglais, l’espagnol et l’arabe changent immédiatement, même pendant une partie.
+- Le jeu accepte les codes par e-mail pour la confirmation et la récupération. [Les modèles d’envoi et le serveur SMTP](https://github.com/AyBad/hide-me/tree/v0.10.0/backend/email) restent à activer. Pour un lien reçu, copie-le sans l’ouvrir et sélectionne **J’ai reçu un lien** dans le jeu.
 
-En test, le service de messagerie Supabase limite les inscriptions et la récupération de mot de passe aux adresses de l’équipe. Le mode invité reste disponible. L’APK utilise Internet pour le service de comptes et de classement. Il est signé avec la même clé de test que la version précédente.
+Les 1 000 niveaux ont été joués automatiquement sous Chromium et WebKit. Les tests de code utilisent un service simulé. Les essais sur téléphones physiques restent à faire. La signature de test Android est conservée.
 
 SHA-256 de l’APK
 
-`4b4d7f9dafe0f1c9571643443ab2470ead1fbcccde98a70dd9e1c40d0098fc89`
+`043afdc2b95dcfaa42200cfd28028746c7eed89032abfd16313bf029a0553f72`

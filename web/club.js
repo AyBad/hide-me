@@ -26,8 +26,10 @@ function initClub(returning){
  musicOn=read('music',false);haptics=read('haptics',true);
  $('score').onclick=()=>ranking(false);
  initLocale();initOnline();
- if(returning)save('welcome',true);
- else if(!read('welcome',false))welcome();
+ if(returning&&(profile.run||rescued()))save('welcome',true);
+ if(!read('welcome',false))welcome();
+ else{save('guideSeen',true);returningGuest()}
+ addEventListener('online',()=>{if(read('welcome',false))reserveGuest()});
  setInterval(scoreMusic,200)
 }
 function moveLimit(n,p){
@@ -43,30 +45,59 @@ function checkBag(valid){
 function deliver(key,qty=1){
  if(key==='bonus')profile.bonuses+=qty;
  else if(key==='time')profile.until=Math.max(profile.until||0,Date.now())+900000;
+ else if(key==='egg')profile.giftEggs=(profile.giftEggs||0)+qty;
+ else if(key==='flower')profile.flowers+=qty;
+ else if(key==='rare')profile.rare+=qty;
+ else if(key==='hint')profile.hints=Math.min(maxHints,profile.hints+qty);
+ else if(key==='triple')profile.bonuses+=3*qty;
+ else if(key==='bouquet')profile.flowers+=3*qty;
  else profile.items[key]+=qty
+}
+const itemCount=k=>k==='bonus'?profile.bonuses:profile.items[k];
+const itemTitle=k=>toolsList[k]?.[0]||({time:'Vies ∞ · 15 min',bonus:'Coup bonus',egg:'Œuf du refuge',flower:'Fleur du refuge',bouquet:'Bouquet',rare:'Coffre rare',triple:'Trois coups',hint:'Indice',jackpot:'Jackpot ×5'})[k];
+function stockRows(keys,changes){
+ return '<div class="stockRows">'+keys.map((k,i)=>'<div><i>'+itemIcon(k)+'</i><span>'+itemTitle(k)+'</span><b>'+(changes?itemCount(k)-changes[i]+' + '+changes[i]+' = ':'')+itemCount(k)+'</b></div>').join('')+'</div>'
+}
+function stockHelp(bonus){
+ return '<p>'+(bonus?'En partie, touche +1 pour ajouter un coup. Une fois par essai.':'En partie, ouvre Objets pour utiliser une aide compatible avec le niveau.')+'</p>'
+}
+function reservePanel(){
+ const keys=Object.keys(eligible()).filter(k=>eligible()[k]||k==='shield'&&currentLevel()>=5);
+ dialog('Ma réserve',stockRows(['bonus',...keys])+stockHelp(true)+(keys.length?stockHelp(false):'')+
+ '<div class="loot">✿ '+profile.flowers+'　'+itemIcon('egg')+' '+eggs()+'　'+itemIcon('rare')+' '+profile.rare+'</div><p>Fleurs et œufs au refuge, coffres rares dans le coffre.</p>',preferences)
 }
 function storePanel(pass){
  const has=premium();
  const ids=pass?[0]:[1,2,3],goods=checkBag(eligible()).filter(k=>k!=='freeze');
+ const portions=size=>goods.map((_,i)=>Math.floor((size+goods.length-1-i)/goods.length));
  dialog(pass?'Premium':'Lots d’objets','<div class="storepic '+(pass?'passpic':'')+'"></div>'+
  '<div class="testflag">MODE TEST · AUCUN DÉBIT</div><p>'+(pass?'Vies illimitées, aucune publicité et un tour de roue par jour.':'Les lots contiennent seulement des aides débloquées. Le gel reste réservé aux défis.')+'</p>'+
  ids.map(id=>{
   const [name,price,size]=offers[id];
-  const detail=goods.map((key,i)=>itemIcon(key)+' ×'+Math.floor((size+goods.length-1-i)/goods.length)).join('　');
+  const detail=goods.map((key,i)=>itemIcon(key)+' ×'+portions(size)[i]).join('　');
   return '<button class="buy" data-offer="'+id+'"><span>'+name+(size?' · '+size:'')+'<small>'+(size?detail:has?'Premium activé':'Sans pub à vie')+'</small></span><b>'+(pass&&has?'✓':price)+'</b></button>'
  }).join('')+'<p>Prix indicatifs. Essai gratuit sur cet appareil.</p>',()=>chest());
  document.querySelectorAll('.buy').forEach(button=>button.onclick=()=>{
   const [name,price,size]=offers[button.dataset.offer];
-  dialog(name,'<div class="storepic '+(pass?'passpic':'')+'"></div><p>'+(pass&&has?'Désactiver le Premium de test ?':'Simuler cet achat sans paiement ?')+'</p>'+
+  const counts=portions(size);
+  dialog(name+(size?' · '+size:''),'<div class="storepic '+(pass?'passpic':'')+'"></div><p>'+(pass&&has?'Désactiver le Premium de test ?':'Simuler cet achat sans paiement ?')+'</p>'+
+   (pass?'':'<div class="contents">'+goods.map((k,i)=>itemIcon(k)+' '+itemTitle(k)+' ×'+counts[i]).join('<br>')+'</div>')+
    '<button id="simulate" class="main claim">'+(pass&&has?'Désactiver':'Essayer')+'</button><p>Aucun prélèvement.</p>',()=>storePanel(pass));
   $('simulate').onclick=()=>{
+   if($('simulate').disabled)return;$('simulate').disabled=true;
    if(pass){profile.testPass=!has;save('testPass',!has)}
-   else for(let j=0;j<size;j++)deliver(goods[j%goods.length]);
-   persist();refresh();sound(523,659,784,1047);storePanel(pass);burst($('panel'),172,142)
+   else goods.forEach((k,i)=>deliver(k,counts[i]));
+   persist();refresh();sound(523,659,784,1047);
+   if(pass)storePanel(pass);
+   else{
+    dialog(name+' · '+size+' ✓','<div class="storepic"></div><div class="loot">Lot ajouté !</div>'+stockRows(goods,counts)+stockHelp(goods.includes('bonus'))+'<p>Paramètres → Ma réserve</p><button class="main claim" id="receivedPack">OK</button><p class="testflag">MODE TEST · AUCUN DÉBIT</p>',()=>chest());
+    $('receivedPack').onclick=()=>chest()
+   }
+   burst($('panel'),172,142)
   }
  })
 }
-function itemIcon(k){return toolsList[k]?.[2]||({time:'∞',bonus:'+1',jackpot:'★'})[k]}
+function itemIcon(k){return toolsList[k]?.[2]||({time:'∞',bonus:'+1',jackpot:'★',egg:'<i class="prizeEgg"></i>',flower:'✿',bouquet:'❀',rare:'<img class="prizeChest" alt="" src="art/reward.webp">',triple:'+3',hint:'?'})[k]}
 function nextDayNumber(){return (profile.dayCount||0)%7+1}
 function takeDay(){
  profile.daily=today();profile.dayCount=(profile.dayCount||0)+1;profile.bonuses++;
@@ -83,21 +114,24 @@ function wedges(){
  if(can.hammer)can.hammer=level.walls.some(rock=>slideRules.route({...level,walls:level.walls.filter(q=>q!==rock)},level.start,max));
  if(level.kind!=='runner'||!slideRules.route({...level,fixed:true},level.start,max))can.freeze=false;
  if(freeLife())can.shield=false;
- return ['bonus','bolt','hammer','shield','freeze','time','jackpot'].map(k=>
-  (k in can&&!can[k])||(k==='time'&&premium())?'bonus':k)
+ const goods=['bonus',...Object.keys(can).filter(k=>can[k])];
+ if(profile.hints<maxHints)goods.push('hint');
+ goods.push('egg','flower','rare','triple','bouquet');
+ return [...goods.slice(0,premium()?6:5),...(premium()?[]:['time']),'jackpot']
 }
 function pickWedge(draw){
  return [30,50,65,80,90,98,100].findIndex(x=>draw<x)
 }
 function wheel(earned=false){
- const done=profile.spin===today(),keys=done&&profile.wheelKeys?profile.wheelKeys:wedges();
- const old=done&&!profile.wheelKeys,i=done?profile.wedge:0;
- const name=k=>toolsList[k]?.[0]||({time:'Vies ∞ · 15 min',bonus:'Coup bonus',jackpot:'Jackpot ×5'})[k];
+ const done=profile.spin===today(),saved=done&&profile.wheelKeys;
+ const keys=saved&&new Set(saved).size===7?saved:wedges();
+ const won=saved&&saved[profile.wedge],old=done&&!won,i=won?Math.max(0,keys.indexOf(won)):0;
+ const name=itemTitle;
  const colors=['#5c39c7','#fa4074','#ff9812','#1fbf99','#168ed1','#973aca','#ffb611'],step=360/7;
  const bg='conic-gradient(from -'+step/2+'deg,'+colors.map((c,j)=>c+' '+step*j+'deg '+step*(j+1)+'deg').join(',')+')';
  dialog('Roue du jour','<div class="dial"><div id="disc" style="background:'+bg+';transform:rotate('+(-i*step)+'deg)">'+
   keys.map((k,j)=>'<b style="transform:rotate('+j*step+'deg)">'+itemIcon(k)+'</b>').join('')+'</div></div>'+
-  '<div class="loot" id="gain">'+(done?old?'À demain !':name(keys[i])+' ✓':earned?'Bonne chance !':'Un tour par jour')+'</div>'+
+  '<div class="loot" id="gain">'+(done?old?'À demain !':name(won)+' ✓':earned?'Bonne chance !':'Un tour par jour')+'</div>'+
   '<button class="main claim" id="spin" '+(done?'disabled':'')+'>'+(done?'<span id="wheelClock">'+timer(midnight())+'</span>':premium()?'Tourner':'▶ Pub · 10 s')+'</button>'+
   '<p>'+(premium()?'Premium · sans pub':'Regarde la pub en entier pour tourner.')+'</p><div class="odds">'+[...new Set(keys)].map(k=>itemIcon(k)+' '+name(k)+' '+keys.reduce((a,x,j)=>a+(k===x?[30,20,15,15,10,8,2][j]:0),0)+' %').join('　')+'</div>',()=>chest());
  const spin=async()=>{
@@ -105,7 +139,7 @@ function wheel(earned=false){
   const j=pickWedge(Math.random()*100),key=keys[j];
   profile.spin=today();profile.wedge=j;profile.wheelKeys=keys;
   if(key==='jackpot'){
-   const goods=[...new Set(keys.filter(k=>k!=='time'&&k!=='jackpot'))];
+   const goods=keys.filter(k=>['bonus',...Object.keys(toolsList)].includes(k));
    for(let n=0;n<5;n++)deliver(goods[n%goods.length])
   }else deliver(key);
   persist();refresh();$('spin').disabled=true;$('return').disabled=true;
@@ -123,24 +157,25 @@ function preferences(){
  const toggle=v=>'<em class="'+(v?'enabled':'')+'">'+(v?'✓':'×')+'</em>';
  dialog('Paramètres','<div class="shelf settings">'+menu('soundFX','Effets sonores','♫',toggle(!quiet))+menu('music','Musique','♪',toggle(musicOn))+
  menu('vibe','Vibrations','≋',toggle(haptics))+menu('language','Langue','文',language.toUpperCase())+
- menu('costumes','Styles','♛')+menu('how','Comment jouer','?')+(playing?'':menu('account','Mon compte','☻')+menu('restore','Restaurer mes achats','⟳'))+
+ menu('costumes','Styles','♛')+menu('how','Comment jouer','?')+menu('reserve','Ma réserve','▦')+(playing?'':menu('account','Mon compte','☻')+menu('restore','Restaurer mes achats','⟳'))+
  menu('privacy','Confidentialité','◈')+menu('support','Assistance','✉')+'</div>',()=>{closePanel();if(!playing)showMap(false,true)});
  $('soundFX').onclick=()=>{quiet=!quiet;save('quiet',quiet);volume();sound(600);preferences()};
  $('music').onclick=()=>{musicOn=!musicOn;save('music',musicOn);if(musicOn){unlockSound();scoreMusic()}else if(songBus)songBus.gain.setTargetAtTime(0,audio.currentTime,.025);preferences()};
  $('vibe').onclick=()=>{haptics=!haptics;save('haptics',haptics);vibrate(45);preferences()};
- $('language').onclick=chooseLanguage;
+ $('language').onclick=()=>chooseLanguage();
  $('costumes').onclick=looks;
- $('how').onclick=()=>dialog('Comment jouer','<div class="tutorial"><img src="art/ice.svg" alt=""><b>•••</b><img src="art/rabbit.svg" alt=""></div><p>Glisse chaque glaçon sur un animal. Les rochers, les bords et les autres glaçons le freinent.</p><p>Cache-les tous avant le dernier coup. Une défaite ou un abandon après un coup coûte une vie.</p><p>Un indice montre deux mouvements au maximum. Gagne des indices en terminant de nouveaux niveaux.</p><p>★★★ · Résous le niveau en un minimum de coups sans aide.</p><p>Pour les obstacles, touche le point d’interrogation dans le niveau.</p>',preferences);
+ $('how').onclick=()=>playGuide(0,preferences);
+ $('reserve').onclick=reservePanel;
  $('privacy').onclick=()=>dialog('Confidentialité','<p>En invité, la partie reste sur ton appareil. Avec un compte, seuls le pseudo, le titre et les scores apparaissent au classement.</p><p>La publicité de test fonctionne hors ligne. Aucun suivi publicitaire.</p>',preferences);
- $('support').onclick=()=>dialog('Assistance','<p>Hide Me ! · AyBad · 0.9.0</p><p>Signale un problème sur GitHub en précisant le niveau et ton modèle de téléphone. Ne publie aucune donnée privée.</p><p class="copy">github.com/AyBad/hide-me/issues</p>',preferences);
+ $('support').onclick=()=>dialog('Assistance','<p>Hide Me ! · AyBad · 0.10.0</p><p>Signale un problème sur GitHub en précisant le niveau et ton modèle de téléphone. Ne publie aucune donnée privée.</p><p class="copy">github.com/AyBad/hide-me/issues</p>',preferences);
  if(!playing){
   $('account').onclick=account;
   $('restore').onclick=()=>{profile.testPass=read('testPass',false);persist();refresh();dialog('Mes achats','<p>'+(premium()?'Premium de test restauré.':'Aucun achat de test à restaurer.')+'</p><p>Les lots consommables ne sont pas restaurés.</p>',preferences)}
  }
 }
-function chooseLanguage(){
- dialog('Langue',['Français','English','Español','العربية'].map((name,i)=>menu('lang'+i,name,'文',language===['fr','en','es','ar'][i]?'✓':'')).join(''),preferences);
- ['fr','en','es','ar'].forEach((lang,i)=>$('lang'+i).onclick=()=>{save('lang',lang);if(mode==='expert')expert.checkpoint();location.reload()})
+function chooseLanguage(back=preferences){
+ dialog('Langue',['Français','English','Español','العربية'].map((name,i)=>menu('lang'+i,name,'文',language===['fr','en','es','ar'][i]?'✓':'')).join(''),back);
+ ['fr','en','es','ar'].forEach((lang,i)=>$('lang'+i).onclick=()=>{save('lang',lang);initLocale();back()})
 }
 const milestones=[[15,'Premier ami'],[30,'Jardin fleuri'],[50,'Cabane'],[100,'Étang'],[200,'Moulin'],[300,'Cascade'],[500,'Village'],[1000,'Royaume']];
 function landscape(count){

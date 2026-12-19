@@ -14,28 +14,42 @@ with sync_playwright() as pw:
   t,e=p.tap,p.evaluate
   def shot(name):
    p.wait_for_timeout(170)
-   p.screenshot(path='work/club9-'+name+'-'+engine+'.png')
+   p.screenshot(path='work/club10-'+name+'-'+engine+'.png')
   shot('first');t('#create');shot('signup')
   assert e('!!api')
-  t('#visitor');t('#score');shot('rank');t('#return')
+  t('#visitor')
+  for i in range(6):
+   shot('guide'+str(i));t('#forward')
+  p.reload();assert p.is_hidden('#overlay')
+  t('#score');assert p.inner_text('.guestID').startswith('joueur_');shot('rank');t('#return')
   t('#volume');shot('settings');t('#how');shot('how');t('#return');t('#return')
   t('#play');assert p.is_hidden('#bag')
   t('#levels');t('#treasure');shot('gift');t('#calendar');shot('days');t('#receive')
   assert e('profile.bonuses===1')
   t('#wheel');shot('wheel')
-  assert e("wedges().every(k=>['bonus','time','jackpot'].includes(k))")
+  assert e("new Set(wedges()).size===7&&wedges().includes('egg')")
   t('#return');t('#packs');shot('packs');t('[data-offer="1"]');t('#simulate')
   assert e('profile.bonuses===11')
-  t('#return');t('#premium');shot('premium');t('[data-offer="0"]');t('#simulate')
+  t('#return');t('#packs');t('[data-offer="3"]');shot('order');t('#simulate');shot('mega')
+  assert e('profile.bonuses===81')
+  p.reload();t('#volume');t('#reserve');shot('inventory');assert '81' in p.inner_text('.stockRows')
+  t('#return');t('#return');t('#play');t('#bonus');assert e('profile.bonuses===80')
+  t('#levels');t('#treasure');t('#premium');shot('premium');t('[data-offer="0"]');t('#simulate')
   assert e('premium()&&freeLife()')
   t('#return');t('#wheel');t('#spin');assert p.is_disabled('#spin') and e("!wedges().includes('shield')&&!wedges().includes('time')")
   t('#return');t('#return');t('#home');shot('nest');t('#return')
   e('for(let i=0;i<320;i++)profile.records[i]=3;profile.hatched=5;profile.flowers=2;profile.garden=1;persist();showMap()')
   t('#home');t('#hatch');shot('haven');p.locator('.pet').first.tap();assert p.inner_text('#petName')
   t('#return')
-  for lang in ['en','es','ar']:
-   e("lang=>save('lang',lang)",lang);p.reload();assert e("document.documentElement.lang")==lang
-   t('#volume');shot('settings'+lang);t('#return');t('#play');shot('level'+lang);t('#levels')
+  for i,lang,heading in [(1,'en','Settings'),(2,'es','Ajustes'),(3,'ar','الإعدادات'),(0,'fr','Paramètres')]:
+   t('#volume');t('#language');t('#lang'+str(i))
+   assert e("document.documentElement.lang")==lang
+   assert p.inner_text('h2')==heading
+   shot('settings'+lang);t('#how');shot('lesson'+lang);t('#return');t('#return')
+   t('#play');shot('level'+lang);t('#mute');t('#language');t('#lang'+str((i+1)%4));t('#return')
+   assert e("mode==='expert'")
+   t('#levels')
+  p.reload();assert e("document.documentElement.lang")== 'en'
   assert not errors,errors
   print(engine,'new features, test shop, premium, refuge and translations OK',flush=True)
   b.close()

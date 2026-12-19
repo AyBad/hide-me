@@ -22,13 +22,14 @@ with sync_playwright() as pw:
   p.reload();t('#treasure');t('#wheel')
   assert p.is_disabled('#spin')
   t('#return');t('#return')
+  rare,eggs=e('[profile.rare,eggs()]')
   e('for(let i=1;i<15;i++)award(i,3);showMap()')
-  assert e('profile.rare===3&&profile.items.shield>=4&&eggs()===1')
+  assert e('[profile.rare,profile.items.shield>=4,eggs()]')==[rare+3,True,eggs+1]
   t('#home');t('#hatch');t('#garden');p.reload()
-  assert e('profile.hatched===1&&profile.garden===1&&eggs()===0')
+  assert e('[profile.hatched,profile.garden,eggs()]')==[1,1,eggs]
   e('profile.until=0;profile.lives=0')
   t('#treasure');assert 'rare' in p.inner_text('h2')
-  t('#daily');assert e('freeLife()&&profile.rare===2')
+  t('#daily');assert e('[freeLife(),profile.rare]')==[True,rare+2]
   t('#return');t('#play');t('#levels')
   e('profile.until=0;profile.lives=5;for(let i=15;i<101;i++)profile.records[i]=3;showMap()')
   for n in range(70,101,5):

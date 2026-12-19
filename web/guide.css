@@ -1,0 +1,40 @@
+.guestID,.nickname,#verify,.stockRows b,.contents{direction:ltr;unicode-bidi:isolate}
+.guestID{font:18px Fred;color:#fff4ab}
+#panel #verify[inputmode=numeric]{font:24px Fred;letter-spacing:4px;text-align:center}
+#panel #verify::placeholder{font:17px Nun;letter-spacing:0}
+#panel .lesson h3{margin:18px 0 6px;font:26px Fred;color:#fff391;text-shadow:0 3px #442278}
+#panel .lesson p{font:19px/1.26 Nun}
+#panel .lesson .tip{color:#d8f6ff;font-size:17px;min-height:58px}
+.steps{font-size:20px;color:#ffdd5d;direction:ltr}
+.demo{display:flex;align-items:center;justify-content:space-evenly;position:relative;width:300px;height:157px;margin:12px auto;border:4px solid #d5faff;border-radius:22px;background:linear-gradient(#238cf0,#5ce5fe 75%,#c2fffc);box-shadow:0 6px #165ba8,inset 0 5px 15px #1555aa66;direction:ltr;isolation:isolate;overflow:hidden}
+.demo img,.demo svg{width:85px;height:85px;filter:drop-shadow(0 5px 3px #2262a766)}
+.demo b,.demo strong,.sample{font:25px Fred;background:#38389d;color:#ffed65;padding:10px;border-radius:18px;box-shadow:0 4px #253380}
+.demo strong{background:#ce275d;color:#fff}
+.sample{width:68px;font-size:32px;border:3px solid white;padding:6px}
+.sample small{display:block;color:white;font-size:17px}
+.lane{width:280px;height:74px;border-radius:12px;position:relative;background:repeating-linear-gradient(90deg,#d9ffff 0 66px,#65d2fe 66px 70px);box-shadow:0 5px #1c9ada}
+.lane img{position:absolute;top:3px;width:68px;height:68px}
+.lane .brake,.lane .targetPet{left:210px}
+.lane.stop .targetPet{left:140px}
+.lane .slider{left:0;animation:demoSlide 3s ease-in-out infinite;--to:210px}
+.lane.stop .slider{--to:140px}
+.pathArrow{font:50px/74px Arial;color:#fa761c;position:absolute;left:79px;animation:arrowFade 3s ease-in-out infinite}
+.demo .stars{position:absolute;top:0;font:38px Fred;color:#fff660;text-shadow:0 4px #fc7927}
+.demo .happy{margin-top:57px}
+@keyframes demoSlide{0%,22%{transform:none}57%,96%{transform:translateX(var(--to))}98%{opacity:0}}
+@keyframes arrowFade{0%,25%,100%{opacity:1}40%,95%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lane .slider,.pathArrow{animation:none}}
+.stockRows{padding:10px}
+.stockRows div{display:flex;align-items:center;gap:8px;background:#1f236f;border:2px solid #808fff;border-radius:13px;font:18px Fred;padding:9px;margin:5px 0}
+.stockRows i{font:22px Arial;color:#83f5ff}
+.stockRows b{margin-inline-start:auto;color:#ffe66f}
+.contents{font:20px/1.45 Fred;color:#ffe68a}
+.prizeEgg{display:inline-block;width:.78em;height:1em;vertical-align:middle;border-radius:50% 50% 46% 46% / 65% 65% 35% 35%;background:radial-gradient(circle at 29% 56%,#ff58a6 14%,transparent 16%),radial-gradient(circle at 66% 25%,#28bdec 12%,transparent 14%),radial-gradient(circle at 75% 78%,#b470fd 13%,transparent 15%),linear-gradient(115deg,#fff,#fff9bd 60%,#ffcb73);box-shadow:0 2px 2px #4e206d}
+.prizeChest{width:1.35em;height:1.15em;vertical-align:middle;object-fit:contain}
+#disc b{font:32px Fred}
+#panel .odds{font-size:14px}
+#panel .option{height:51px}
+#reminder{position:absolute;top:118px;left:101px;display:flex;align-items:center;width:218px;background:linear-gradient(#724dda,#402a9d);border-radius:24px;border:2px solid #fff;box-shadow:0 4px #27216f}
+#reminder button{background:none;box-shadow:none;border:0;color:#ffef96;padding:0 4px;height:46px;font:16px Fred;flex:1}
+#reminder #hideReminder{font:26px Arial;flex:0 0 42px;color:white}
+#bag.guarded{width:93px;font-size:16px}

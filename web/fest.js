@@ -11,7 +11,7 @@ function timer(end){
  return [s>=3600?Math.floor(s/3600):null,Math.floor(s/60)%60,s%60].filter(v=>v!=null).map(v=>String(v).padStart(2,'0')).join('∶')
 }
 function rescued(){return Object.keys(profile.records).length}
-function eggs(){return Math.floor(rescued()/15)-profile.hatched}
+function eggs(){return Math.floor(rescued()/15)+(profile.giftEggs||0)-profile.hatched}
 function dialog(title,content,back=closePanel){
  panel('<h2>'+title+'</h2>'+content+'<button id="return" aria-label="Fermer">×</button>');
  $('panel').classList.add('collection','festival');

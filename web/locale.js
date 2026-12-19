@@ -328,13 +328,72 @@ Bonnet|Beanie|Gorro|قبعة
 Porté|Equipped|Equipado|مستخدم
 Porter|Wear|Usar|ارتداء
 `
+const newPhrases=`
+Choisir un défi|Choose a challenge|Elegir un reto|اختر تحدياً
+Gloups, le monstre|Gloups the monster|Gloups, el monstruo|الوحش غلوبس
+Grille des défis|Puzzle board|Tablero del reto|لوحة التحدي
+Recommencer le défi|Restart challenge|Reiniciar el reto|إعادة التحدي
+Ce pseudo est réservé aux invités.|This nickname is for guests only.|Este apodo está reservado para invitados.|هذا الاسم مخصص للضيوف.
+Mot de passe non modifié. Demande un nouveau code et choisis un autre mot de passe.|Password unchanged. Request a new code and use a different password.|Contraseña sin cambios. Pide otro código y elige una contraseña distinta.|لم تتغير كلمة المرور. اطلب رمزاً جديداً واختر كلمة مرور أخرى.
+Vies et recharge|Lives and recharge|Vidas y recarga|المحاولات والتجديد
+Comment gagner des indices|How to earn hints|Cómo ganar pistas|كيفية كسب التلميحات
+Boutique et cadeaux|Shop and gifts|Tienda y regalos|المتجر والهدايا
+Règles|Rules|Reglas|القواعد
+éclair|bolt|rayo|برق
+
+Suivant|Next|Siguiente|التالي
+Précédent|Back|Anterior|السابق
+Passer|Skip|Saltar|تخطّ
+Ma réserve|My inventory|Mi inventario|مخزوني
+Lot ajouté !|Pack added!|¡Lote añadido!|تمت إضافة الحزمة!
+En partie, touche +1 pour ajouter un coup. Une fois par essai.|Tap +1 in a level for one extra move per attempt.|Pulsa +1 en un nivel para sumar un movimiento por intento.|اضغط على ‎+1 أثناء اللعب لتحصل على حركة إضافية مرة في كل محاولة.
+En partie, ouvre Objets pour utiliser une aide compatible avec le niveau.|Open Items in a level to use a suitable boost.|Abre Objetos en un nivel para usar una ayuda disponible.|افتح الأدوات أثناء اللعب لاستخدام ما يناسب المرحلة.
+Fleurs et œufs au refuge, coffres rares dans le coffre.|Find flowers and eggs in your shelter and rare chests in the chest menu.|Busca flores y huevos en el refugio y cofres raros en el menú de cofres.|الزهور والبيض في الملجأ والصناديق النادرة في قائمة الصندوق.
+Œuf du refuge|Shelter egg|Huevo del refugio|بيضة للملجأ
+Fleur du refuge|Shelter flower|Flor del refugio|زهرة للملجأ
+Bouquet|Bouquet|Ramo|باقة
+Trois coups|Three moves|Tres movimientos|ثلاث حركات
+Garde tes étoiles !|Keep your stars!|¡Guarda tus estrellas!|احفظ نجومك!
+Un compte te permet de reprendre ta partie sur un autre téléphone.|Create an account to continue playing on another phone.|Crea una cuenta para seguir jugando en otro teléfono.|أنشئ حساباً لمتابعة اللعب على هاتف آخر.
+Plus tard|Later|Más tarde|لاحقاً
+Ne plus me le rappeler|Don’t remind me again|No volver a recordármelo|لا تذكرني مرة أخرى
+Cache le lapin|Hide the rabbit|Esconde al conejo|أخفِ الأرنب
+Fais glisser le glaçon vers la droite. Il file jusqu’au bord et recouvre le lapin.|Swipe the ice to the right. It slides to the edge and covers the rabbit.|Desliza el hielo a la derecha. Llega al borde y cubre al conejo.|اسحب مكعب الثلج إلى اليمين. سينزلق إلى الحافة ويغطي الأرنب.
+Tu peux aussi toucher le glaçon puis la flèche.|Or tap the ice and then the arrow.|También puedes tocar el hielo y luego la flecha.|يمكنك أيضاً لمس المكعب ثم السهم.
+Vise le bon arrêt|Plan your stop|Calcula la parada|حدّد نقطة التوقف
+Un rocher ou un autre glaçon bloque la glissade. Le bloc s’arrête juste avant.|Ice stops just before a rock or another ice block.|El hielo se detiene justo antes de una roca o de otro bloque de hielo.|يتوقف المكعب قبل الصخرة أو أي مكعب آخر مباشرة.
+Ici, le rocher place le glaçon sur le renard.|Here, the rock stops the ice on the fox.|Aquí la roca detiene el hielo sobre el zorro.|هنا توقف الصخرة المكعب فوق الثعلب.
+Surveille les coups|Watch your moves|Cuenta tus movimientos|راقب عدد الحركات
+Chaque glissade coûte un coup. Cache tous les animaux avant que Gloups ne les croque !|Each slide costs one move. Hide all the animals before Gloups eats them!|Cada deslizamiento cuesta un movimiento. ¡Escóndelos a todos antes de que Gloups se los coma!|كل انزلاق يكلفك حركة. أخفِ كل الحيوانات قبل أن يلتهمها غلوبس!
+Besoin d’aide ?|Need help?|¿Necesitas ayuda?|تحتاج للمساعدة؟
+Touche Indice pour voir jusqu’à deux mouvements. Suis les flèches colorées.|Tap Hint to see up to two moves. Follow the colored arrows.|Pulsa Pista para ver hasta dos movimientos. Sigue las flechas de colores.|اضغط على تلميح لترى حركتين كحد أقصى. اتبع الأسهم الملونة.
+Chaque nouveau niveau réussi rend un indice. Tu peux en garder trois.|Beat a new level to earn a hint. You can keep up to three.|Cada nivel nuevo superado te da una pista. Puedes guardar tres.|كل مرحلة جديدة تجتازها تمنحك تلميحاً. يمكنك الاحتفاظ بثلاثة.
+Utilise ta réserve|Use your inventory|Usa tu inventario|استخدم مخزونك
+Le bouton +1 ajoute un coup par essai. Le petit nombre indique ta réserve.|Tap +1 for one more move per attempt. The small number shows your stock.|Pulsa +1 para sumar un movimiento por intento. La cifra pequeña indica cuántos te quedan.|يضيف زر ‎+1 حركة لكل محاولة. الرقم الصغير يوضح مخزونك.
+Dès le niveau 3, ouvre Objets pour utiliser un éclair. Il ajoute deux coups.|From level 3, open Items to use lightning. It adds two moves.|Desde el nivel 3, abre Objetos para usar un rayo. Suma dos movimientos.|من المرحلة 3 افتح الأدوات لاستخدام البرق. يضيف حركتين.
+À toi de jouer !|Your turn!|¡Te toca!|دورك الآن!
+Décroche trois étoiles en gagnant avec le minimum de coups sans aide.|Win in the fewest moves without help for three stars.|Gana sin ayuda en el mínimo de movimientos para conseguir tres estrellas.|اربح بأقل عدد من الحركات دون مساعدة لتحصل على ثلاث نجوم.
+Retrouve ce guide dans Paramètres et les règles de chaque obstacle avec le bouton ? du niveau.|Open Settings to review this guide. Tap ? in a level to learn about its obstacles.|Revisa esta guía en Ajustes. Pulsa ? en el nivel para conocer los obstáculos.|راجع هذا الدليل في الإعدادات. اضغط على زر الاستفهام في المرحلة لمعرفة قواعد العقبات.
+J’ai déjà un code ou un lien|I have a code or link|Tengo un código o enlace|لدي رمز أو رابط
+Code reçu par e-mail|Email code|Código del correo|رمز البريد الإلكتروني
+Saisis le code du message sans quitter le jeu.|Enter your email code here in the game.|Escribe aquí el código del correo sin salir del juego.|أدخل الرمز الوارد في البريد هنا داخل اللعبة.
+Utiliser un code|Use a code|Usar un código|استخدام رمز
+J’ai reçu un lien|I received a link|Recibí un enlace|وصلني رابط
+Renvoyer le message|Resend email|Reenviar correo|إعادة إرسال الرسالة
+Réessaie dans une minute.|Try again in one minute.|Inténtalo en un minuto.|حاول بعد دقيقة.
+Consulte ta boîte de réception.|Check your inbox.|Revisa tu correo.|راجع بريدك الوارد.
+Envoi impossible. Réessaie plus tard.|Could not send. Try again later.|No se pudo enviar. Inténtalo más tarde.|تعذر الإرسال. حاول لاحقاً.
+Code ou lien invalide ou expiré. Demande un nouveau message.|Code or link invalid or expired. Request a new email.|Código o enlace inválido o caducado. Pide otro correo.|الرمز أو الرابط غير صالح أو منتهي الصلاحية. اطلب رسالة أخرى.
+stock|stock|reserva|المخزون
+`
+const originalsByNode=new WeakMap();
+let localeObserver;
 function initLocale(){
+ localeObserver?.disconnect();
  const locale=read('lang','fr');
- if(!['en','es','ar'].includes(locale))return;
- language=locale;document.documentElement.lang=language;
- const col=['fr','en','es','ar'].indexOf(language),dictionary=new Map((phrases+gamePhrases).trim().split('\n').filter(Boolean).map(s=>{const parts=s.split('|');return [parts[0],parts[col]]}));
+ language=['fr','en','es','ar'].includes(locale)?locale:'fr';document.documentElement.lang=language;
+ const col=['fr','en','es','ar'].indexOf(language),dictionary=new Map((phrases+gamePhrases+newPhrases).trim().split('\n').filter(Boolean).map(s=>{const parts=s.split('|');return [parts[0],parts[col]]}));
  const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
- const regex=new RegExp('(^|[^a-zA-ZÀ-ÿ])('+[...dictionary.keys()].sort((a,b)=>b.length-a.length).map(escape).join('|')+')(?=$|[^a-zA-ZÀ-ÿ])','g');
  const worlds={
  en:['Bay','Springs','Palace','Mill','Forest','Village'],
  es:['Bahía','Fuentes','Palacio','Molino','Bosque','Pueblo'],
@@ -343,25 +402,39 @@ function initLocale(){
  en:['Sunrise','Wind','Sunset','Firefly','Crystal','Solstice','Dream','Mist','Star','Ice','Pearl','Snow','Wonder','Jade','Sun','Moon'],
  es:['del alba','del viento','del ocaso','de luciérnagas','de cristal','del solsticio','de sueños','de niebla','de estrellas','de hielo','de nácar','de nieve','de maravillas','de jade','del sol','de luna'],
  ar:['الشروق','الرياح','الغروب','اليراعات','البلور','الانقلاب','الأحلام','الضباب','النجوم','الجليد','اللؤلؤ','الثلج','العجائب','اليشم','الشمس','القمر']};
- const places=new Map(zones.slice(6).map((z,j)=>{
+ const places=new Map(language==='fr'?[]:zones.slice(6).map((z,j)=>{
   const a=worlds[language][j%6],b=suffix[language][Math.floor(j/6)];
   return [z.name,language==='en'?b+' '+a:a+' '+b]
  }));
- const tr=s=>places.get(s)||s.replace(regex,(_,space,source)=>space+dictionary.get(source));
+ for(const [from,to] of places)dictionary.set(from,to);
+ const regex=new RegExp('(^|[^a-zA-ZÀ-ÿ])('+[...dictionary.keys()].sort((a,b)=>b.length-a.length).map(escape).join('|')+')(?=$|[^a-zA-ZÀ-ÿ])','g');
+ const tr=s=>language==='fr'?s:places.get(s)||s.replace(regex,(_,space,source)=>space+dictionary.get(source));
+ function translate(node,key,value,write){
+  let fields=originalsByNode.get(node);
+  if(!fields){fields={};originalsByNode.set(node,fields)}
+  const last=fields[key],source=last?.result===value?last.source:value;
+  const result=tr(source);fields[key]={source,result};
+  if(result!==value)write(result)
+ }
  function visit(node){
   if(node.nodeType===3){
-   if(node.parentNode?.matches('.rankrow span,.copy,.petName')||!node.data.trim())return;
-   const dest=tr(node.data);
-   if(dest!==node.data)node.data=dest
+   if(node.parentNode?.matches('.rankrow span,.copy,#petName,.nickname,.guestID')||!node.data.trim())return;
+   translate(node,'text',node.data,s=>node.data=s)
   }else if(node.nodeType===1){
-   for(const attr of ['aria-label','placeholder'])if(node.hasAttribute(attr))node.setAttribute(attr,tr(node.getAttribute(attr)));
+   for(const attr of attrs)if(node.hasAttribute(attr))translate(node,attr,node.getAttribute(attr),s=>node.setAttribute(attr,s));
    node.childNodes.forEach(visit)
   }
  }
+ const attrs=['aria-label','placeholder','title'],config={subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs};
  visit($('stage'));
- const observer=new MutationObserver(changes=>{
-  observer.disconnect();for(const change of changes)change.addedNodes.forEach(visit);
-  observer.observe($('stage'),{subtree:true,childList:true})
+ if(language==='fr')return;
+ localeObserver=new MutationObserver(changes=>{
+  localeObserver.disconnect();
+  for(const change of changes){
+   if(change.type==='childList')change.addedNodes.forEach(visit);
+   else visit(change.target)
+  }
+  localeObserver.observe($('stage'),config)
  });
- observer.observe($('stage'),{subtree:true,childList:true})
+ localeObserver.observe($('stage'),config)
 }

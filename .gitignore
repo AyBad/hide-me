@@ -19,3 +19,4 @@ dist/
 !work/runners.cjs
 !work/club.py
 backend/node_modules/
+!work/accounts.py
