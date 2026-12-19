@@ -1,4 +1,4 @@
-"""Play every level through its keyboard controls, accelerating only animation delays."""
+"""Play every level through its selection and arrow controls, accelerating only animation delays."""
 import os,sys
 from playwright.sync_api import sync_playwright
 os.environ['PLAYWRIGHT_BROWSERS_PATH']=os.path.abspath("work/pw")
@@ -22,7 +22,14 @@ with sync_playwright() as pw:
      const path=slideRules.route(p,p.start,p.par);
      for(const m of path){
       const k=state.indexOf(m.from);
-      document.querySelector('[data-cube="'+k+'"]').dispatchEvent(new KeyboardEvent('keydown',{key:['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][m.dir]}));
+      document.querySelector('[data-cube="'+k+'"]').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
+      const mark=document.querySelector('.mark[data-dir="'+m.dir+'"]');
+      if(!mark||mark.hidden)throw Error('missing arrow '+n);
+      for(const el of [mark,document.querySelector('[data-cube="'+k+'"]')]){
+       const box=el.getBoundingClientRect();
+       if(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2)!==el)throw Error('obscured control on '+n)
+      }
+      mark.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true}));
       state[k]=m.to
      }
      for(let i=0;i<8;i++)await Promise.resolve();

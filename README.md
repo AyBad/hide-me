@@ -1,6 +1,6 @@
-# Hide Me ! · AyBad · 0.7.0
+# Hide Me ! · AyBad · 0.8.0
 
-[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.7.0/downloads/HideMe-0.7.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site) · [Version 0.7.0](https://github.com/AyBad/hide-me/releases/tag/v0.7.0)
+[Android • APK de test](https://raw.githubusercontent.com/AyBad/hide-me/v0.8.0/downloads/HideMe-0.8.0.apk) · [Safari • accès privé](https://hide-me.tinklingsky128.chatgpt.site) · [Version 0.8.0](https://github.com/AyBad/hide-me/releases/tag/v0.8.0)
 
 ## Cache les animaux avant le festin de Gloups
 
@@ -10,7 +10,7 @@ Gloups suit tes mouvements. Lorsque tous les animaux sont cachés, même au dern
 
 ## 1 000 niveaux, 100 mondes
 
-[Voir les transitions et le niveau 31 en vidéo](https://raw.githubusercontent.com/AyBad/hide-me/v0.7.0/docs/voyage.mp4)
+[Voir et écouter le voyage, le coffre et le refuge](https://raw.githubusercontent.com/AyBad/hide-me/v0.8.0/docs/voyage.mp4)
 
 Touche **Mondes** pour parcourir les étapes accessibles. Choisis un numéro pour jouer directement ou touche le paysage pour visiter la carte. Le bouton « Mon niveau » recentre la liste. Une porte mystérieuse annonce la suite. Les futurs mondes restent cachés jusqu’à leur ouverture.
 
@@ -20,7 +20,7 @@ Le chemin s’illumine quand tu progresses. Termine les dix niveaux d’un monde
 |---|---|---|
 | ![Carte](docs/carte.png) | ![Mondes](docs/mondes.png) | ![Coffre](docs/coffre.png) |
 
-## Quatre nouvelles mécaniques
+## Les règles qui se débloquent
 
 | Dès le niveau | Découverte | Comment jouer |
 |---|---|---|
@@ -28,8 +28,21 @@ Le chemin s’illumine quand tu progresses. Termine les dix niveaux d’un monde
 | 41 | Miel | Le glaçon s’arrête sur la case collante. Tu peux le relancer dans une autre direction. |
 | 51 | Clé et porte | Passe sur la clé pour ouvrir la porte jusqu’à la fin de la partie. |
 | 61 | Portails | Glisse dans un portail pour rejoindre l’autre. Si la sortie est occupée, tu restes à l’entrée. |
+| 71 | Glace fragile | La case se brise au premier passage. Elle bloque les passages suivants. |
+| 76 | Bombe | Le glaçon s’arrête sur la bombe qui fait sauter les rochers voisins. |
+| 81 | Flèche | Le glaçon poursuit sa course dans le sens indiqué. |
+| 86 | Aimant | Passe sur une case voisine pour être attiré sur l’aimant libre. |
+| 91 | Animal mobile | Il alterne entre deux cases après chaque coup tant qu’elles sont toutes les deux libres. |
+| 96 | Animal gelé | Recouvre-le, déplace le bloc puis recouvre-le de nouveau. |
+| 101 | Brume | Les animaux restent flous jusqu’au premier mouvement. |
 
-Chaque découverte commence par un défi de deux coups. À partir du niveau 71, les puzzles peuvent associer deux mécaniques. La marge de coups diminue au fil des dix niveaux de chaque nouveau monde. Les anciens défis gardent leurs limites.
+Chaque découverte commence par un défi de deux ou trois coups. La marge de coups diminue au fil des dix niveaux de chaque nouveau monde. Les sept dernières mécaniques sont réparties sur 186 niveaux. Si la grille en cours a changé depuis la 0.7.0, tu termines ta partie sur l’ancienne grille.
+
+Les passages entre les mondes se font en montgolfière. Si la réduction des animations est activée sur ton appareil, le jeu passe par un fondu court. Le haut-parleur coupe ou réactive le son. Les notes pincées, les glissades et les impacts sont synthétisés hors ligne.
+
+| Voyage | Cadeau récupéré | Refuge |
+|---|---|---|
+| ![Vol](docs/vol.png) | ![Gain](docs/gain.png) | ![Refuge](docs/refuge.png) |
 
 <img src="docs/caisse.png" width="240" alt="Caisse du niveau 31"> <img src="docs/indice.png" width="240" alt="Trajet montré par un indice">
 
@@ -40,6 +53,14 @@ Chaque découverte commence par un défi de deux coups. À partir du niveau 71, 
 - **Vies** — Tu commences avec 5 vies. Une défaite ou un abandon après le premier mouvement en coûte une. Chaque déplacement est définitif. Une vie revient toutes les 20 minutes, même quand le jeu est fermé. Touche le cœur sur la carte pour voir la publicité maison de Lost & Rich. Regarde les 10 secondes jusqu’au bout pour regagner une vie. Cette promotion locale fonctionne hors connexion, sans régie publicitaire ni revenu.
 - **Cadeaux** — Touche le coffre pour réclamer un coup bonus par jour, selon la date de l’appareil. La première victoire de chaque niveau finissant par 0 ou 5 en rapporte aussi un. Utiliser +1 retire un coup du stock. Tu peux le faire une fois par partie. Les anciens joueurs qui avaient déjà débloqué ce bouton commencent avec un coup en réserve.
 - **Costumes** — Les couleurs restent disponibles dans le coffre. Gloups peut porter une couronne au niveau 30, un chapeau de pirate au 40, un chapeau de magicien au 60 et un bonnet au 100. Touche un objet pour le mettre ou l’enlever. La sixième vie reste débloquée après le niveau 10.
+
+## Refuge et récompenses
+
+- **Refuge** — Fais éclore un œuf tous les 15 niveaux différents réussis. Les anciennes victoires comptent aussi. Choisis l’un des trois décors et parcours tes animaux par groupes de six.
+- **Défi quotidien** — Touche Défi et gagne trois étoiles sur le niveau proposé pour obtenir une fleur du refuge. La partie se joue avec les règles habituelles des vies.
+- **Série** — Enchaîne trois premières victoires pour recevoir un bouclier. À cinq, tu gagnes un coffre rare de 15 minutes de vies infinies, à activer quand tu veux. La série recommence à zéro après cinq victoires, un échec ou un abandon après un coup.
+- **Roue gratuite** — Le coffre propose un tour par jour pour gagner un objet, un coup bonus ou 15 minutes de vies infinies.
+- **Objets** — Un exemplaire de chaque objet est offert au départ. Le marteau brise un rocher, l’éclair ajoute deux coups et le gel immobilise un animal mobile. Le jeu refuse de consommer le marteau ou le gel si ce choix rend la solution impossible dans les coups restants. Ces aides limitent le score à deux étoiles. Le bouclier protège la vie de cet essai sans pénalité d’étoiles.
 
 La progression et la partie en cours sont enregistrées localement. Les étoiles des anciens défis sont transférées vers les niveaux correspondants. Les données restent propres à chaque appareil et navigateur. Le jeu fonctionne hors connexion sur Android, sans permission réseau ni caméra. Les polices Fredoka et Nunito sont accompagnées de leurs licences OFL.
 
@@ -59,8 +80,10 @@ Conserver en privé le dossier work/sign créé à la première compilation. La 
 
 Avec Python, Playwright, Chromium dans /usr/bin/chromium et les bibliothèques WebKit nécessaires, installer WebKit via `PLAYWRIGHT_BROWSERS_PATH="$PWD/work/pw" python -m playwright install webkit`. Garder le serveur du jeu sur le port 3000.
 
-- `node work/campaign.cjs --check` vérifie les grilles, calcule la solution optimale et rejoue les 10 626 déplacements. Sans l’option, le script régénère les 970 nouveaux défis de `web/campaign.js` à partir d’une graine fixe.
-- `python work/full_run.py chromium webkit` joue les 1 000 niveaux par les commandes clavier et vérifie la sauvegarde. Ce test accélère les délais des animations.
+- `node work/campaign.cjs --check` vérifie les grilles de base de la version 0.7.0. Sans l’option, le script régénère les 970 défis de `web/campaign.js` à partir d’une graine fixe.
+- `node work/variants.cjs --check` vérifie les 1 000 grilles livrées en 0.8.0 et rejoue 10 528 déplacements. Sans l’option, le script régénère les 186 variantes.
+- `python work/fest.py` vérifie les objets, les nouvelles mécaniques, les cadeaux, la reprise des anciennes parties, le son et les voyages depuis la liste des niveaux.
+- `python work/full_run.py chromium webkit` joue les 1 000 niveaux par sélection du bloc et activation de la flèche. Il vérifie que les commandes sont accessibles au toucher et que la sauvegarde persiste. Ce test accélère les délais des animations.
 - `python work/challenges.py` vérifie les 30 premiers niveaux, les gestes et les récompenses.
 - `python work/reactions.py` vérifie les anciennes étoiles, les réactions et la victoire au dernier coup.
 - `python work/progress.py` vérifie les indices, la reprise, les vies et la publicité locale.

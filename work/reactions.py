@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  for engine in sys.argv[1:] or ['chromium','webkit']:
   b=getattr(pw,engine).launch(**({'executable_path':'/usr/bin/chromium','args':['--no-sandbox']} if engine=='chromium' else {}))
   page=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
-  page.set_default_timeout(12000)
+  page.set_default_timeout(30000)
   errors=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.add_init_script("""localStorage.setItem('aybad.mode','"classic"');localStorage.setItem('aybad.challenges','{"0":2,"1":1}')""")
@@ -55,6 +55,7 @@ with sync_playwright() as pw:
   assert page.inner_text('.stars')=='★★☆'
   assert page.evaluate("read('journeyV1',{}).records[12]") == 1
   page.tap('#next')
+  page.wait_for_selector('#flight',state='detached')
   assert page.locator('#monster.disappointed').count()==0
   assert not errors,errors
   print(engine,'all reactions OK',flush=True)

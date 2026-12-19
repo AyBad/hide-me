@@ -71,7 +71,13 @@ function weather(){
  return html+'</div>'
 }
 function openNode(i){
- if(unlocked(i)){expert.start(i);return}
+ if(unlocked(i)){
+  replenish();if(!profile.lives&&!freeLife()){livesPanel();return}
+  const z=Math.floor(i/10);
+  if(z!==seenZone)fly(z,false,()=>expert.start(i));
+  else expert.start(i);
+  return
+ }
  info('Niveau '+(i+1),'Termine le niveau '+i+' pour ouvrir ce passage.'+
   (rewards[i+1]?'<br>Récompense · '+rewards[i+1][0]:hasPrize(i+1)?'<br>Récompense · +1 coup bonus':''))
 }
@@ -107,7 +113,7 @@ function zonePanel(){
  $('panel').classList.add('collection');
  $('return').onclick=closePanel;
  $('atlas').querySelectorAll('[data-level]').forEach(el=>el.onclick=()=>openNode(+el.dataset.level));
- $('atlas').querySelectorAll('[data-zone]').forEach(el=>el.onclick=()=>{closePanel();goZone(+el.dataset.zone,true)});
+ $('atlas').querySelectorAll('[data-zone]').forEach(el=>el.onclick=()=>goZone(+el.dataset.zone,true));
  const locate=z=>{
   const chapter=$('atlas').querySelector('[data-chapter="'+z+'"]');
   $('atlas').scrollTop=chapter.offsetTop-8
@@ -145,9 +151,56 @@ function sceneNode(z,n){
  return scene
 }
 let passage=0;
+function preload(url){
+ const img=new Image();img.src=url;
+ return img.decode?img.decode().catch(()=>{}):Promise.resolve()
+}
+preload('art/flight.svg');
+async function fly(z,discovery,arrive){
+ if($('flight'))return;
+ if(lessMotion.matches){
+  arrive();
+  const destination=mode==='map'?$('road'):$('challenge');
+  destination.animate([{opacity:.32},{opacity:1}],{duration:320,easing:'ease-out'});
+  return
+ }
+ const {name,id}=zones[z],sign=z>=seenZone?1:-1;
+ const layer=document.createElement('div');layer.id='flight';layer.className=id;
+ const clouds=Array.from({length:9},(_,i)=>'<i class="cloud" style="top:'+((i*37)%95)+'%;left:'+(-39+i%4*32)+'%;--size:'+(0.6+(i%3)*.33)+'"></i>').join('');
+ layer.innerHTML='<div class="blue"></div>'+clouds+weather()+
+  '<img src="art/flight.svg" alt=""><div class="welcome"><small>'+(discovery?'NOUVEAU MONDE':'MONDE')+'　'+(z+1)+'</small>'+name+'</div>';
+ $('stage').append(layer);
+ const wait=t=>new Promise(resolve=>setTimeout(resolve,t));
+ const ready=Promise.race([preload('art/'+id+'.webp'),wait(2400)]);
+ const run=(el,frames,duration,delay=0,easing='ease-in-out')=>el.animate(frames,{duration,delay,easing,fill:'both'});
+ const cloudsIn=layer.querySelectorAll('.cloud'),balloon=layer.querySelector('img'),label=layer.querySelector('.welcome');
+ const previous=$('road').lastElementChild;
+ if(previous&&mode==='map')run(previous,[{transform:'none'},{transform:'translateY('+sign*90+'px) scale(1.23)'}],740);
+ run(layer.querySelector('.blue'),[{opacity:0},{opacity:1}],640);
+ cloudsIn.forEach((c,i)=>run(c,[{transform:'translateX('+(i%2?175:-175)+'%)'},{transform:'translateX(0)'}],680,i*38));
+ run(balloon,[{transform:'translate(-230px,480px) rotate(-23deg) scale(.5)'},{transform:'translate(18px,-16px) rotate(9deg)',offset:.78},{transform:'none'}],980,0,'cubic-bezier(.15,.55,.3,1)');
+ run(label,[{opacity:0,transform:'scale(.42) translateY(60px)'},{opacity:1,transform:'scale(1.08)',offset:.7},{opacity:1,transform:'none'}],470,410);
+ sound(262,330,392,523,659,784,1047);
+ await Promise.all([wait(885),ready]);
+ arrive();
+ const scene=$('road').lastElementChild;
+ if(mode==='map'){
+  run(scene,[{transform:'translateY('+(-90*sign)+'px) scale(1.18)'},{transform:'none'}],1040,480);
+  scene.querySelectorAll('.node').forEach((el,k)=>run(el,[{opacity:0,scale:'.45'},{opacity:1,scale:'1.1',offset:.65},{opacity:1,scale:'1'}],355,780+39*(sign>0?k:9-k)));
+ }
+ burst(layer,210,layer.clientHeight*.39);
+ await wait(495);
+ run(balloon,[{transform:'none'},{transform:'translate(226px,-660px) rotate(19deg) scale(.45)'}],880,0,'ease-in');
+ run(label,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-65px) scale(.87)'}],440,85);
+ cloudsIn.forEach((c,i)=>run(c,[{transform:'none'},{transform:'translateX('+(i%2?-160:160)+'%)'}],730,i*22));
+ run(layer,[{opacity:1},{opacity:0}],610,195);
+ await wait(850);layer.remove()
+}
 function goZone(z,smooth=false,discovery=false){
  if(!accessible(z))return;
- const n=currentLevel(),prev=seenZone,old=$('road').lastElementChild,scene=sceneNode(z,n);
+ if(smooth&&seenZone!==z){fly(z,discovery,()=>goZone(z));return}
+ closePanel();
+ const n=currentLevel(),scene=sceneNode(z,n);
  seenZone=z;
  const token=++passage;
  const target=z===currentWorld()?n:Array.from({length:10},(_,i)=>z*10+i).find(unlocked);
@@ -155,24 +208,7 @@ function goZone(z,smooth=false,discovery=false){
  $('play').onclick=()=>openNode(target);
  document.body.className=zones[z].id;
  $('world').dataset.zone=z;
- const animate=smooth&&!lessMotion.matches&&(prev!==z||discovery);
  $('road').replaceChildren(scene);
- if(animate){
-  const sign=z>=prev?1:-1;
-  if(old){
-   old.inert=true;old.classList.add('depart');$('road').prepend(old);
-   old.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY('+sign*205+'px)'}],{duration:760,easing:'ease-in',fill:'forwards'}).onfinish=()=>old.remove()
-  }
-  scene.animate([{opacity:.06,transform:'translateY('+(-sign*215)+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:950,easing:'cubic-bezier(.16,.76,.25,1)'});
-  const fog=document.createElement('div');fog.className='veil';scene.append(fog);
-  fog.animate([{opacity:0,transform:'translateY('+(-sign*50)+'%)'},{opacity:1,offset:.3},{opacity:0,transform:'translateY('+sign*65+'%)'}],{duration:1120}).onfinish=()=>fog.remove();
-  scene.querySelectorAll('.node').forEach((el,k)=>el.animate([{opacity:0,scale:'.45'},{opacity:1,scale:'1.1',offset:.65},{opacity:1,scale:'1'}],{duration:360,delay:260+42*(sign>0?k:9-k),fill:'backwards'}));
-  if(discovery){
-   const welcome=document.createElement('b');welcome.className='welcome';welcome.textContent='Nouveau monde !';scene.append(welcome);
-   setTimeout(()=>welcome.remove(),2100)
-  }
-  sound(440,554,660,880)
- }
  if(!lessMotion.matches&&lastStop===n-1&&z===currentWorld()){
   if(n%10){
    const paths=scene.querySelectorAll('.trailMap path[stroke="#db7c21"],.trailMap path[stroke="#ffb932"],.trailMap path[stroke="#ffe97c"]');
@@ -187,15 +223,18 @@ function goZone(z,smooth=false,discovery=false){
  }
  lastStop=null
 }
-function showMap(discovery=false){
+function showMap(discovery=false,arrived=false){
+ if(!arrived&&mode!=='loading'&&seenZone!==currentWorld()){
+  fly(currentWorld(),discovery,()=>showMap(false,true));return
+ }
  gloups.reset();closePanel();mode='map';
  $('stage').classList.remove('ended');$('stage').classList.add('mapping');
  $('challenge').hidden=true;$('world').hidden=false;
  $('score').innerHTML='<i>★</i>'+Object.values(profile.records).reduce((a,b)=>a+b,0);
- refresh();goZone(currentWorld(),discovery,discovery)
+ refresh();goZone(currentWorld())
 }
 function enterZone(n){
- const z=Math.floor(n/10);
+ const z=Math.floor(n/10);seenZone=z;
  document.body.className=zones[z].id;
  $('stage').classList.remove(...lands);$('stage').classList.add(zones[z].id);
  $('sky').style.setProperty('--shift',zones[z].hue+'deg');

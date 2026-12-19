@@ -16,13 +16,33 @@ const slideRules=(()=>{
  function terrain(p){
   const crates=Array(25).fill(0);
   (p.crates||[]).forEach((i,j)=>crates[i]=1<<j);
-  return {crates,walls:mask(p.walls),gum:mask(p.gum||[]),port:p.port||[],key:p.key,gate:p.gate}
+  const {kind,cell,turn,fixed}=p;
+  const near=lines.map(l=>l.some(ray=>ray[0]===cell));
+  const blast=mask(p.walls.filter(i=>near[i]));
+  return {kind,cell,turn,fixed,near,blast,goal:p.goals?.[0],crates,walls:mask(p.walls),gum:mask(p.gum||[]),port:p.port||[],key:p.key,gate:p.gate}
  }
  function step(t,bits,flags,from,dir){
   let to=from,entry=from,event='';
+  let solid=bits|t.walls;
+  if(t.kind==='bomb'&&(flags&1))solid&=~t.blast;
+  if(t.kind==='thin'&&(flags&1))solid|=1<<t.cell;
   for(const q of lines[from][dir]){
-   if(((bits|t.walls)>>>q)&1||q===t.gate&&!(flags&8))break;
+   if((solid>>>q)&1||q===t.gate&&!(flags&8))break;
    to=entry=q;
+   if(q===t.cell){
+    if(t.kind==='thin'&&!(flags&1)){event='thin';flags|=1}
+    if(t.kind==='bomb'&&!(flags&1)){flags|=1;event='bomb';break}
+    if(t.kind==='arrow'){
+     for(const next of lines[q][t.turn]){
+      if((solid>>>next)&1)break;
+      to=next
+     }
+     event='arrow';break
+    }
+   }
+   if(t.kind==='magnet'&&t.near[q]&&!(solid&(1<<t.cell))){
+    to=t.cell;event='magnet';break
+   }
    if(t.crates[q]&&!(flags&t.crates[q])){flags|=t.crates[q];event='crate';break}
    if(q===t.key&&!(flags&8)){flags|=8;event='key';break}
    if((t.gum>>>q)&1){event='gum';break}
@@ -32,11 +52,29 @@ const slideRules=(()=>{
     break
    }
   }
+  if(from!==to){
+   if(t.kind==='runner'&&!t.fixed){
+    const after=bits^(1<<from)^(1<<to);
+    if(!(after&((1<<t.cell)|(1<<t.goal)))){flags^=1;event='runner'}
+   }
+   if(t.kind==='frozen'){
+    if(from===t.goal)flags|=2;
+    if(to===t.goal&&!(flags&1)){flags|=1;event='frozen'}
+   }
+   if(t.kind==='mist'&&!(flags&1)){flags|=1;event='mist'}
+  }
   return {from,to,entry,dir,flags,event}
  }
+ function goals(p,flags){
+  return p.kind==='runner'&&(flags&1)?[p.cell,...p.goals.slice(1)]:p.goals
+ }
+ function ready(p,flags){
+  return p.kind!=='frozen'||!!(flags&2)
+ }
  function route(p,blocks,limit,initial=0){
-  const t=terrain(p),target=mask(p.goals),bits=mask(blocks);
-  if(bits===target)return [];
+  const t=terrain(p),bits=mask(blocks);
+  const target=[mask(p.goals),mask(goals(p,1))];
+  if(bits===target[initial&1]&&ready(p,initial))return [];
   const first=bits|(initial<<25);
   const queue=[first],seen=new Set(queue),parents=[null];
   let head=0;
@@ -52,7 +90,7 @@ const slideRules=(()=>{
       const after=board^(1<<from)^(1<<move.to),next=after|(move.flags<<25);
       if(seen.has(next))continue;
       move.parent=head;
-      if(after===target){
+      if(after===target[move.flags&1]&&ready(p,move.flags)){
        const result=[];
        for(let m=move;m;m=parents[m.parent])result.push(m);
        return result.reverse()
@@ -64,7 +102,7 @@ const slideRules=(()=>{
   }
   return null
  }
- return {mask,terrain,step,route}
+ return {mask,terrain,step,route,goals,ready}
 })();
 const legacyOrder=[10,12,14,16,17,19,21,22,23,24,25,26,27,28,29];
 const challenges=[

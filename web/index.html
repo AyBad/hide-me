@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#201b54"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Hide Me ! • AyBad</title><link rel="icon" href="art/gloups.svg"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="atlas.css"></head>
+<title>Hide Me ! • AyBad</title><link rel="icon" href="art/gloups.svg"><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="fest.css"></head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="grid" viewBox="0 0 32 32"><rect x="2" y="2" width="12" height="12" rx="4"/><rect x="18" y="2" width="12" height="12" rx="4"/><rect x="2" y="18" width="12" height="12" rx="4"/><rect x="18" y="18" width="12" height="12" rx="4"/></symbol>
@@ -80,7 +80,7 @@
  <footer><button id="restart" aria-label="Recommencer le défi"><svg><use href="#reset"/></svg></button>
  <button id="clue" class="main"><svg><use href="#bulb"/></svg>Indice <b id="balance"></b></button>
  <button id="bonus" aria-label="Coup bonus">+1</button></footer>
- <span id="hearts"></span><button id="help" aria-label="Règles">?</button>
+ <button id="bag" aria-label="Objets">Objets</button><span id="hearts"></span><button id="help" aria-label="Règles">?</button>
 </section>
 <section id="world" hidden>
  <div id="journey"><div id="road"></div></div>
@@ -90,6 +90,7 @@
   <button id="hints" aria-label="Comment gagner des indices"><svg><use href="#bulb"/></svg><span id="available"></span></button>
   <button id="volume" aria-label="Son"><svg><use href="#sound"/></svg></button>
  </div>
+ <button id="home"><i></i>Refuge</button><button id="events"><i>★</i>Défi</button>
  <div id="dock">
   <button id="treasure" aria-label="Coffre des récompenses"><img src="art/chest.webp" alt=""><b>Coffre</b></button>
   <button id="play" class="main"></button>
@@ -104,4 +105,4 @@
 </section>
 <div id="overlay" hidden><section role="dialog" aria-modal="true" id="panel"></section></div>
 
-</main><script src="slide.js"></script><script src="campaign.js"></script><script src="route.js"></script><script src="progress.js"></script><script src="monster.js"></script><script src="challenge.js"></script><script src="game.js"></script></body></html>
+</main><script src="slide.js"></script><script src="campaign.js"></script><script src="variants.js"></script><script src="fest.js"></script><script src="route.js"></script><script src="progress.js"></script><script src="monster.js"></script><script src="challenge.js"></script><script src="game.js"></script></body></html>

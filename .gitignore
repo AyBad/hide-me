@@ -14,3 +14,5 @@ dist/
 !work/progress.py
 !work/campaign.cjs
 !work/full_run.py
+!work/fest.py
+!work/variants.cjs

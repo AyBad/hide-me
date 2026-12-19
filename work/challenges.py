@@ -58,7 +58,7 @@ with sync_playwright() as pw:
   page.reload()
   assert page.inner_text('#stock')=='6/6'
   assert '90' in page.inner_text('#score')
-  page.tap('#treasure')
+  page.tap('#treasure');page.tap('#costumes')
   page.tap('[data-gift="3"]');page.tap('[data-gift="20"]');page.tap('[data-gift="30"]')
   page.tap('#return');page.tap('#play')
   assert page.inner_text('#title')=='Niveau 31'

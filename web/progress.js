@@ -36,12 +36,18 @@ function replenish(){
   persist()
  }
 }
-function loseLife(){
+function freeLife(){return profile.until>Date.now()}
+function loseLife(protectedRun=false){
+ profile.streak=0;
+ if(protectedRun||freeLife()){
+  profile.run=null;persist();refresh();return 'Vie conservée'
+ }
  replenish();
  profile.run=null;
  profile.lives=Math.max(0,profile.lives-1);
  if(!profile.nextAt)profile.nextAt=Date.now()+rechargeTime;
- persist();refresh()
+ persist();refresh();
+ return '−1 vie · '+profile.lives+(profile.lives>1?' restantes':' restante')
 }
 function hasPrize(level){return !!rewards[level]||level%5===0}
 function today(){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
@@ -57,6 +63,15 @@ function award(index,stars){
   if(level%5===0){profile.bonuses++;note+=' · +1 coup bonus'}
   if(rewards[level]&&level!==5)note+='<br>Débloqué · '+rewards[level][0]
  }
+ if(first){
+  profile.streak=(profile.streak+1)%5;
+  if(profile.streak===3){profile.items.shield++;note+='<br>Série de 3 · +1 bouclier'}
+  if(!profile.streak){profile.rare++;note+='<br>Série de 5 · coffre rare !'}
+  if((rescued()+1)%15===0)note+='<br>Un œuf t’attend au refuge !'
+ }
+ if(profile.quest?.day===today()&&profile.quest.index===index&&stars===3&&!profile.quest.done){
+  profile.quest.done=true;profile.flowers++;note+='<br>Défi réussi · +1 fleur au refuge'
+ }
  profile.records[index]=Math.max(stars,profile.records[index]||0);
  profile.run=null;persist();refresh();
  return note
@@ -65,10 +80,15 @@ function refresh(){
  replenish();
  const seconds=Math.max(0,Math.ceil((profile.nextAt-Date.now())/1000));
  const time=Math.floor(seconds/60)+'∶'+String(seconds%60).padStart(2,'0');
- $('treasure').classList.toggle('ready',profile.daily!==today());
+ $('treasure').classList.toggle('ready',profile.daily!==today()||profile.spin!==today()||profile.rare>0);
  $('stock').textContent=profile.lives+'/'+capacity();
  $('hearts').textContent='♥ '+profile.lives;
  $('clock').textContent=profile.nextAt?time:'Plein';
+ if(freeLife()){
+  $('hearts').textContent='♥ ∞';$('stock').textContent='∞';$('clock').textContent=timer(profile.until)
+ }
+ if($('tomorrow'))$('tomorrow').textContent='Dans '+timer(midnight());
+ $('home').classList.toggle('ready',eggs()>0);
  $('balance').textContent=$('available').textContent=profile.hints+'/'+maxHints;
  if($('lifeStatus')){
   $('lifeStatus').textContent=profile.nextAt?'Prochaine vie dans '+time:'Toutes tes vies sont disponibles !';
@@ -86,25 +106,17 @@ function applyStyle(){
  document.querySelectorAll('#fur stop').forEach((el,i)=>el.setAttribute('stop-color',fur[i]));
  $('stage').dataset.hat=rewards[profile.hat]?.[2]||''
 }
-function chest(){
- const available=profile.daily!==today();
- panel('<h2>Mon coffre</h2><div class="supplies"><span>♥ '+profile.lives+'/'+capacity()+'</span><span>Indices '+profile.hints+'/3</span><span>Coups ×'+profile.bonuses+'</span></div>'+
- '<button id="daily" '+(available?'':'disabled')+'><img src="art/chest.webp" alt=""><span>'+(available?'Cadeau du jour<small>Recevoir +1 coup bonus</small>':'Cadeau reçu<small>À demain !</small>')+'</span></button>'+
- '<p>Gagne un coup bonus tous les 5 niveaux. Chaque utilisation en retire un du coffre.</p><div id="looks" class="shelf">'+
+function looks(){
+ panel('<h2>Costumes</h2><div id="looks" class="shelf">'+
  Object.entries(rewards).filter(([,r])=>r[1]).map(([level,[name,key,val]])=>{
   const active=earned(level),on=active&&profile[key]==level;
   const icon=key==='ice'?'<img style="filter:hue-rotate('+val+'deg)" src="art/ice.svg" alt="">':key==='fur'?'<i style="background:'+val[1]+'"></i>':'<i class="hat '+val+'"></i>';
   return '<button class="gift '+(on?'on':'')+'" data-gift="'+level+'" '+(!active?'disabled':'')+'>'+icon+'<span>'+name+'</span><small>'+(on?'Porté ✓':active?'Porter':'Niv. '+level)+'</small></button>'
  }).join('')+'</div><button class="main" id="return">Retour</button>');
  $('panel').classList.add('collection');
- $('daily').onclick=()=>{
-  if(profile.daily===today())return;
-  profile.daily=today();profile.bonuses++;persist();refresh();chest();
-  sound(523,659,784,1047);burst($('panel'),102,164)
- };
  document.querySelectorAll('.gift:enabled').forEach(el=>el.onclick=()=>{
   const level=+el.dataset.gift,key=rewards[level][1],scroll=$('looks').scrollTop;
-  profile[key]=profile[key]===level?0:level;applyStyle();persist();sound(659,784);chest();$('looks').scrollTop=scroll
+  profile[key]=profile[key]===level?0:level;applyStyle();persist();sound(659,784);looks();$('looks').scrollTop=scroll
  });
  $('return').onclick=closePanel
 }
@@ -144,9 +156,11 @@ function advert(){
  frame=requestAnimationFrame(tick)
 }
 function setupMap(){
+ for(const [key,value] of Object.entries({streak:0,rare:0,hatched:0,flowers:0,items:{hammer:1,shield:1,bolt:1,freeze:1}}))profile[key]??=value;
+ $('home').onclick=()=>refuge();$('events').onclick=quest;
  mapGestures();
  $('center').onclick=zonePanel;
- $('treasure').onclick=chest;
+ $('treasure').onclick=()=>chest();
  $('lives').onclick=livesPanel;
  $('hints').onclick=()=>info('Tes indices','Un indice montre jusqu’à deux mouvements, l’un après l’autre. Touche les flèches pour les jouer.<br><br>La première victoire de chaque niveau rapporte un indice. Tu peux en garder 3 au maximum.');
  applyStyle();refresh();persist();

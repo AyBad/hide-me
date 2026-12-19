@@ -63,10 +63,6 @@
 .gift small{margin-left:auto}
 .gift img,.gift i{width:32px;height:32px;border-radius:50%}
 .supplies{display:flex;justify-content:space-evenly;font:17px Fred;background:#181e5a80;border-radius:30px;padding:9px 0}
-#panel #daily{width:300px;height:74px;margin-top:16px;border:3px solid #ffed8e;color:white;background:linear-gradient(#bec0ff,#915eff 50%,#7238c1);box-shadow:0 5px #28105b;text-shadow:0 2px #532b95;gap:15px}
-#daily img{width:70px}
-#daily small{display:block;font:15px Nun}
-#daily:disabled{filter:saturate(.6)}
 #panel.collection p{font-size:16px}
 #bonus:after,#bonus.sealed:after{content:attr(data-qty);position:absolute;bottom:-9px;border:2px solid white;background:#212b68;color:white;font:15px Fred;padding:0 8px;border-radius:20px}
 #title{font-size:34px}

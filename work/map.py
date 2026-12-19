@@ -17,7 +17,7 @@ with sync_playwright() as pw:
    page.wait_for_timeout(470)
    page.screenshot(path='work/'+name+'-'+engine+'.png')
   def unlock(n):
-   check("""n=>{profile.records={};for(let k=0;k<n;k++)profile.records[k]=3;persist();showMap()}""",n)
+   check("""n=>{profile.records={};for(let k=0;k<n;k++)profile.records[k]=3;persist();showMap(false,true)}""",n)
   def solve(n):
    check("""n=>{
     const puzzle=challenges[n],state=puzzle.start.slice();
@@ -51,14 +51,14 @@ with sync_playwright() as pw:
   assert page.inner_text('#next')=='Nouveau monde'
   tap('#next')
   page.wait_for_selector('.welcome')
-  page.wait_for_timeout(1200)
+  page.wait_for_selector('#flight',state='detached')
   assert check('seenZone===1&&profile.bonuses===1')
   tap('#center')
   assert page.locator('.chapter').count()==2
   tap('[data-zone="0"]')
-  page.wait_for_timeout(1200)
+  page.wait_for_selector('#flight',state='detached')
   assert check("seenZone===0")
-  tap('.visible .pass');page.wait_for_timeout(1200)
+  tap('.visible .pass');page.wait_for_selector('#flight',state='detached')
   assert check("seenZone===1")
   for n in [30,40,50,60]:
    unlock(n)
@@ -76,7 +76,7 @@ with sync_playwright() as pw:
    assert page.inner_text('.stars')=='★☆☆'
    tap('#all')
   unlock(66)
-  tap('#treasure');tap('[data-gift="60"]');tap('#return')
+  tap('#treasure');tap('#costumes');tap('[data-gift="60"]');tap('#return')
   assert check('profile.hat===60')
   tap('#center');shot('atlas')
   assert check("$('atlas').scrollTop>0&&$('atlas').scrollHeight>$('atlas').clientHeight")
